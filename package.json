@@ -1,0 +1,19 @@
+{
+  "name": "eazydiner-shop-and-earn",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EazyDiner x CashKaro Shop & Earn \u2014 single-file app build, host frames, and a local server that proxies the credit card and loan APIs.",
+  "engines": {
+    "node": ">=21.7"
+  },
+  "scripts": {
+    "setup": "python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt && [ -f env/.env ] || cp env/.env.example env/.env",
+    "dev": "node server/index.js",
+    "build": "node server/build.js",
+    "test": "node --test \"tests/*.test.js\"",
+    "sweep": "node tests/e2e/sweep.js",
+    "quick": "node tests/e2e/quick.js",
+    "site": "node server/build.js && python3 scripts/make_site.py",
+    "deploy": "bash deploy.sh"
+  }
+}

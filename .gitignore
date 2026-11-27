@@ -1,0 +1,13 @@
+# secrets — only env/.env.example is committed
+env/*
+!env/.env.example
+!env/README.md
+
+# build output and local tooling
+dist/
+out/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
