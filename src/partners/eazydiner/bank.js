@@ -46,6 +46,7 @@ const BANK = {
   typeSans:  true,
   dineHome:  true,                        /* home leads with one EazyPoints balance and a dining-voucher goal (engine: dineBalance) */
   goal:      {step:1000, t:'dining voucher'},   /* EAZYDINER_FACTS: points convert to ₹200 / ₹1,000 dining vouchers; at the ₹1 placeholder, 1,000 pts = ₹1,000 */
+  hideFine:  true,                        /* no ₹-per-point disclaimer or source fine print on screen (kept in code comments and DEPLOY/README) */
   tutorial:  false,                       /* true = first visit plays the Shop & Earn tutorial (media/tutorial.*) and home gets a replay card. Off after review feedback, 26 Nov 2026 */
   hideRoadmap: true,                      /* Phase 2/3 items (store, bills, gift cards, travel, Near you) stay out of the app; the host page notes them */
   /* Redeem catalogue (eazydiner.com EazyPoints page pattern). Dining vouchers are EazyDiner's own; partner names and art are from the EazyDiner app.

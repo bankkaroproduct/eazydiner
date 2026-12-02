@@ -127,9 +127,9 @@ const EXCL_R = {dotkey:18, manco:17, kama:20, pharmeasy:22, agoda:9, bliss:16};
 
 const WEEKLY=['boat','decath','bigbasket','tata1mg','dailyobj','zepto','samsung','jaypore'];
 
-const PROFILE={kabir:'First-time user', metro:'Regular diner', burg:'Prime · Mumbai', saver:'Value shopper', farhan:'Prime · Hyderabad', priya:'Prime · Pune'};
+const PROFILE={kabir:'New to Shop & Earn', metro:'Regular shopper', burg:'EazyDiner card holder', saver:'Value shopper', farhan:'Travel & marketplaces', priya:'Fashion & beauty'};
 
-const PROFILE_D={kabir:'EazyDiner member, never opened the shop. Sees the walkthrough, then what the last 3 months could have earned.', metro:'EazyDiner member, Delhi NCR. Shops Amazon and Flipkart, orders in every state: pending, confirmed, credited.', burg:'Prime member, Mumbai, and holds the EazyDiner Credit Card. Higher rate on every brand, premium shelf — Forest Essentials, Kama Ayurveda, Agoda. Tap the card chip on Home to choose which one earns.', saver:'EazyDiner member, Indore. Value brands, pharmacy, groceries.', farhan:'Prime member, Hyderabad. Travel and marketplaces, Prime rate throughout.', priya:'Prime member, Pune. Fashion and beauty, orders pending and credited.'};
+const PROFILE_D={kabir:'Hasn\'t shopped here yet, so the app opens with the welcome screen.', metro:'Shops on Amazon and Flipkart. One order is still being confirmed, the rest are in her balance.', burg:'Prime member with the EazyDiner card, so she earns more on every brand.', saver:'Shops value brands, pharmacy and groceries.', farhan:'Prime member who books travel and shops on marketplaces.', priya:'Prime member who shops fashion and beauty.'};
 
 const SURNAME={kabir:'Mehra', metro:'Rao', burg:'Kapoor', saver:'Verma', farhan:'Siddiqui', priya:'Nair'};
 
@@ -160,7 +160,7 @@ const CCARDS = {
   title:'Dine more,<br>earn more EazyPoints',
   sub:'Pay with the EazyDiner card and stack EazyPoints on every restaurant bill and Shop &amp; Earn order.',
   hero:{img:'idb-platinum', k:'EazyDiner × IndusInd Bank', badge:'Lifetime free', n:'EazyDiner IndusInd Bank Platinum Credit Card', s:'Issued by IndusInd Bank · Visa', to:'IndusInd Bank',
-        pts:['500 welcome EazyPoints and 3 months of EazyDiner Prime on activation','Extra 20% off up to ₹500 on PayEazy bills, 3 times a month','2X EazyPoints on the EazyDiner app, plus 2× on every Shop &amp; Earn brand*'   /* keep the Shop & Earn part in step with mult on the cobrand tier in bank.js */],
+        pts:['500 welcome EazyPoints and 3 months of EazyDiner Prime on activation','Extra 20% off up to ₹500 on PayEazy bills, 3 times a month','2X EazyPoints on the EazyDiner app, plus 2× on every Shop &amp; Earn brand'   /* keep the Shop & Earn part in step with mult on the cobrand tier in bank.js */],
         fine:'Card benefits from Great.cards, 26 Nov 2026. *The Shop &amp; Earn 2× is a proposal, not an IndusInd Bank benefit.'},
   /* EazyDiner's own co-brand cards only (Cards tab). Platinum: Great.cards, 26 Nov 2026. Signature: IndusInd Bank benefit guide and card page;
  Signature fee from Great.cards. */
@@ -169,13 +169,13 @@ const CCARDS = {
       {id:'idb-platinum', img:'idb-platinum', short:'Platinum', n:'EazyDiner IndusInd Bank Platinum Credit Card', bank:'IndusInd Bank', fee:'Lifetime free', perk:'3 months of Prime + extra 20% off up to ₹500', meta:'500 welcome EazyPoints · 2X EazyPoints in the app',
        banner:'A free card that pays for dinner', bannerSub:'3 months of Prime + 500 EazyPoints on day one',
        worth:'₹1,095 of Prime + 500 EazyPoints', worthNote:'3 months of EazyDiner Prime and 500 welcome EazyPoints when you activate. No joining or annual fee, ever.',
-       bill:{k:'A ₹2,500 dinner with Platinum*', rows:[['Bill','₹2,500'],['Prime, 25% off','− ₹625','m'],['Extra 20% off on PayEazy','− ₹375','m'],['You pay','₹1,500','t']]},
-       pts:[['25–50% off at 2,000+ restaurants','With the EazyDiner Prime that comes with the card'],['Extra 20% off on PayEazy','Up to ₹500 off a bill, 3 times a month'],['2X EazyPoints on the EazyDiner app','Plus 2× on every Shop &amp; Earn brand**'],['Prime renews free','Spend ₹30,000 in 90 days and get 3 more months of Prime']],
+       bill:{k:'A ₹2,500 dinner with Platinum', rows:[['Bill','₹2,500'],['Prime, 25% off','− ₹625','m'],['Extra 20% off on PayEazy','− ₹375','m'],['You pay','₹1,500','t']]},
+       pts:[['25–50% off at 2,000+ restaurants','With the EazyDiner Prime that comes with the card'],['Extra 20% off on PayEazy','Up to ₹500 off a bill, 3 times a month'],['2X EazyPoints on the EazyDiner app','Plus 2× on every Shop &amp; Earn brand'],['Prime renews free','Spend ₹30,000 in 90 days and get 3 more months of Prime']],
        src:'*Illustrative: Prime at its 25% minimum, then the card\'s extra 20% via PayEazy. **Shop &amp; Earn 2× is a proposal, not an IndusInd Bank benefit. Card benefits from Great.cards, 26 Nov 2026.'},
       {id:'idb-signature', img:'idb-signature', short:'Signature', n:'EazyDiner IndusInd Bank Signature Credit Card', bank:'IndusInd Bank', fee:'₹2,999 + GST a year', perk:'12 months of Prime + 2,000 EazyPoints', meta:'Prime renews with the card · The Postcard Hotel voucher',
        banner:'A year of Prime with your card', bannerSub:'12 months of Prime + 2,000 EazyPoints',
        worth:'₹3,550 of Prime + 2,000 EazyPoints', worthNote:'A full year of EazyDiner Prime, 2,000 welcome EazyPoints and a The Postcard Hotel voucher.',
-       pts:[['A year of 25–50% off','12 months of EazyDiner Prime at 2,000+ restaurants and bars'],['Prime renews with the card','Pay the annual fee and Prime renews for another 12 months'],['2,000 welcome EazyPoints','Plus a The Postcard Hotel voucher'],['2× on Shop &amp; Earn brands**','On every brand in this app']],
+       pts:[['A year of 25–50% off','12 months of EazyDiner Prime at 2,000+ restaurants and bars'],['Prime renews with the card','Pay the annual fee and Prime renews for another 12 months'],['2,000 welcome EazyPoints','Plus a The Postcard Hotel voucher'],['2× on Shop &amp; Earn brands','On every brand in this app']],
        src:'**Shop &amp; Earn 2× is a proposal, not an IndusInd Bank benefit. Prime value from IndusInd Bank\'s Signature benefit guide; fee from Great.cards, 26 Nov 2026.'}]},
   /* Other credit cards with an EazyDiner benefit (not the IndusInd co-brand cards). Checked 26 Nov 2026:
      PayEazy offers from eazydiner.com/payeazy (the page shows no end dates); Axis offer from Axis Bank's Dining Delights T&C, 1 Oct 2026 – 31 Jan 2027;

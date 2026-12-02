@@ -315,8 +315,8 @@ function back(){ const h=S.hist.pop(); if(h){ S.screen=h.screen; S.ctx=h.ctx; S.
 function tab(id){ S.hist=[]; S.q=''; S.filt='All'; go(id,{},true); }
 function paintSide(){ const el=$('#side'); if(!el) return; if(BANK.leaveBehind || LIVE){ el.innerHTML=''; return; } /*demo{*/const u=user();
   el.innerHTML = S.sideOpen
-    ? `<div class="sk">Demo</div><div class="sh">Choose a profile</div><div class="plist">${USERS.map(x=>{ const c=CARDS.find(y=>y.id===x.card); return `<button class="p ${x.id===S.user?'on':''}" onclick="switchTo('${x.id}')">${cardArt(x,true)}<div><div class="t">${PROFILE[x.id]}</div><div class="s">${x.n} · ${c.n}${x.last4?' ···· '+x.last4:''} · ${x.city}</div></div></button>`; }).join('')}</div><button class="sclose" onclick="S.sideOpen=false;paintSide()">Close</button>`
-    : `<div class="sk">Demo</div><div class="sh">${u?PROFILE[S.user]:'No one signed in'}</div><div class="ss">${u?PROFILE_D[S.user]:(TOKEN_ENTRY?'Identity comes from the '+(MEMBER?'partner':'bank')+'\'s signed token.':'The walkthrough runs before sign-in.')}</div><button class="scta" onclick="S.sideOpen=true;paintSide()">Change user profile</button><div class="sn">Keys 1–6 switch too.</div>${PHASES?`<div class="sn" style="margin-top:12px;opacity:.75"><b style="opacity:1">Scope of this build:</b> Phase 1 — the online brand marketplace. Phase 2 and Phase 3 tiles are shown for the full programme and open a note.</div>`:''}`;/*}demo*/ }
+    ? `<div class="sk">${MEMBER?'Viewing as':'Demo'}</div><div class="sh">${MEMBER?'Pick a member':'Choose a profile'}</div><div class="plist">${USERS.map(x=>{ const c=CARDS.find(y=>y.id===x.card); return `<button class="p ${x.id===S.user?'on':''}" onclick="switchTo('${x.id}')">${cardArt(x,true)}<div><div class="t">${PROFILE[x.id]}</div><div class="s">${x.n} · ${c.n}${x.last4?' ···· '+x.last4:''} · ${x.city}</div></div></button>`; }).join('')}</div><button class="sclose" onclick="S.sideOpen=false;paintSide()">${MEMBER?'Done':'Close'}</button>`
+    : `<div class="sk">${MEMBER?'Viewing as':'Demo'}</div><div class="sh">${u?(MEMBER?esc(u.n)+' · '+PROFILE[S.user]:PROFILE[S.user]):'No one signed in'}</div><div class="ss">${u?PROFILE_D[S.user]:(TOKEN_ENTRY?'Identity comes from the '+(MEMBER?'partner':'bank')+'\'s signed token.':'The walkthrough runs before sign-in.')}</div><button class="scta" onclick="S.sideOpen=true;paintSide()">${MEMBER?'Switch member':'Change user profile'}</button>${BANK.hideFine?'':'<div class="sn">Keys 1–6 switch too.</div>'}${PHASES&&!BANK.hideFine?`<div class="sn" style="margin-top:12px;opacity:.75"><b style="opacity:1">Scope of this build:</b> Phase 1 — the online brand marketplace. Phase 2 and Phase 3 tiles are shown for the full programme and open a note.</div>`:''}`;/*}demo*/ }
 function paint(){ paintSide();
   const scr=SCREENS[S.screen]; if(!scr){ console.error('no screen', S.screen); return; }
   $('#screen').innerHTML = `<div class="scr">${scr()}</div>`;
@@ -622,7 +622,7 @@ function edcards(){ const E=CCARDS.ed, M=CCARDS.more||{groups:[],also:[]}, f=S.c
   <div class="mchips">${[['all','All',all.length],['ed','EazyDiner cards',all.filter(c=>c.tags.includes('ed')).length],['prime','Free Prime',all.filter(c=>c.tags.includes('prime')).length],['pay','Pay-in-app discounts',all.filter(c=>c.tags.includes('pay')).length]].map(([k,l,n])=>`<button class="${f===k?'on':''}" onclick="S.ctx.mf='${k}';paint()">${l} <i>${n}</i></button>`).join('')}</div>
   <div class="mlist mfull">${list.map(row).join('')}</div>
   ${(f==='all'||f==='pay')&&M.also&&M.also.length?`<div class="mgrp"><div class="mt">Also on these cards</div><div class="ms">Pay the bill with PayEazy to get the bank's offer</div><div class="malso">${M.also.map(([nm,o])=>`<div><b>${nm}</b><s>${o}</s></div>`).join('')}</div></div>`:''}
-  <div class="fine ccfine">${M.foot||''} ${E.cards.map(c=>c.src).join(' ')}</div><div style="height:24px"></div></div>`; }
+  <div style="height:24px"></div></div>`; }
 /* Activity (Track orders) in the EazyDiner look: summary card, filter chips, one card per order with a progress tracker */
 const ACT_ST=[['Pending','p'],['Confirmed','c'],['Added','a']];
 function actRowED(r){ const b=brand(r.b), st=Math.max(0,['pending','confirmed','credited'].indexOf(r.stage)), who=r.brand.split(' · ')[0], pct=[12,58,100][st];
@@ -644,7 +644,6 @@ function pointsED(){ const u=user(), un=unit(), all=rows(), f=S.af||'all', month
   ${earlier.length?`<div class="sec"><div class="h2">Earlier</div></div><div class="alist">${earlier.map(actRowED).join('')}</div>`:''}
   ${!list.length?`<div class="empty">Nothing here right now.</div>`:''}
   <div class="ahelp" onclick="tab('brands')"><b>Order not showing?</b><s>Orders appear within a few hours of shopping. Always start from this app so the brand can track it.</s></div>
-  ${worth(earned)?`<div class="fine" style="text-align:left;padding:12px 20px 0">*${BANK.valueNote}</div>`:''}
   <div style="height:90px"></div>`; }
 function orderED(r){ const b=brand(r.b), st=Math.max(0,['pending','confirmed','credited'].indexOf(r.stage)), who=r.brand.split(' · ')[0], when=r.on.toLowerCase()==='today'?'Today':r.on;
   const steps=[['Order tracked',when],[`Confirmed by ${who}`, st>=1?'Confirmed':'After the return window closes'],[`${unit().n} added`, st>=2?'In your balance':'Right after confirmation']];
@@ -928,7 +927,7 @@ homeP1(){
   <div class="sec"><div class="h2">Shop by category</div></div>
   <div class="cats">${CATS.filter(([nm])=>!phCat(nm)).map(([nm,d])=>catBtn(nm,d)).join('')}</div>
   ${later}
-  <div class="fine" style="margin:18px 20px 0">${BANK.valueNote}</div>
+  ${BANK.hideFine?'':`<div class="fine" style="margin:18px 20px 0">${BANK.valueNote}</div>`}
   <div style="height:24px"></div>`; },
 brands(){ if(LIVE){ const q=S.q.trim().toLowerCase(), all=LV.offers.filter(P1), hits=q?all.filter(b=>b.n.toLowerCase().includes(q)):[];
   const cats=CATS.filter(([nm])=>all.some(b=>b.cat===nm)||(!BANK.hideRoadmap && phCat(nm)));
@@ -1091,10 +1090,9 @@ ccdetail(){ const c=ccFind(S.ctx.c); if(!c) return `${hdr(null)}<div class="empt
     <div class="cdhero"><div class="glow"></div><img src="${LOGOS['cc_'+c.img]||''}" alt="${c.n}"></div>
     <div class="cdh"><div class="nm">${c.n}</div><div class="bk">${c.bank||E.issuer} · ${c.fee}</div></div>
     <div class="cdperk"><div class="k">EazyDiner benefit</div><div class="v">${full?full.worth:c.perk}</div><div class="s">${full?full.worthNote:c.meta}</div></div>
-    ${full&&full.bill?`<div class="cdbill"><span>${full.bill.k.replace('*','')}</span><b>You pay ${full.bill.rows[full.bill.rows.length-1][1]}*</b></div>`:''}
+    ${full&&full.bill?`<div class="cdbill"><span>${full.bill.k.replace('*','')}</span><b>You pay ${full.bill.rows[full.bill.rows.length-1][1]}</b></div>`:''}
     <div class="cdsec">${full?'What you get':'How it works'}</div>
     <div class="cdlist">${(full?full.pts.map(([h,d])=>[h,d]):steps).map(([h,d],i)=>`<div><span class="dt">${full?ic(I.check):i+1}</span><span><b>${h}</b><s>${d}</s></span></div>`).join('')}</div>
-    <div class="fine ccfine">${full?full.src:(CCARDS.more&&CCARDS.more.foot)||''}</div>
     <div class="gap"></div><div class="sticky"><button class="cta" onclick="go('ccapply',{c:'${c.id}'})">Apply now</button></div></div>`; },
 ccapply(){ const C=CCARDS, c=(C.ed?[...C.ed.cards,...(C.more?C.more.groups.flatMap(g=>g.cards):[])]:C.cards).find(x=>x.id===S.ctx.c), img=LOGOS['cc_'+(c?(c.img||c.id):C.hero.img)];
   return `<div class="top"><button class="back" onclick="back()">${ic(I.back)}</button><div class="sp"></div></div>
@@ -1113,7 +1111,6 @@ edvouch(){ const V=BANK.vouchers||[], pts=toU(edTotal()), u=unit(), f=S.ctx.f||'
     <div class="vbal">${coin}<div><b data-count="${pts}">${fmtN(pts)}</b><s>${u.n} available</s></div></div>
     <div class="vtabs">${[['all','All',V.length],['ok','Unlocked',ok.length],['lk','Locked',lk.length]].map(([k,l,n])=>`<button class="${k===f?'on':''}" onclick="S.ctx.f='${k}';paint()">${l} (${n})</button>`).join('')}</div>
     <div class="vlist">${show.map(vcard).join('')||'<div class="empty">Nothing here yet.</div>'}</div>
-    <div class="fine vfine">*${BANK.vouchersNote||''} ${BANK.valueNote}</div>
     <div class="gap"></div>
     <div class="sticky vsticky"><button class="vhow" onclick="S.sheet={kind:'edunlock'};paint()">How to unlock?${ic(I.chev)}</button></div></div>`; },
 tutorial(){ const u=unit(), rep=S.ctx&&S.ctx.replay;
@@ -1127,7 +1124,7 @@ tutorial(){ const u=unit(), rep=S.ctx&&S.ctx.replay;
     <div class="tend"><div class="tjar"><span class="coin">${LOGOS.eazypoints?`<img src="${LOGOS.eazypoints}" alt="">`:''}</span></div><div class="h">You're all set</div><div class="s">Shop any brand here and the ${u.n} land in the balance you dine with.</div>
       <button class="cta" onclick="tutDone()">${rep?'Back to Shop &amp; Earn':'Start earning'}</button><button class="quiet" onclick="tutReplay()">Watch again</button></div></div>`; },
 how(){ const c=card(), u=unit(); const lines =
-    [...(LIVE?[]:[[`1 ${u.one} = ₹${u.rate.toFixed(2)}`,`${BANK.valueNote} Redeem on ${BANK.currency.portal}, like all your ${u.n}.`]]),['Added after confirmation',`The brand confirms the order once the return window closes. Then the ${u.unit} are added to ${acct()}.`],['One balance',`${u.n} from this app join the ${u.n} you already earn ${MEMBER?MEMBER.earnsOn:'with your '+card().n}.`]];
+    [...(LIVE?[]:[[`1 ${u.one} = ₹${u.rate.toFixed(2)}`,`${BANK.hideFine?'':BANK.valueNote+' '}Redeem on ${BANK.currency.portal}, like all your ${u.n}.`]]),['Added after confirmation',`The brand confirms the order once the return window closes. Then the ${u.unit} are added to ${acct()}.`],['One balance',`${u.n} from this app join the ${u.n} you already earn ${MEMBER?MEMBER.earnsOn:'with your '+card().n}.`]];
   return `${hdr('How it works')}<div class="pad"><div class="h1" style="font-size:26px;margin-top:8px">${u.n}</div></div><ol class="timeline" style="margin-top:22px">${lines.map(([t,d],i)=>`<li class="is-done"><span class="dot">${i+1}</span><div><div class="t">${t}</div><div class="d">${d}</div></div></li>`).join('')}</ol>`; },
 };
 
@@ -1145,14 +1142,13 @@ edcardpop(){ const E=CCARDS.ed, c=E.cards.find(x=>x.id===S.sheet.c)||E.cards[0];
     <div class="cpsw">${E.cards.map(x=>`<button class="${x.id===c.id?'on':''}" onclick="S.sheet.c='${x.id}';paint()"><b>${x.short}</b><s>${x.fee}</s></button>`).join('')}</div>
     <div class="cpv"><div class="k">You get on day one</div><div class="big">${c.worth}</div></div>
     <div class="cpb">${c.pts.slice(0,3).map(([h,d])=>`<div><i>${ic(I.check)}</i><span><b>${h}</b> · ${d}</span></div>`).join('')}</div>
-    ${c.bill?`<div class="cpbill"><span>${c.bill.k.replace('*','')}</span><b>you pay ${c.bill.rows[c.bill.rows.length-1][1]}*</b></div>`:''}
+    ${c.bill?`<div class="cpbill"><span>${c.bill.k.replace('*','')}</span><b>you pay ${c.bill.rows[c.bill.rows.length-1][1]}</b></div>`:''}
     <button class="cta" onclick="closeSheet();go('ccapply',{c:'${c.id}'})">Apply for ${c.short}</button><button class="quiet" onclick="closeSheet()">See all cards</button>
-    <div class="fine" style="text-align:left;padding:8px 0 0">${c.src}</div></div></div>`; },
+    </div></div>`; },
 edredeem(){ const g=BANK.goal||{step:1000}, pts=toU(edTotal()), n=Math.floor(pts/g.step), v=S.sheet.v&&(BANK.vouchers||[]).find(x=>x.id===S.sheet.v);
   return `<div class="dim" onclick="if(event.target===this)closeSheet()"><div class="sheet redeem"><div class="grab"></div><div class="h2">${v?`Redeem ${v.n}${v.v?' '+v.v:''}`:`Redeem in the ${BANK.short} app`}</div>
-    <div class="sub">${v?`Uses ${fmtN(v.pts)} of your ${fmtN(pts)} ${unit().unit}*. You finish it in the ${BANK.short} app.`:n?`Your ${fmtN(pts)} ${unit().unit} cover ${n} × ₹${fmtN(g.step)} vouchers*.`:`You need ${fmtN(g.step-pts)} more ${unit().unit} for a ₹${fmtN(g.step)} voucher*.`}</div>
+    <div class="sub">${v?`Uses ${fmtN(v.pts)} of your ${fmtN(pts)} ${unit().unit}. You finish it in the ${BANK.short} app.`:n?`Your ${fmtN(pts)} ${unit().unit} cover ${n} × ₹${fmtN(g.step)} vouchers.`:`You need ${fmtN(g.step-pts)} more ${unit().unit} for a ₹${fmtN(g.step)} voucher.`}</div>
     <ul class="rlist">${v&&!v.dine?`<li>${v.d}</li><li>Redeemed from the ${BANK.short} app's EazyPoints page</li>`:`<li>Dining vouchers worth ₹200 and ₹1,000</li><li>Use them on delivery, takeaway or a PayEazy bill</li><li>You can redeem once every six months</li>`}</ul>
-    <div class="fine" style="text-align:left;padding:0;margin-top:10px">*${BANK.valueNote}</div>
     ${TOKEN_ENTRY?`<button class="cta" onclick="closeSheet();signOut()">Open ${BANK.short} app</button>`:''}<button class="quiet" onclick="closeSheet()">Not now</button></div></div>`; },
 edunlock(){ const u=unit();
   return `<div class="dim" onclick="if(event.target===this)closeSheet()"><div class="sheet redeem"><div class="grab"></div><div class="h2">How to unlock vouchers</div><div class="sub">Vouchers unlock as your ${u.n} balance grows.</div>
