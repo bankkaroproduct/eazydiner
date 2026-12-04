@@ -160,7 +160,7 @@ const CCARDS = {
   title:'Dine more,<br>earn more EazyPoints',
   sub:'Pay with the EazyDiner card and stack EazyPoints on every restaurant bill and Shop &amp; Earn order.',
   hero:{img:'idb-platinum', k:'EazyDiner × IndusInd Bank', badge:'Lifetime free', n:'EazyDiner IndusInd Bank Platinum Credit Card', s:'Issued by IndusInd Bank · Visa', to:'IndusInd Bank',
-        pts:['500 welcome EazyPoints and 3 months of EazyDiner Prime on activation','Extra 20% off up to ₹500 on PayEazy bills, 3 times a month','2X EazyPoints on the EazyDiner app, plus 2× on every Shop &amp; Earn brand'   /* keep the Shop & Earn part in step with mult on the cobrand tier in bank.js */],
+        pts:['500 welcome EazyPoints and 3 months of EazyDiner Prime on activation','Extra 20% off up to ₹500 on PayEazy bills, 3 times a month','2X EazyPoints on the EazyDiner app, plus 2× on every Shop &amp; Earn brand<span class="tipi" tabindex="0" role="note" data-tip="A suggestion for this programme: the EazyDiner card earns double on Shop &amp; Earn brands. Not an IndusInd Bank benefit today." onclick="event.stopPropagation()">i</span>'   /* keep the Shop & Earn part in step with mult on the cobrand tier in bank.js */],
         fine:'Card benefits from Great.cards, 26 Nov 2026. *The Shop &amp; Earn 2× is a proposal, not an IndusInd Bank benefit.'},
   /* EazyDiner's own co-brand cards only (Cards tab). Platinum: Great.cards, 26 Nov 2026. Signature: IndusInd Bank benefit guide and card page;
  Signature fee from Great.cards. */
@@ -198,7 +198,7 @@ const CCARDS = {
        banner:'A free card that pays for dinner', bannerSub:'3 months of Prime + 500 EazyPoints on day one',
        worth:'₹1,095 of Prime + 500 EazyPoints', worthNote:'3 months of EazyDiner Prime and 500 welcome EazyPoints when you activate. No joining or annual fee, ever.',
        bill:{k:'A ₹2,500 dinner with Platinum', rows:[['Bill','₹2,500'],['Prime, 25% off','− ₹625','m'],['Extra 20% off on PayEazy','− ₹375','m'],['You pay','₹1,500','t']]},
-       pts:[['25–50% off at 2,000+ restaurants','With the EazyDiner Prime that comes with the card'],['Extra 20% off on PayEazy','Up to ₹500 off a bill, 3 times a month'],['2X EazyPoints on the EazyDiner app','Plus 2× on every Shop &amp; Earn brand'],['Prime renews free','Spend ₹30,000 in 90 days and get 3 more months of Prime']],
+       pts:[['25–50% off at 2,000+ restaurants','With the EazyDiner Prime that comes with the card'],['Extra 20% off on PayEazy','Up to ₹500 off a bill, 3 times a month'],['2X EazyPoints on the EazyDiner app','Plus 2× on every Shop &amp; Earn brand<span class="tipi" tabindex="0" role="note" data-tip="A suggestion for this programme: the EazyDiner card earns double on Shop &amp; Earn brands. Not an IndusInd Bank benefit today." onclick="event.stopPropagation()">i</span>'],['Prime renews free','Spend ₹30,000 in 90 days and get 3 more months of Prime']],
        src:'*Illustrative: Prime at its 25% minimum, then the card\'s extra 20% via PayEazy. **Shop &amp; Earn 2× is a proposal, not an IndusInd Bank benefit. Card benefits from Great.cards, 26 Nov 2026.'},
       {id:'idb-signature', img:'idb-signature', short:'Signature', n:'EazyDiner IndusInd Bank Signature Credit Card', bank:'IndusInd Bank', fee:'₹2,999 + GST a year', perk:'12 months of Prime + 2,000 EazyPoints', meta:'Prime renews with the card · The Postcard Hotel voucher',
        banner:'A year of Prime with your card', bannerSub:'12 months of Prime + 2,000 EazyPoints',
@@ -239,5 +239,5 @@ const CCARDS = {
     {id:'rbl-platinum-maxima', n:'RBL Platinum Maxima Credit Card', bank:'RBL Bank', b:'5X reward points every time you eat out and on groceries', fee:'₹2,360 joining · ₹2,360 annual'},
     {id:'hsbc-premier', n:'HSBC Premier Credit Card', bank:'HSBC Bank', b:'30% off dining bills, up to ₹1,500', fee:'₹14,160 joining · ₹23,600 annual'}],
   foot:'*Great.cards estimate for ₹10,000/month dining out, ₹3,000 food delivery and ₹5,000 online shopping, net of fees. Card data as of 26 Nov 2026.',
-  track:'Track your application status under <b>My Bookings → Cards</b> in the EazyDiner app.'
+  track:'IndusInd Bank decides on your application and updates you directly.'
 };

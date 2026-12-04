@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EazyDiner · entry points into Shop & Earn</title>
+<title>Shop & Earn on EazyDiner · CashKaro prototype</title>
 <style>
 /* Three EazyDiner screens as the customer would see them, each with the one element this programme adds.
    Palette is the same placeholder teal as the app build; swap for the brand guide together. */
@@ -409,28 +409,118 @@ body{font-family:'Figtree','Roboto',-apple-system,"Segoe UI",Helvetica,Arial,san
 .sbi{display:flex;align-items:center;gap:5px}.sbi svg{height:11px;width:auto;fill:currentColor}.sbi svg:last-child{width:24px}.sbi b{font-size:12px}
 .bdhd .sh{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2}
 .dtg span{display:flex;align-items:center;justify-content:center;gap:5px}.dtg span svg{width:15px;height:15px;fill:#FF4815;stroke:#FF4815;stroke-width:1.2}
+
+/* ===== self-serve walkthrough (4 Dec): who you are, where it sits in your app, open it, what is illustrative ===== */
+.guide{max-width:400px}
+.guide .eyebrow{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--ax)}
+.guide h1{font-size:26px;font-weight:800;letter-spacing:-.01em;margin-top:6px;line-height:1.15}
+.guide .intro{font-size:14px;line-height:1.5;color:#3d3d3d;margin-top:8px}
+.gstep{margin-top:16px;padding-top:14px;border-top:1px solid #dcd8d1}
+.gh{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:800;color:var(--ink)}
+.gh i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--ax);color:#fff;font-size:12px;display:grid;place-items:center;flex:none}
+.gs{font-size:12.5px;line-height:1.45;color:#5c5c5c;margin-top:6px}
+.guide .who{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.guide .who button{display:block;text-align:left;border:1.5px solid #dcd8d1;background:#fff;border-radius:12px;padding:9px 11px;cursor:pointer;color:var(--ink);font:inherit}
+.guide .who button b{display:block;font-size:14px;font-weight:800}
+.guide .who button span{display:flex;align-items:center;font-size:12px;font-weight:600;color:var(--ax);margin-top:1px}
+.guide .who button s{display:block;text-decoration:none;font-size:11.5px;color:#6b6b6b;margin-top:3px;line-height:1.3}
+.guide .who button.on{border-color:var(--ax);background:#fff4ee;box-shadow:0 0 0 1px var(--ax) inset;color:var(--ink)}
+.guide .views{justify-content:flex-start;margin-top:10px;gap:6px}
+.guide .views button{padding:7px 12px;font-size:12.5px}
+.guide .views .nav{width:32px;padding:7px 0}
+.pcap{margin-top:10px;font-size:13px;line-height:1.45;background:#fff;border-left:3px solid var(--ax);border-radius:8px;padding:9px 12px;color:#333}
+.gopen{margin-top:10px;background:var(--ax);color:#fff;border:0;border-radius:10px;padding:11px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.gopen:hover{background:var(--deep)}
+.gnote summary{list-style:none;cursor:pointer}
+.gnote summary::-webkit-details-marker{display:none}
+.gnote summary .gh::after{content:"▾";margin-left:auto;color:#888;font-size:13px}
+.gnote[open] summary .gh::after{content:"▴"}
+.gnote ul{margin:8px 0 0 18px;font-size:12.5px;line-height:1.5;color:#444}
+.gnote li{margin-top:5px}
+.gnote li b{color:var(--ink)}
+.gfoot{font-size:12px;color:#777;margin-top:14px}
+/* the new item on each screen */
+@keyframes sugp{0%,100%{outline-color:rgba(255,72,21,1)}50%{outline-color:rgba(255,72,21,.35)}}
+.row .sug{outline:2.5px solid #FF4815;outline-offset:-2.5px;animation:sugp 1.8s ease-in-out infinite}
+.row{flex-direction:column;align-items:center}
+.phcap{order:2;margin-top:12px;max-width:400px;text-align:center;font-size:12.5px;color:#555;line-height:1.4}
+.phcap span{display:inline-block;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:800;color:#fff;background:var(--ax);border-radius:99px;padding:3px 9px;margin-right:6px}
+.phcap b{font-weight:600;color:#333}
+/* (i) tooltips, same as inside the app */
+.tipi{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:rgba(38,38,38,.12);color:#262626;font:italic 700 10.5px/1 Georgia,serif;margin-left:6px;vertical-align:1px;cursor:help;position:relative;outline:none;flex:none}
+.tipi::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:240px;background:#262626;color:#fff;font:400 12px/1.45 Roboto,-apple-system,sans-serif;font-style:normal;text-align:left;padding:9px 11px;border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:0;visibility:hidden;transition:opacity .15s;z-index:80;pointer-events:none;letter-spacing:0;text-transform:none}
+.tipi:hover::after,.tipi:focus::after{opacity:1;visibility:visible}
+@media (min-width:900px){
+  .stage{grid-template-columns:minmax(320px,400px) auto;column-gap:56px}
+  .stage > .guide{grid-column:1;grid-row:1 / 7;align-self:center;max-height:100vh;overflow:auto;padding:16px 4px 16px 0}
+}
+@media (max-width:899px){ .guide{margin:0 auto 18px} }
+@media (max-width:460px){
+  html,body{overflow-x:hidden}
+  .stage{padding:16px}
+  .scr{overflow:hidden}
+  .row{align-items:stretch}
+  .row .col.on{display:block;width:100%}
+  .row .phone{width:100%;max-width:400px;margin:0 auto}
+  .phcap{max-width:100%}
+  .guide .who{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
 <body>
 <div class="stage">
-  <div class="who">Showing as:
-    <button class="on" data-u="metro">Neha · member</button>
-    <button data-u="burg">Meera · Prime</button>
-    <button data-u="kabir">Aarav · first time</button>
-    <button data-u="priya">Priya · Prime</button>
-  </div>
+  <aside class="guide">
+    <div class="eyebrow">CashKaro × EazyDiner · working prototype</div>
+    <h1>Shop &amp; Earn on EazyDiner</h1>
+    <p class="intro">EazyDiner members earn EazyPoints when they shop at 49 online brands like Myntra, Nykaa and AJIO, and spend those points on dining. Everything on the phone is clickable.</p>
 
-  <div class="views" role="tablist" aria-label="Screen">
-    <button class="nav" data-step="-1" aria-label="Previous screen">‹</button>
-    <button class="on" data-v="0" role="tab"><b>1</b>Home</button>
-    <button data-v="1" role="tab"><b>2</b>Booking</button>
-    <button data-v="2" role="tab"><b>3</b>Profile</button>
-    <button data-v="3" role="tab"><b>4</b>Vouchers</button>
-    <button data-v="4" role="tab"><b>5</b>How to earn</button>
-    <button class="nav" data-step="1" aria-label="Next screen">›</button>
-  </div>
+    <section class="gstep">
+      <div class="gh"><i>1</i>Pick an EazyDiner user</div>
+      <p class="gs">The phone shows the EazyDiner app as this member sees it.</p>
+      <div class="who" role="radiogroup" aria-label="EazyDiner user">
+        <button class="on" data-u="metro" role="radio" aria-checked="true"><b>Neha</b><span>Member · Delhi</span><s>Dines out often, 5,768 EazyPoints</s></button>
+        <button data-u="burg" role="radio" aria-checked="false"><b>Meera</b><span>Prime · Mumbai<span class="tipi" tabindex="0" role="note" data-tip="We suggest Prime members earn 1.5× the standard rate at every brand. To be agreed with EazyDiner." onclick="event.stopPropagation()">i</span></span><s>Higher rate on every brand</s></button>
+        <button data-u="kabir" role="radio" aria-checked="false"><b>Aarav</b><span>New · Bengaluru</span><s>First visit, sees the welcome steps</s></button>
+        <button data-u="priya" role="radio" aria-checked="false"><b>Priya</b><span>Prime · Pune</span><s>Has orders on the way</s></button>
+      </div>
+    </section>
+
+    <section class="gstep">
+      <div class="gh"><i>2</i>Suggested placements on your app</div>
+      <p class="gs">Five places Shop &amp; Earn could appear. On each screen, only the item outlined in orange is new.<span class="tipi" tabindex="0" role="note" data-tip="The rest of each screen is the EazyDiner app recreated for this prototype. Its numbers (savings, offers, restaurants) are for illustration only." onclick="event.stopPropagation()">i</span></p>
+      <div class="views" role="tablist" aria-label="Placement">
+        <button class="nav" data-step="-1" aria-label="Previous placement">‹</button>
+        <button class="on" data-v="0" role="tab"><b>1</b>Home</button>
+        <button data-v="1" role="tab"><b>2</b>After booking</button>
+        <button data-v="2" role="tab"><b>3</b>Profile</button>
+        <button data-v="3" role="tab"><b>4</b>Vouchers</button>
+        <button data-v="4" role="tab"><b>5</b>How to earn</button>
+        <button class="nav" data-step="1" aria-label="Next placement">›</button>
+      </div>
+      <div class="pcap" id="pcap" aria-live="polite"></div>
+    </section>
+
+    <section class="gstep">
+      <div class="gh"><i>3</i>Open Shop &amp; Earn</div>
+      <p class="gs">Tap the outlined item, or open it here. It opens inside your app with the member already signed in: browse brands, see the EazyPoints on offer, and shop on the brand's own site.</p>
+      <button class="gopen" id="gopen">Open Shop &amp; Earn ›</button>
+    </section>
+
+    <details class="gstep gnote">
+      <summary><span class="gh"><i>4</i>Good to know</span></summary>
+      <ul>
+        <li><b>Numbers are placeholders.</b> Brand rates, the value of an EazyPoint (₹1 here) and voucher costs are for this prototype. EazyDiner sets the real values.</li>
+        <li><b>One balance.</b> Points from shopping go into the same EazyPoints balance members already have, once the brand confirms the order (after its return window).</li>
+        <li><b>Prime earning more</b> is our suggestion, to be agreed.</li>
+        <li><b>Credit card offers</b> (the IndusInd card and others) are a separate, optional idea and can be left out.</li>
+        <li><b>Online brands first.</b> Offline stores come in a later phase.</li>
+      </ul>
+    </details>
+    <p class="gfoot">Questions? Reply to the email this link came with.</p>
+  </aside>
 
   <div class="row">
+    <div class="phcap"><span>Suggested placement</span><b id="phcapt"></b></div>
 
     <!-- 1 · home -->
     <div class="col on"><div class="phone"><div class="scr">
@@ -443,7 +533,7 @@ body{font-family:'Figtree','Roboto',-apple-system,"Segoe UI",Helvetica,Arial,san
         <div class="rh2">What's Your Pick?</div>
         <div class="picks">
           <div class="pk"><b>Book a Table</b><s>Upto 50% Off</s><span class="ill"><svg viewBox="0 0 48 40"><ellipse cx="24" cy="16" rx="16" ry="5"/><path d="M24 21v13M17 34h14M6 14v18M6 24h6v8M42 14v18M42 24h-6v8"/></svg></span></div>
-          <div class="pk new" onclick="open_('home')"><em>NEW</em><b>Shop &amp; Earn</b><s>EazyPoints on 49 brands</s><span class="ill st"><img src="logos/app/myntra.webp" alt=""><img src="logos/app/nykaa.webp" alt=""><img src="logos/app/ajio.webp" alt=""></span></div>
+          <div class="pk new sug" onclick="open_('home')"><em>NEW</em><b>Shop &amp; Earn</b><s>EazyPoints on 49 brands</s><span class="ill st"><img src="logos/app/myntra.webp" alt=""><img src="logos/app/nykaa.webp" alt=""><img src="logos/app/ajio.webp" alt=""></span></div>
           <div class="pk"><b>Walk-In</b><s>Upto 40% Off</s><span class="ill"><svg viewBox="0 0 48 40"><path d="M8 14h32l-3-7H11zM10 14v22h28V14"/><path d="M20 36V24h8v12"/></svg></span></div>
           <div class="pk"><b>Foodie</b><s>Awards winners</s><span class="ill"><svg viewBox="0 0 48 40"><path d="M16 6h16v8a8 8 0 0 1-16 0zM16 9h-5a5 5 0 0 0 6 7M32 9h5a5 5 0 0 1-6 7M24 22v8M17 34h14l-2-4H19z"/></svg></span></div>
         </div>
@@ -471,7 +561,7 @@ body{font-family:'Figtree','Roboto',-apple-system,"Segoe UI",Helvetica,Arial,san
           <div class="dtg"><div><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Date</span><b>Tonight</b></div><div><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke="#fff"/></svg>Time</span><b>08:30 PM</b></div><div><span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0z"/><circle cx="17" cy="9" r="2.5"/><path d="M15 14a5 5 0 0 1 7 5h-5"/></svg>Guests</span><b>4</b></div></div>
           <div class="who2"><b class="pnm">Neha</b><span class="dir">Get Directions ➤</span></div></div>
         <div class="bdc off"><div class="ot">Offers</div><span class="o1">Restaurant Offer</span><b id="bko">Flat 30% Off On Entire Bill.</b></div>
-        <div class="nudge v3" onclick="open_('booking')"><div class="k">Before dinner</div><div class="h">Shop today, pay tonight's bill with the EazyPoints</div>
+        <div class="nudge v3 sug" onclick="open_('booking')"><div class="k">Before dinner</div><div class="h">Shop today, earn EazyPoints for your next dinner</div>
           <div class="icons"><img src="logos/app/myntra.webp" alt=""><img src="logos/app/nykaa.webp" alt=""><img src="logos/app/ajio.webp" alt=""><img src="logos/app/flipk.webp" alt=""><span>+45 brands</span></div><span class="cta">Start earning ›</span></div>
         <div style="height:90px"></div>
       </div>
@@ -492,7 +582,7 @@ body{font-family:'Figtree','Roboto',-apple-system,"Segoe UI",Helvetica,Arial,san
           <div class="li"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m9 14-1 7 4-2 4 2-1-7"/></svg></i><b>Prime Membership</b><em id="psv2">Saved ₹1,004</em><span>›</span></div>
           <div class="li" onclick="open_('cards')"><i><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 17h4"/></svg></i><b>IndusInd Credit Card</b><em>Apply Now</em><span>›</span></div>
           <div class="li" data-go="3"><i><svg viewBox="0 0 24 24"><path d="M4 6l8 6-8 6M12 6l8 6-8 6"/></svg></i><b>Redeem EazyPoints</b><u id="ppill">5,768 Points</u><span>›</span></div>
-          <div class="li new" onclick="open_('wallet')"><i class="stk"><img src="logos/app/myntra.webp" alt=""><img src="logos/app/nykaa.webp" alt=""></i><b>Shop &amp; Earn</b><em class="tag">NEW</em><span>›</span><s>EazyPoints on Myntra, Nykaa, AJIO and 46 more</s></div>
+          <div class="li new sug" onclick="open_('wallet')"><i class="stk"><img src="logos/app/myntra.webp" alt=""><img src="logos/app/nykaa.webp" alt=""></i><b>Shop &amp; Earn</b><em class="tag">NEW</em><span>›</span><s>EazyPoints on Myntra, Nykaa, AJIO and 46 more</s></div>
         </div>
         <div class="mpl2"><div class="li"><i><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M17 11v6M14 14h6"/></svg></i><b>Refer &amp; Earn</b><span>›</span></div></div>
         <div style="height:30px"></div>
@@ -506,7 +596,7 @@ body{font-family:'Figtree','Roboto',-apple-system,"Segoe UI",Helvetica,Arial,san
         <div class="vhd"><span data-go="2">‹</span><div><b>Your Balance</b><s class="balv">5,768</s></div></div>
         <div class="vtab"><b>Redeem Voucher</b><span>My Voucher</span><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></i></div>
         <div class="vchip"><b>All</b><span>Events</span><span>Hotel</span><span>Food</span><span>Health</span><span>Travel</span></div>
-        <div class="vearn" onclick="open_('wallet')"><img src="logos/jar.webp" alt=""><div><b>Need more EazyPoints?</b><s>Shop &amp; Earn at 49 brands, then come back to redeem</s></div><span>›</span></div>
+        <div class="vearn sug" onclick="open_('wallet')"><img src="logos/jar.webp" alt=""><div><b>Need more EazyPoints?</b><s>Shop &amp; Earn at 49 brands, then come back to redeem</s></div><span>›</span></div>
         <div class="vgrid" id="vopen"></div>
         <div class="vlkh" id="vlkh"></div>
         <div class="vgrid" id="vlock"></div>
@@ -523,7 +613,7 @@ body{font-family:'Figtree','Roboto',-apple-system,"Segoe UI",Helvetica,Arial,san
         <div class="epl">
           <div class="epc"><div class="ic">★</div><div><div class="t">EazyDiner Prime</div><div class="s">Welcome EazyPoints when you join, 2X on every booking</div></div><div class="up"><small>Upto</small><b><img src="logos/eazypoints.png" alt="" width="16" height="16">2000</b></div></div>
           <div class="epc"><div class="ic">₹</div><div><div class="t">Pay.Earn.Repeat</div><div class="s">Pay restaurant bills with PayEazy</div></div><div class="up"><small>Upto</small><b><img src="logos/eazypoints.png" alt="" width="16" height="16">150</b></div></div>
-          <div class="epc new" onclick="open_('wallet')"><span class="tag">NEW</span><div class="ic"><img src="logos/app/myntra.webp" alt=""></div><div><div class="t">Shop &amp; Earn</div><div class="s">EazyPoints on every confirmed order at Myntra, Nykaa, AJIO and more</div>
+          <div class="epc new sug" onclick="open_('wallet')"><span class="tag">NEW</span><div class="ic"><img src="logos/app/myntra.webp" alt=""></div><div><div class="t">Shop &amp; Earn</div><div class="s">EazyPoints on every confirmed order at Myntra, Nykaa, AJIO and more</div>
             <div class="epstrip"><img src="logos/app/nykaa.webp" alt=""><img src="logos/app/ajio.webp" alt=""><img src="logos/app/flipk.webp" alt=""><img src="logos/app/amazon.webp" alt=""><img src="logos/app/derma.webp" alt=""></div><span class="go">Start earning</span></div></div>
           <div class="epc cc" onclick="open_('cards')"><div class="ic"><img src="logos/cc/idb-platinum.webp" alt=""></div><div><div class="t">EazyDiner IndusInd Bank Credit Card</div><div class="s">2X EazyPoints on the EazyDiner app · 500 welcome EazyPoints</div></div></div>
         </div>
@@ -564,7 +654,7 @@ function paintFrames(){
   $('vopen').innerHTML=op.length?op.map(v=>vcard(v,1)).join(''):'<div class="vnone">No vouchers to redeem yet. Shop &amp; Earn to unlock your first one.</div>';
   $('vlkh').innerHTML=lk.length?`<span>Locked vouchers (${lk.length})</span>`:''; $('vlock').innerHTML=lk.map(v=>vcard(v,0)).join('');
 }
-document.querySelectorAll('.who button').forEach(b=>b.onclick=()=>{ U=b.dataset.u; document.querySelectorAll('.who button').forEach(x=>x.classList.toggle('on',x===b)); paintFrames(); });
+document.querySelectorAll('.who button').forEach(b=>b.onclick=()=>{ U=b.dataset.u; document.querySelectorAll('.who button').forEach(x=>{ x.classList.toggle('on',x===b); x.setAttribute('aria-checked',String(x===b)); }); paintFrames(); });
 /* the EazyDiner app's tab bar: Home, Prime, Pay Bill, Card, Events */
 const RT='<span class="t on" data-go="0"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 16 0v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>Home</span><span class="t"><svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>Prime</span><span class="pb">Pay<br>Bill</span><span class="t" onclick="open_(\'cards\')"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Card</span><span class="t"><em>NEW!</em><svg viewBox="0 0 24 24"><path d="M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/></svg>Events</span>';
 document.querySelectorAll('.rtab').forEach(el=>el.innerHTML=RT);
@@ -587,11 +677,21 @@ const COLS=[...document.querySelectorAll('.row .col')], VIEWS=[...document.query
 let V=0;
 function countUp(el){ if(!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const small=el.querySelector('small'), sm=small?small.outerHTML:'', to=+(el.textContent.replace(/[^0-9]/g,'')); if(!to) return; const t0=performance.now();
   const f=now=>{ const k=Math.min(1,(now-t0)/1000), e=1-Math.pow(1-k,3); el.innerHTML=Math.round(to*e).toLocaleString('en-IN')+sm; if(k<1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
-function show(i){ V=(i+COLS.length)%COLS.length;  COLS.forEach((c,j)=>c.classList.toggle('on',j===V)); VIEWS.forEach((b,j)=>{ b.classList.toggle('on',j===V); b.setAttribute('aria-selected',String(j===V)); }); }
+const PCAP=['A Shop &amp; Earn tile in <b>What\'s Your Pick?</b>, next to Book a Table and Walk-In. It shows the brands on offer.',
+  'Right after a table is booked: shop before dinner and earn EazyPoints towards the next one.',
+  'A Shop &amp; Earn row on <b>My Profile</b>, just below Redeem EazyPoints.',
+  'When a member is short of points: a nudge to earn more. Locked vouchers show how many points are still needed.',
+  'Shop &amp; Earn listed as a new way to earn on the <b>EazyPoints</b> page.'];
+const PCAPS=['Shop &amp; Earn tile on the home screen','Nudge on the booking confirmation','Row on My Profile','Earn-more strip on Redeem Voucher','New way to earn on the EazyPoints page'];
+const FROM=['home','booking','wallet','wallet','wallet'];
+function paintCap(){ const c=document.getElementById('pcap'), t=document.getElementById('phcapt'); if(c) c.innerHTML=PCAP[V]; if(t) t.innerHTML=PCAPS[V]; }
+function show(i){ V=(i+COLS.length)%COLS.length; paintCap();  COLS.forEach((c,j)=>c.classList.toggle('on',j===V)); VIEWS.forEach((b,j)=>{ b.classList.toggle('on',j===V); b.setAttribute('aria-selected',String(j===V)); }); }
 VIEWS.forEach(b=>b.onclick=()=>show(+b.dataset.v));
 document.querySelectorAll('.views [data-step]').forEach(b=>b.onclick=()=>show(V+ +b.dataset.step));
 document.querySelectorAll('[data-go]').forEach(s=>{ s.style.cursor='pointer'; s.onclick=e=>{ e.stopPropagation(); show(+s.dataset.go); }; });
 document.addEventListener('keydown',e=>{ if(document.getElementById('ov').classList.contains('on')) return; if(e.key==='ArrowRight') show(V+1); if(e.key==='ArrowLeft') show(V-1); });
+document.getElementById('gopen').onclick=()=>open_(FROM[V]);
+paintCap();
 </script>
 </body>
 </html>

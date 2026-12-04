@@ -1046,3 +1046,13 @@ body{font-family:var(--sans);letter-spacing:-.003em}
 .eci .pr{margin-top:28px}
 
 #ecb-bill{display:none}
+
+/* (i) tooltips — explain placeholders and proposals in place (engine: tip()). Hover on desktop, tap on phones (focus). */
+.tipi{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:rgba(38,38,38,.12);color:#262626;font:italic 700 10.5px/1 Georgia,serif;margin-left:6px;vertical-align:1px;cursor:help;position:relative;outline:none;flex:none}
+.tipi.dk{background:rgba(255,255,255,.28);color:#fff}
+.tipi::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:230px;background:#262626;color:#fff;font:400 12px/1.45 Roboto,-apple-system,sans-serif;font-style:normal;letter-spacing:0;text-transform:none;text-align:left;white-space:normal;padding:9px 11px;border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:0;visibility:hidden;transition:opacity .15s;z-index:60;pointer-events:none}
+.tipi.r::after{left:auto;right:-8px;transform:none}
+.tipi.l::after{left:-8px;transform:none}
+.tipi.b::after{bottom:auto;top:calc(100% + 8px)}
+.tipi:hover::after,.tipi:focus::after{opacity:1;visibility:visible}
+.tipi:focus-visible{box-shadow:0 0 0 2px #FF4815}

@@ -6,7 +6,8 @@ set -e
 cd "$(dirname "$0")"
 
 # 1. refresh site/ (what Vercel serves) from the latest source
-if npm run build; then python3 scripts/make_site.py; else echo "Build failed - pushing the site/ already in the folder"; fi
+if ! npm run build; then echo "Build failed - nothing pushed. Fix the error above and run again."; exit 1; fi
+python3 scripts/make_site.py
 
 # 2. git: first-time setup
 [ -d .git ] || git init -b main
