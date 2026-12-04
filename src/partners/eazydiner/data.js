@@ -118,8 +118,8 @@ const RANK = {
   priya: ['myntra','ajio','nykaa','amazon','dotkey','manco','croma','bliss'],
 };
 
-const BOOST = { kabir:{id:'amazon', r:8, tag:'Higher rate this week'}, metro:{id:'croma', r:5, tag:'Higher rate this week'}, burg:{id:'forest', r:18, tag:'Prime rate this week'},
-                saver:{id:'pharmeasy', r:22, tag:'Welcome rate on your first order'}, farhan:{id:'mmt', r:8, tag:'Prime rate this week'}, priya:{id:'myntra', r:10, tag:'Prime rate this week'} };
+const BOOST = { kabir:{id:'amazon', r:8, tag:'Higher rate this week'}, metro:{id:'croma', r:5, tag:'Higher rate this week'}, burg:{id:'forest', r:18, tag:'Higher rate this week'},
+                saver:{id:'pharmeasy', r:22, tag:'Welcome rate on your first order'}, farhan:{id:'mmt', r:8, tag:'Higher rate this week'}, priya:{id:'myntra', r:10, tag:'Higher rate this week'} };
 
 const EXCL = {kabir:'dotkey', metro:'manco', burg:'kama', saver:'pharmeasy', farhan:'agoda', priya:'bliss'};
 

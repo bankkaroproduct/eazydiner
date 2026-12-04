@@ -439,6 +439,7 @@ body{background:radial-gradient(120% 90% at 30% 20%,#fff4ee 0%,#f6e7de 45%,#ecd9
 .nl{list-style:none;padding:4px 16px 16px}
 .nl li{padding:9px 0;border-top:1px solid #f0ebe7;font-size:13px;line-height:1.4;color:#555}
 .nl li:first-child{border-top:0}
+.tipi.l::after{left:-8px;transform:none}
 .nl li b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:1px}
 /* the new item on each screen */
 @keyframes sugp{0%,100%{outline-color:rgba(255,72,21,1)}50%{outline-color:rgba(255,72,21,.35)}}
@@ -454,7 +455,7 @@ body{background:radial-gradient(120% 90% at 30% 20%,#fff4ee 0%,#f6e7de 45%,#ecd9
 .tipi:hover::after,.tipi:focus::after{opacity:1;visibility:visible}
 @media (min-width:900px){
   .stage{grid-template-columns:minmax(280px,320px) auto;column-gap:72px}
-  .stage > .guide{grid-column:1;grid-row:1 / 7;align-self:center;max-height:100vh;overflow:auto;padding:16px 4px 16px 0}
+  .stage > .guide{grid-column:1;grid-row:1 / 7;align-self:center;padding:16px 0}
 }
 @media (max-width:899px){ .guide{margin:0 auto 18px} }
 @media (max-width:460px){
@@ -474,12 +475,12 @@ body{background:radial-gradient(120% 90% at 30% 20%,#fff4ee 0%,#f6e7de 45%,#ecd9
   <aside class="guide">
     <div class="eyebrow">CashKaro × EazyDiner · prototype</div>
     <h1>Shop &amp; Earn on EazyDiner</h1>
-    <p class="intro">Members earn EazyPoints shopping at 49 brands. Tap anything on the phone.</p>
+    <p class="intro">Members earn EazyPoints shopping at 49 brands. Tap the outlined item on the phone to try it.</p>
 
     <div class="gk">You're viewing as</div>
     <button class="vas" id="vas" aria-haspopup="dialog"><span class="av2" id="vasav">A</span><span><b id="vasn">Aarav</b><s id="vast">New to Shop &amp; Earn</s></span><em>Change</em></button>
 
-    <div class="gk">Suggested placements in your app<span class="tipi" tabindex="0" role="note" data-tip="Only the item outlined in orange is new. The rest of each screen is the EazyDiner app recreated for illustration." onclick="event.stopPropagation()">i</span></div>
+    <div class="gk">Suggested placements in your app<span class="tipi l" tabindex="0" role="note" data-tip="Only the item outlined in orange is new. The rest of each screen is the EazyDiner app recreated for illustration." onclick="event.stopPropagation()">i</span></div>
     <div class="views" role="tablist" aria-label="Placement">
       <button class="on" data-v="0" role="tab"><b>1</b>Home</button>
       <button data-v="1" role="tab"><b>2</b>After booking</button>
@@ -490,7 +491,7 @@ body{background:radial-gradient(120% 90% at 30% 20%,#fff4ee 0%,#f6e7de 45%,#ecd9
 
     <button class="gopen" id="gopen">Open Shop &amp; Earn ›</button>
 
-    <div class="glinks"><button id="gnotes">What's illustrative?</button><span>·</span><span>Questions? Reply to the email</span></div>
+    <div class="glinks"><button id="gnotes">Assumptions</button><span>·</span><span>Questions? Reply to the email</span></div>
   </aside>
 
   <dialog class="dlg" id="dlgwho" aria-label="Choose an EazyDiner user">
@@ -498,19 +499,18 @@ body{background:radial-gradient(120% 90% at 30% 20%,#fff4ee 0%,#f6e7de 45%,#ecd9
     <div class="who">
       <button data-u="kabir"><span class="av2">A</span><span><b>Aarav · New</b><s>First visit: sees the welcome steps</s></span></button>
       <button data-u="metro"><span class="av2">N</span><span><b>Neha · Member</b><s>5,768 EazyPoints, shops often</s></span></button>
-      <button data-u="burg"><span class="av2">M</span><span><b>Meera · Prime<span class="tipi" tabindex="0" role="note" data-tip="We suggest Prime members earn 1.5× the standard rate at every brand. To be agreed with EazyDiner." onclick="event.stopPropagation()">i</span></b><s>Higher rate on every brand</s></span></button>
+      <button data-u="burg"><span class="av2">M</span><span><b>Meera · Prime</b><s>Prime member, 19,240 EazyPoints</s></span></button>
       <button data-u="priya"><span class="av2">P</span><span><b>Priya · Prime</b><s>Orders on the way</s></span></button>
     </div>
   </dialog>
 
-  <dialog class="dlg" id="dlgnotes" aria-label="What's illustrative">
-    <div class="dh"><b>What's illustrative</b><button class="dx" aria-label="Close">×</button></div>
+  <dialog class="dlg" id="dlgnotes" aria-label="Assumptions">
+    <div class="dh"><b>Assumptions</b><button class="dx" aria-label="Close">×</button></div>
     <ul class="nl">
       <li><b>Rates and point values</b>Placeholders. ₹1 per EazyPoint is used for illustration; EazyDiner sets the real value.</li>
       <li><b>One balance</b>Shopping points join the member's existing EazyPoints, once the brand confirms the order.</li>
-      <li><b>Prime earns more</b>Our suggestion, to be agreed.</li>
       <li><b>Card offers</b>A separate, optional idea.</li>
-      <li><b>Offline stores</b>A later phase.</li>
+      <li><b>Your app's screens</b>Recreated to show where Shop &amp; Earn would sit. Their numbers are for illustration.</li>
     </ul>
   </dialog>
 
@@ -534,15 +534,14 @@ body{background:radial-gradient(120% 90% at 30% 20%,#fff4ee 0%,#f6e7de 45%,#ecd9
         </div>
         <div class="rh2">Bank Offers</div>
         <div class="boffs">
-          <div class="bo"><div class="bh idb">IndusInd Bank</div><b>25% Off</b><s>Up to ₹1,000</s><u>EazyDiner Signature CC</u><span class="ap">Apply Now ›</span></div>
-          <div class="bo"><div class="bh axis">AXIS BANK</div><b>₹1,000</b><s>Flat Off</s><u>with Axis Bank debit and credit cards</u></div>
+          <div class="bo"><div class="bh idb">IndusInd Bank</div><b>20% Off</b><s>Up to ₹500</s><u>EazyDiner IndusInd Platinum card</u><span class="ap">Apply Now ›</span></div>
+          <div class="bo"><div class="bh axis">AXIS BANK</div><b>₹1,000</b><s>Flat Off</s><u>Burgundy &amp; premium cards, bills ₹5,000+</u></div>
           <div class="bo"><div class="bh hdfc">HDFC BANK</div><b>10% Off</b><s>Up to ₹1,500</s><u>with HDFC Times credit card</u></div>
         </div>
         <div class="rh2">Top 10 Trending Restaurants</div>
         <div class="trend"><div class="tr a"><i>1</i><b>The Copper Kettle</b><s>Continental · 15% Off + 25% Off</s></div><div class="tr b"><i>2</i><b>Saffron Court</b><s>North Indian · Prime 40% Off</s></div><div class="tr c"><i>3</i><b>Noodle Theory</b><s>Pan-Asian · 25% Off</s></div></div>
         <div style="height:70px"></div>
       </div>
-      <div class="cprof"><span class="av sm">N</span><div><b>Let's complete your Profile ›</b><s>Earn <em>100 EazyPoints</em> on completion!</s></div><span class="x">×</span></div>
       <div class="rtab"></div>
     </div></div></div>
 
@@ -569,7 +568,7 @@ body{background:radial-gradient(120% 90% at 30% 20%,#fff4ee 0%,#f6e7de 45%,#ecd9
       <div class="mphd"><span data-go="0">‹</span><b>My Profile</b></div>
       <div class="body mpb">
         <div class="mpc"><div class="mpu"><span class="av lg">N</span><div><b class="pnm">Neha</b><s>Member since <span class="since">March 2025</span></s></div></div>
-          <div class="mps"><div><span>4/5 steps completed</span><b>Complete profile and get <em>50 EazyPoints</em></b></div><i>›</i></div>
+          <div class="mps"><div><span>4/5 steps completed</span><b>Complete your profile</b></div><i>›</i></div>
           <div class="mpl"><img src="logos/wallet.webp" alt=""><b>Lifetime Savings</b><span id="life">₹15,142</span></div></div>
         <div class="mpp"><div class="pr"><span class="rib">PRIME</span><span class="st" id="pst">Active</span></div><b id="psv">₹1,004</b><s id="pss">Saved with Prime</s><div class="pf"><span id="ptx">That's <em>5x</em> of Prime's price</span><span class="btn" id="pbt">Renew Now</span></div></div>
         <div class="mpl2">
@@ -607,10 +606,10 @@ body{background:radial-gradient(120% 90% at 30% 20%,#fff4ee 0%,#f6e7de 45%,#ecd9
         <div class="eptabs"><span class="on">How to earn</span><span data-go="3">How to redeem</span><span>History</span></div>
         <div class="epl">
           <div class="epc"><div class="ic">★</div><div><div class="t">EazyDiner Prime</div><div class="s">Welcome EazyPoints when you join, 2X on every booking</div></div><div class="up"><small>Upto</small><b><img src="logos/eazypoints.png" alt="" width="16" height="16">2000</b></div></div>
-          <div class="epc"><div class="ic">₹</div><div><div class="t">Pay.Earn.Repeat</div><div class="s">Pay restaurant bills with PayEazy</div></div><div class="up"><small>Upto</small><b><img src="logos/eazypoints.png" alt="" width="16" height="16">150</b></div></div>
+          <div class="epc"><div class="ic">₹</div><div><div class="t">PayEazy</div><div class="s">Pay restaurant bills in the app and earn EazyPoints</div></div></div>
           <div class="epc new sug" onclick="open_('wallet')"><span class="tag">NEW</span><div class="ic"><img src="logos/app/myntra.webp" alt=""></div><div><div class="t">Shop &amp; Earn</div><div class="s">EazyPoints on every confirmed order at Myntra, Nykaa, AJIO and more</div>
             <div class="epstrip"><img src="logos/app/nykaa.webp" alt=""><img src="logos/app/ajio.webp" alt=""><img src="logos/app/flipk.webp" alt=""><img src="logos/app/amazon.webp" alt=""><img src="logos/app/derma.webp" alt=""></div><span class="go">Start earning</span></div></div>
-          <div class="epc cc" onclick="open_('cards')"><div class="ic"><img src="logos/cc/idb-platinum.webp" alt=""></div><div><div class="t">EazyDiner IndusInd Bank Credit Card</div><div class="s">2X EazyPoints on the EazyDiner app · 500 welcome EazyPoints</div></div></div>
+          <div class="epc cc" onclick="open_('cards')"><div class="ic"><img src="logos/cc/idb-platinum.webp" alt=""></div><div><div class="t">EazyDiner IndusInd Bank Credit Card</div><div class="s">500 welcome EazyPoints · 3 months of Prime</div></div></div>
         </div>
       </div>
     </div></div></div>
@@ -649,7 +648,7 @@ function paintFrames(){
   $('vopen').innerHTML=op.length?op.map(v=>vcard(v,1)).join(''):'<div class="vnone">No vouchers to redeem yet. Shop &amp; Earn to unlock your first one.</div>';
   $('vlkh').innerHTML=lk.length?`<span>Locked vouchers (${lk.length})</span>`:''; $('vlock').innerHTML=lk.map(v=>vcard(v,0)).join('');
 }
-const WHO={kabir:['Aarav','New to Shop &amp; Earn'],metro:['Neha','Member · 5,768 EazyPoints'],burg:['Meera','Prime member'],priya:['Priya','Prime · orders on the way']};
+const WHO={kabir:['Aarav','New to Shop &amp; Earn'],metro:['Neha','Member · 5,768 EazyPoints'],burg:['Meera','Prime · 19,240 EazyPoints'],priya:['Priya','Prime · orders on the way']};
 function paintWho(){ const w=WHO[U]; document.getElementById('vasn').innerHTML=w[0]; document.getElementById('vast').innerHTML=w[1]; document.getElementById('vasav').textContent=w[0][0]; document.querySelectorAll('.dlg .who button').forEach(x=>x.classList.toggle('on',x.dataset.u===U)); }
 document.querySelectorAll('.dlg .who button').forEach(b=>b.onclick=()=>{ U=b.dataset.u; paintFrames(); paintWho(); document.getElementById('dlgwho').close(); });
 const DLG=id=>document.getElementById(id);
