@@ -324,9 +324,12 @@ function paint(){ paintSide();
   const dark = AUTH.includes(S.screen);
   $('#app').classList.toggle('dark', dark);
   const tb=$('#tabbar'); tb.hidden = !ROOTS.includes(S.screen);
-  if(!tb.hidden) tb.innerHTML = TABS.map(([id,n,d])=>`<button class="${S.screen===id?'on':''}" onclick="tab('${id}')">${ic(d)}<span>${n}</span></button>`).join('');
+  if(!tb.hidden){ const bs=TABS.map(([id,n,d])=>`<button class="${S.screen===id?'on':''}" onclick="tab('${id}')">${ic(d)}<span>${n}</span></button>`);
+    if(BANK.centreWallet && S.user) bs.splice(Math.ceil(bs.length/2),0,`<button class="pbill" onclick="S.sheet={kind:'edwallet'};paint()" aria-label="My EazyPoints"><span class="pc">My<br>Points</span><span class="pl">${fmtN(toU(edTotal()))}</span></button>`);
+    tb.innerHTML = bs.join(''); tb.classList.toggle('edtb', !!BANK.dineHome); }
+  $('#app').classList.toggle('edblk', !!BANK.dineHome && (S.screen==='home' || (S.screen==='ccdetail' && !!document.querySelector('#screen .ecp'))));
   if(PHASES) decoratePhases();
-  if(TUT) tutSync(); animSync(); edFab();
+  if(TUT) tutSync(); animSync(); edFab(); edCalcPaint();
 }
 function decoratePhases(){
   document.querySelectorAll('#screen [onclick], #tabbar [onclick]').forEach(el=>{
@@ -499,7 +502,7 @@ async function liveConsent(){
 
 /* ================= AUTH FLOW ================= */
 let T=[]; function later(f,ms){ T.push(setTimeout(f,ms)); } function clearT(){ T.forEach(clearTimeout); T=[]; }
-function boot(){ if(LIVE){ liveEntry(); return; } if(TOKEN_ENTRY){ const h=hashArgs(); if(h.u && USERS.find(x=>x.id===h.u)) S.user=h.u; if(!S.user) S.user=USERS[0].id; S.from=h.from||null; if(h.tut==='0'){ S.tutSeen={}; S.tutSeen[S.user]=true; } if(S.from==='cards' && CCARDS){ go('ccards',{},true); return; } S.screen='splash'; paint(); later(()=>{ enterApp(); }, 1400); return; }
+function boot(){ if(LIVE){ liveEntry(); return; } if(TOKEN_ENTRY){ const h=hashArgs(); if(h.u && USERS.find(x=>x.id===h.u)) S.user=h.u; if(!S.user) S.user=USERS[0].id; S.from=h.from||null; if(h.tut==='0'){ S.tutSeen={}; S.tutSeen[S.user]=true; } if(S.from==='cards' && CCARDS){ if(CCARDS.ed && CCARDS.ed.pages){ go('ccdetail',{c:'idb-signature'},true); S.sheet={kind:'edcardpop',c:'idb-platinum'}; paint(); } else go('ccards',{},true); return; } S.screen='splash'; paint(); later(()=>{ enterApp(); }, 1400); return; }
   S.screen='splash'; paint(); later(()=>{ S.ob=0; go('first',{},true); }, 1400); }
 function signIn(id){ clearT(); S.user=id; Object.assign(TR,{tab:'flights',from:null,to:'Goa',date:TDATES[0],nights:2,guests:2,results:null,busy:false}); S.otp=''; go('otp',{},true); let i=0; const code='481902'; later(function step(){ S.otp=code.slice(0,++i); otpTick(); if(i<6) later(step, 230); else later(()=>{ if(user().first && !S.welcomed[S.user]) go('found',{},true); else enterApp(); }, 900); }, 1100); }
 function otpTick(){ const boxes=document.querySelectorAll('.otp div'); if(!boxes.length) return; boxes.forEach((d,i)=>{ const c=S.otp[i]||''; if(d.textContent!==c){ d.textContent=c; d.classList.add('fill'); } d.classList.toggle('on', i===S.otp.length); }); const a=$('.autofill span:last-child'); if(a) a.textContent = S.otp.length<6 ? 'Reading OTP from your messages' : 'Verified'; }
@@ -569,19 +572,17 @@ function brandCell(b){ const r=b.store?{n:b.off+'%',s:'off in store'}:rateU(myRa
   return `<div class="gcell" onclick="${tapped}">${logo(b)}<div><div class="nm">${b.n}</div><div class="rate2">${r.n}<small>${r.s}</small></div></div>${bo?`<span class="chip gold">${bo.tag}</span>`:isExcl(b)?`<span class="chip ax">Exclusive rate</span>`:''}</div>`; }
 function brandGrid(list){ if(BANK.dineHome) return list.length ? `<div class="pgrid">${list.map(b=>b.store?brandCell(b):tile(b)).join('')}</div>` : `<div class="empty">No brands match that.</div>`; return list.length ? `<div class="grid">${list.map(brandCell).join('')}</div>` : `<div class="empty">No brands match that.</div>`; }
 /* EazyDiner-app style header: location line + search with the member's own brands cycling in the placeholder */
-function edHeader(u){ const c=card(), tier=c.id==='prime'?'Prime member':c.id==='cobrand'?'IndusInd cardholder':'EazyDiner member', picks=(RANK[S.user]||[]).map(id=>brand(id)).filter(b=>b&&P1(b)).slice(0,6).map(b=>b.n);
+function edHeader(u){ const c=card(), prime=c.id==='prime'||c.id==='cobrand', picks=(RANK[S.user]||[]).map(id=>brand(id)).filter(b=>b&&P1(b)).slice(0,6).map(b=>b.n);
   if(!picks.length) picks.push('Myntra','Nykaa','AJIO');
-  return `<div class="edtop"><div class="loc">${ic(I.pin)}<span><b>${esc(u.city)}</b><s>${tier} · Shop &amp; Earn</s></span></div><button class="avatar" onclick="go('profile')">${esc(u.n[0])}</button></div>
-  <button class="edsearch" onclick="edSearch()">${ic(I.search)}<span>Search for <em class="phc" data-picks="${esc(picks.join('|'))}">“${esc(picks[0])}”</em></span></button>`; }
+  return `<div class="edhd"><div class="edtop"><div class="loc">${ic(I.pin)}<b>${esc(u.city)}</b></div><span class="bprime${prime?' on':''}"><svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>${prime?'Prime':'Be Prime'}</span><button class="edpts" onclick="S.sheet={kind:'edwallet'};paint()" aria-label="My EazyPoints">${LOGOS.eazypoints?`<img src="${LOGOS.eazypoints}" alt="">`:''}<b>${fmtN(toU(edTotal()))}</b></button><button class="avatar" onclick="go('profile')">${esc(u.n[0])}</button></div>
+  <button class="edsearch" onclick="edSearch()">${ic(I.search)}<span>Search for <em class="phc" data-picks="${esc(picks.join('|'))}">“${esc(picks[0])}”</em></span></button></div>`; }
 function edSearch(){ tab('brands'); setTimeout(()=>{ const q=document.getElementById('q'); if(q) q.focus(); },60); }
 /* scale the whole phone to fit the window, keeping its 390×844 layout (no squeezing) */
 function fitPhone(){ const p=document.querySelector('.stage > .phone'); if(!p) return; p.style.zoom = innerWidth<=480 ? '' : String(Math.min(1,(innerHeight-40)/844)); }
 addEventListener('resize',fitPhone); setTimeout(fitPhone,0);
 setInterval(()=>{ const el=document.querySelector('.edsearch .phc'); if(!el) return; const p=(el.dataset.picks||'').split('|'); if(p.length<2) return; const i=((+el.dataset.i||0)+1)%p.length; el.dataset.i=i; el.classList.remove('roll'); void el.offsetWidth; el.textContent='“'+p[i]+'”'; el.classList.add('roll'); }, 2400);
 /* floating wallet button (root screens): opens a balance sheet */
-function edFab(){ if(!BANK.dineHome || !LOGOS.wallet) return; let f=$('#edfab');
-  if(!f){ $('#app').insertAdjacentHTML('beforeend','<button id="edfab" class="edfab" aria-label="EazyPoints wallet" onclick="S.sheet={kind:\'edwallet\'};paint()"></button>'); f=$('#edfab'); }
-  const show=!!S.user && ROOTS.includes(S.screen) && S.screen!=='ccards' && !S.sheet; f.hidden=!show; if(show) f.innerHTML=`<img src="${LOGOS.wallet}" alt=""><span>${fmtN(toU(edTotal()))}</span>`; }
+function edFab(){ const f=$('#edfab'); if(f) f.hidden=true; }   /* the balance now sits in the tab bar's centre button (EazyDiner's Pay Bill spot) */
 /* Home banner carousel (replaces the balance card; the wallet button carries the balance). Slides: boost, vouchers, EazyDiner card, launch rates */
 function edBanners(tot, fb, bo){ const g=BANK.goal||{step:1000}, pts=toU(tot), u=unit(), n=Math.floor(pts/g.step), left=(n+1)*g.step-pts, s=[];
   const slide=(cls,go,k,h,cta,art)=>`<div class="bn bn2 ${cls}" onclick="${go}"><div class="tx"><div class="kk">${k}</div><div class="h">${h}</div><span class="go">${cta}${ic(I.chev)}</span></div><div class="art">${art}</div></div>`;
@@ -609,6 +610,38 @@ function brandsED(){ const sects=brandSections(), f=S.bcat||'', cats=CATS.filter
   <div class="sec"><div class="h2">Trending offers</div><span class="sub">Ends Sunday</span></div><div class="strip">${sects.boost.map(tile).join('')}</div>
   <div class="sec"><div class="h2">All brands</div><span class="sub">A to Z</span></div>${brandGrid(ALL().filter(P1).sort((a,b)=>a.n.localeCompare(b.n)))}`}<div id="results"></div>`}
   <div style="height:90px"></div>`; }
+/* EazyDiner IndusInd card page, laid out like the card page in the EazyDiner app: Signature / Platinum tabs, benefit slides, savings calculator, FAQs */
+function edCardPage(c){ const E=CCARDS.ed, P=E.pages[c.id], order=['idb-signature','idb-platinum'].filter(id=>E.pages[id]);
+  const icons=['pharmeasy','nykaa','ajio','myntra','mamaearth'].map(id=>LOGOS['app_'+id]).filter(Boolean);
+  const art={movie:`<div class="ecart movie"><svg viewBox="0 0 64 64"><path d="M8 20a4 4 0 0 1 4-4h40a4 4 0 0 1 4 4v6a6 6 0 0 0 0 12v6a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4v-6a6 6 0 0 0 0-12z"/><path d="M40 16v32" stroke-dasharray="3 4"/><path d="m24 26 2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z"/></svg></div>`,
+    prime:`<div class="ecart prime"><span class="w">eazydiner</span><span class="r">PRIME</span></div>`,
+    brands:`<div class="ecart brands">${icons.map(s=>`<img src="${s}" alt="">`).join('')}${LOGOS.edmark?`<img class="ed" src="${LOGOS.edmark}" alt="">`:''}</div>`,
+    shop:`<div class="ecart shop">${LOGOS.jar?`<img src="${LOGOS.jar}" alt="">`:''}</div>`,
+    postcard:`<div class="ecart photo"${LOGOS.vch_postcard?` style="background-image:url(${LOGOS.vch_postcard})"`:''}></div>`};
+  const d=S.ctx.calc||(S.ctx.calc={bill:4000,n:3,shop:30000});
+  const row=(k,l,s,min,max,step)=>`<div class="ecr"><div class="l"><b>${l}</b><s>${s}</s></div><div class="v" id="ecv-${k}"></div></div><div class="ecrg"><span class="bub" id="ecb-${k}"></span><input type="range" min="${min}" max="${max}" step="${step}" value="${d[k]}" oninput="edCalc('${k}',this.value)"></div>`;
+  return `<div class="page ecp${P.dark?' dark':''}">
+    <div class="ecstick"><div class="echd"><button class="back" onclick="ccBack()">${ic(I.back)}<span>Back</span></button></div>
+    <div class="ectabs">${order.map(id=>`<button class="${id===c.id?'on':''}" onclick="S.ctx.c='${id}';paint();$('#screen').scrollTop=0">${E.pages[id].t}</button>`).join('')}</div></div>
+    <div class="echero"><div class="t">${P.t}</div>${P.sub?`<div class="sub">${P.sub}</div>`:''}<div class="cdw"><img src="${LOGOS['cc_'+c.img]}" alt="${c.n}"></div>
+      <div class="big">${P.big}</div>${P.small?`<div class="sm">${P.small}</div>`:''}${P.zero?`<div class="ecz">${P.zero.map(([n,l])=>`<div><b>${n}</b><s>${l}</s></div>`).join('')}</div>`:''}</div>
+    ${P.slides.map(s=>`<div class="ecsl">${art[s.art]||''}<div class="h">${s.h}</div>${s.s?`<div class="s">${s.s}</div>`:''}</div>`).join('')}
+    <div class="ecmore">Think the benefits are over?<b>Not yet!</b></div>
+    <div class="eccalc" data-c="${c.id}"><div class="h2">Calculate your savings</div>
+      <div class="tot"><s>Total saving in a year</s><b id="ectot"></b></div>
+      ${row('n','Eating out','/month',1,8,1)}${row('shop','Online shopping','/month',0,100000,5000)}${row('bill','Average bill','/visit',1000,15000,500)}
+      <div class="ecbrk"><div class="ep"><span>Plus, on Shop &amp; Earn</span><b id="ecs-e"></b></div></div></div>
+    <div class="ecfaq"><div class="h2">Frequently asked questions</div>${P.faq.map(([q,a])=>`<details><summary>${q}<i></i></summary><p>${a}</p></details>`).join('')}</div>
+    <div class="ecapply"><b>Eazy Apply</b><s>in 3 minutes!</s></div>
+    <div class="gap"></div><div class="sticky ecsticky"><button class="cta" onclick="go('ccapply',{c:'${c.id}'})">Apply now</button></div></div>`; }
+function edCalc(k,v){ S.ctx.calc[k]=+v; edCalcPaint(); }
+function edCalcPaint(){ const el=document.querySelector('.eccalc'); if(!el || !S.ctx.calc) return; const k=CCARDS.ed.pages[el.dataset.c].calc, d=S.ctx.calc, $$=id=>document.getElementById(id);
+  const prime=0.25*d.bill, per=Math.min(k.visitCap, k.pct/100*(d.bill-prime)), extra=Math.min(k.monthCap, per*Math.min(d.n,k.visits)), dine=d.n*prime+extra, rp=d.shop*k.rp;
+  const rs=['amazon','flipk','myntra','ajio','nykaa'].map(id=>brand(id)).filter(b=>b&&P1(b)&&typeof b.r==='number'), avg=rs.length?rs.reduce((s,b)=>s+b.r,0)/rs.length:5, ep=d.shop/100*avg*2/unit().rate*12;   /* where most online spend goes: the big marketplaces' base rates, 2× on the card */
+  $$('ectot').textContent='₹'+fmtN((dine+rp)*12); $$('ecv-n').textContent='₹ '+fmtN(dine); $$('ecv-shop').textContent='₹ '+fmtN(rp); $$('ecv-bill').textContent='₹ '+fmtN(d.bill);
+  $$('ecb-n').textContent=d.n+(d.n>1?' Times':' Time'); $$('ecb-shop').textContent='₹'+fmtN(d.shop); $$('ecb-bill').textContent='₹'+fmtN(d.bill);
+  $$('ecs-e').textContent=fmtN(ep)+' '+unit().n+' a year';
+  el.querySelectorAll('.ecrg').forEach(g=>{ const r=g.querySelector('input'), pc=(r.value-r.min)/(r.max-r.min)*100; r.style.setProperty('--p',pc+'%'); g.style.setProperty('--p',pc); }); }
 /* Cards tab: one listing of every card with an EazyDiner benefit. The EazyDiner IndusInd cards are showcased in a pop-up (edcardpop) instead of taking the page. */
 function ccAll(){ const E=CCARDS.ed, M=CCARDS.more||{groups:[]};
   const ed=E.cards.map(c=>({id:c.id, img:c.img, n:c.n, bank:c.bank, perk:c.perk, meta:c.meta, fee:c.fee, ed:true, tags:['ed','prime','pay']}));
@@ -1083,6 +1116,7 @@ ccards(){ if(CCARDS.ed) return edcards(); const C=CCARDS, h=C.hero;
     <div class="b">${c.b}</div><div class="fee">${c.fee}</div>${c.save?`<div class="save">Est. net savings ${c.save}/yr*</div>`:''}<button class="cta ghost" onclick="go('ccapply',{c:'${c.id}'})">Apply now</button></div>`).join('')}
   <div class="fine ccfoot">${C.foot}</div><div style="height:24px"></div>`; },
 ccdetail(){ const c=ccFind(S.ctx.c); if(!c) return `${hdr(null)}<div class="empty">This card is not listed right now.</div>`;
+  if(c.ed && CCARDS.ed.pages && CCARDS.ed.pages[c.id]) return edCardPage(CCARDS.ed.cards.find(x=>x.id===c.id));
   const E=CCARDS.ed, full=c.ed?E.cards.find(x=>x.id===c.id):null, prime=c.tags.includes('prime')&&!c.ed;
   const steps = c.ed ? null : prime ? [['Get the card','Apply with the bank and activate the card'],['Turn on EazyDiner Prime','As the card\'s terms describe, then book on EazyDiner'],['Save 25–50%','At 2,000+ restaurants and bars']]
     : [['Book or walk in','At any restaurant that takes PayEazy'],['Pay the bill in the EazyDiner app','Choose PayEazy at the table'],['Pay with this card','The bank\'s offer is applied at checkout']];
@@ -1100,19 +1134,23 @@ ccapply(){ const C=CCARDS, c=(C.ed?[...C.ed.cards,...(C.more?C.more.groups.flatM
     <div class="h2">Taking you to ${c?c.bank:C.hero.to} to apply…</div><div class="sub">Finish your application on the bank's secure page. Approval and card benefits are decided by the bank.</div>
     <div class="tip">${C.track}</div></div>
   <div class="ccfootbar"><button class="cta" onclick="back()">Back to Credit Cards</button></div>`; },
-edvouch(){ const V=BANK.vouchers||[], pts=toU(edTotal()), u=unit(), f=S.ctx.f||'all', coin=`<span class="coin">${LOGOS.eazypoints?`<img src="${LOGOS.eazypoints}" alt="">`:''}</span>`;
-  const ok=V.filter(v=>v.pts<=pts), lk=V.filter(v=>v.pts>pts), show=f==='ok'?ok:f==='lk'?lk:[...ok,...lk];
-  const vcard=v=>{ const open=v.pts<=pts, img=LOGOS['vch_'+v.id]; return `<div class="vc ${open?'':'lk'}">
-      <div class="vi ${img?'':'dine'}"${img?` style="background-image:url(${img})"`:''}>${img?'':`<b>${v.v}</b><s>${BANK.short}</s>`}${open?'':'<span class="lock">Locked</span>'}</div>
-      <div class="vb"><div class="nm">${v.n}${img&&v.v?' '+v.v:''}</div><div class="d">${v.d}</div>
-        <div class="vr"><span class="pp">${coin}${fmtN(v.pts)}</span>${open?`<button onclick="S.sheet={kind:'edredeem',v:'${v.id}'};paint()">Redeem</button>`:`<span class="need">${fmtN(v.pts-pts)} more</span>`}</div>
-        ${open?'':`<div class="bar"><i style="width:${Math.max(4,Math.round(pts/v.pts*100))}%"></i></div>`}</div></div>`; };
-  return `<div class="page edv"><div class="top"><button class="back" onclick="back()">${ic(I.back)}</button><div class="ttl">Redeem ${u.n}</div><div class="sp"></div></div>
-    <div class="vbal">${coin}<div><b data-count="${pts}">${fmtN(pts)}</b><s>${u.n} available</s></div></div>
-    <div class="vtabs">${[['all','All',V.length],['ok','Unlocked',ok.length],['lk','Locked',lk.length]].map(([k,l,n])=>`<button class="${k===f?'on':''}" onclick="S.ctx.f='${k}';paint()">${l} (${n})</button>`).join('')}</div>
-    <div class="vlist">${show.map(vcard).join('')||'<div class="empty">Nothing here yet.</div>'}</div>
-    <div class="gap"></div>
-    <div class="sticky vsticky"><button class="vhow" onclick="S.sheet={kind:'edunlock'};paint()">How to unlock?${ic(I.chev)}</button></div></div>`; },
+edvouch(){ const V=BANK.vouchers||[], pts=toU(edTotal()), u=unit(), f=S.ctx.f||'All', mine=!!S.ctx.mv;
+  const cats=['All',...new Set(V.map(v=>v.cat).filter(Boolean))], inCat=v=>f==='All'||v.cat===f, ok=V.filter(v=>v.pts<=pts&&inCat(v)), lk=V.filter(v=>v.pts>pts&&inCat(v));
+  const vcard=(v,open)=>{ const img=LOGOS['vch_'+v.id], lg=LOGOS['app_'+v.id]||(v.dine?LOGOS.edmark:null);
+    return `<div class="vg${open?'':' lk'}" onclick="S.sheet={kind:'${open?'edredeem':'edunlock'}'${open?`,v:'${v.id}'`:''}};paint()">
+      <div class="vi${img?'':' dine'}"${img?` style="background-image:url(${img})"`:''}>${img?'':`<b>${v.v}</b>`}${open&&v.isNew?'<span class="nw">New Voucher</span>':''}${open?'':'<span class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Locked</span>'}</div>
+      <div class="lg">${lg?`<img src="${lg}" alt="">`:`<b>${esc(v.n[0])}</b>`}</div>
+      <div class="nm">${v.dine?`${v.n} ${v.v}`:v.n}</div><div class="d">${v.d}</div>
+      <div class="pp">${fmtN(v.pts)} ${u.n}</div>
+      <div class="km">${open?'Know More':`${fmtN(v.pts-pts)} more to unlock`}${ic(I.chev)}</div></div>`; };
+  return `<div class="page edv2"><div class="vhd"><button class="back" onclick="back()">${ic(I.back)}</button><div><b>Your Balance</b><s>${fmtN(pts)}</s></div></div>
+    <div class="vtabs2"><button class="${mine?'':'on'}" onclick="S.ctx.mv=0;paint()">Redeem Voucher</button><button class="${mine?'on':''}" onclick="S.ctx.mv=1;paint()">My Voucher</button><span class="sp"></span>${ic(I.search)}</div>
+    ${mine?`<div class="empty">Vouchers you redeem show up here.</div>`:`
+    <div class="vchips">${cats.map(c=>`<button class="${c===f?'on':''}" onclick="S.ctx.f='${c}';paint()">${c}</button>`).join('')}</div>
+    <div class="vearn" onclick="tab('brands')">${LOGOS.jar?`<img src="${LOGOS.jar}" alt="">`:''}<div><b>Need more ${u.n}?</b><s>Shop &amp; Earn at ${ALL().filter(P1).length} brands</s></div>${ic(I.chev)}</div>
+    ${ok.length?`<div class="vgrid">${ok.map(v=>vcard(v,1)).join('')}</div>`:`<div class="empty">Nothing to redeem in ${f} yet.</div>`}
+    ${lk.length?`<div class="vlkh"><span>Locked vouchers (${lk.length})</span></div><div class="vgrid">${lk.map(v=>vcard(v,0)).join('')}</div>`:''}`}
+    <div style="height:40px"></div></div>`; },
 tutorial(){ const u=unit(), rep=S.ctx&&S.ctx.replay;
   return `<div class="tut" id="tut"><div class="tbg"></div><div class="tanim"></div>
     <video playsinline muted preload="auto" src="${tutVideoUrl()}"></video>
@@ -1135,16 +1173,13 @@ edwallet(){ const u=unit(), g=BANK.goal||{step:1000}, pts=toU(edTotal()), pend=t
     <div class="wtop">${LOGOS.wallet?`<img class="wimg" src="${LOGOS.wallet}" alt="">`:''}<div><div class="k">Your ${u.n} balance</div><div class="v"><span class="coin">${LOGOS.eazypoints?`<img src="${LOGOS.eazypoints}" alt="">`:''}</span>${fmtN(pts)}</div></div></div>
     <div class="wgrid"><div><b>+${fmtN(month)}</b><s>Added this month</s></div><div><b>${fmtN(pend)}</b><s>Pending</s></div><div><b>${n}</b><s>Vouchers ready</s></div></div>
     <button class="cta" onclick="closeSheet();go('edvouch')">Redeem ${u.n}</button><button class="quiet" onclick="closeSheet();tab('points')">See all activity</button></div></div>`; },
-edcardpop(){ const E=CCARDS.ed, c=E.cards.find(x=>x.id===S.sheet.c)||E.cards[0];
-  return `<div class="dim" onclick="if(event.target===this)closeSheet()"><div class="sheet ccpop"><div class="grab"></div>
-    <div class="cpk">The EazyDiner card · with IndusInd Bank</div>
-    <div class="cpart"><div class="glow"></div><div class="cpc"><img src="${LOGOS['cc_'+c.img]}" alt="${c.n}"><span class="sh"></span></div></div>
-    <div class="cpsw">${E.cards.map(x=>`<button class="${x.id===c.id?'on':''}" onclick="S.sheet.c='${x.id}';paint()"><b>${x.short}</b><s>${x.fee}</s></button>`).join('')}</div>
-    <div class="cpv"><div class="k">You get on day one</div><div class="big">${c.worth}</div></div>
-    <div class="cpb">${c.pts.slice(0,3).map(([h,d])=>`<div><i>${ic(I.check)}</i><span><b>${h}</b> · ${d}</span></div>`).join('')}</div>
-    ${c.bill?`<div class="cpbill"><span>${c.bill.k.replace('*','')}</span><b>you pay ${c.bill.rows[c.bill.rows.length-1][1]}</b></div>`:''}
-    <button class="cta" onclick="closeSheet();go('ccapply',{c:'${c.id}'})">Apply for ${c.short}</button><button class="quiet" onclick="closeSheet()">See all cards</button>
-    </div></div>`; },
+edcardpop(){ const E=CCARDS.ed, c=E.cards.find(x=>x.id===S.sheet.c)||E.cards[0], o=E.cards.find(x=>x.id!==c.id)||c, onPage=S.screen==='ccdetail';
+  return `<div class="dim edintro" onclick="if(event.target===this)closeSheet()"><div class="eci"><button class="x" onclick="closeSheet()" aria-label="Close">×</button>
+    <div class="fan"><img class="b" src="${LOGOS['cc_'+o.img]}" alt=""><img class="f" src="${LOGOS['cc_'+c.img]}" alt="${c.n}"></div>
+    ${c.id==='idb-platinum'?'<div class="ru">Now on RuPay</div>':''}
+    <div class="pr">Presenting</div><div class="nm">EazyDiner<br>IndusInd Bank<br>Credit Card</div><div class="tg">A card that elevates you</div>
+    <button class="ap" onclick="closeSheet();go('ccapply',{c:'${c.id}'})">Apply Now</button>
+    <button class="up" onclick="closeSheet();${onPage?'':`go('ccdetail',{c:'${c.id}'})`}"><i>${ic(I.chev)}</i>See benefits</button></div></div>`; },
 edredeem(){ const g=BANK.goal||{step:1000}, pts=toU(edTotal()), n=Math.floor(pts/g.step), v=S.sheet.v&&(BANK.vouchers||[]).find(x=>x.id===S.sheet.v);
   return `<div class="dim" onclick="if(event.target===this)closeSheet()"><div class="sheet redeem"><div class="grab"></div><div class="h2">${v?`Redeem ${v.n}${v.v?' '+v.v:''}`:`Redeem in the ${BANK.short} app`}</div>
     <div class="sub">${v?`Uses ${fmtN(v.pts)} of your ${fmtN(pts)} ${unit().unit}. You finish it in the ${BANK.short} app.`:n?`Your ${fmtN(pts)} ${unit().unit} cover ${n} × ₹${fmtN(g.step)} vouchers.`:`You need ${fmtN(g.step-pts)} more ${unit().unit} for a ₹${fmtN(g.step)} voucher.`}</div>

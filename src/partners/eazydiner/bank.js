@@ -51,12 +51,16 @@ const BANK = {
   hideRoadmap: true,                      /* Phase 2/3 items (store, bills, gift cards, travel, Near you) stay out of the app; the host page notes them */
   /* Redeem catalogue (eazydiner.com EazyPoints page pattern). Dining vouchers are EazyDiner's own; partner names and art are from the EazyDiner app.
      DECISION: the points each voucher needs are placeholders (₹1 a point for dining) until EazyDiner shares its catalogue. Art: logos/vch/<id>.webp */
-  vouchers:  [{id:'dine200',  n:'Dining voucher', v:'₹200',   pts:200,  dine:true, d:'Delivery, takeaway or a PayEazy bill'},
-              {id:'dine1000', n:'Dining voucher', v:'₹1,000', pts:1000, dine:true, d:'Delivery, takeaway or a PayEazy bill'},
-              {id:'luzo',       n:'Luzo',            pts:1500, d:'Salon and spa voucher'},
-              {id:'easemytrip', n:'EaseMyTrip',      pts:2500, d:'Flights and hotels voucher'},
-              {id:'savesage',   n:'SaveSage',        pts:3000, d:'Partner voucher'},
-              {id:'postcard',   n:'The Postcard Hotel', pts:7500, d:'Hotel stay voucher'}],
+  /* Voucher names, points and descriptions for LUZO, EaseMyTrip, SaveSage and Zoomin as shown in the EazyDiner app's Redeem Voucher screen, 3 Dec 2026.
+     Dining vouchers, The Postcard Hotel and Cleartrip points are placeholders (the app shows those as locked without a points figure). */
+  vouchers:  [{id:'dine200',  n:'Dining voucher', v:'₹200',   pts:200,  dine:true, cat:'Food', d:'Delivery, takeaway or a PayEazy bill'},
+              {id:'dine1000', n:'Dining voucher', v:'₹1,000', pts:1000, dine:true, cat:'Food', d:'Delivery, takeaway or a PayEazy bill'},
+              {id:'easemytrip', n:'Flat ₹1,100 off', pts:1100, cat:'Travel', d:'On international flights via EaseMyTrip'},
+              {id:'luzo',       n:'LUZO LUXE',       pts:100,  cat:'Health', d:'Free 1 month membership'},
+              {id:'savesage',   n:'SaveSage Pro',    pts:100,  cat:'Shopping', d:'Free SaveSage Pro monthly membership'},
+              {id:'zoomin',     n:'2027 Photo Calendar', pts:129, cat:'Shopping', isNew:true, d:'On Zoomin, with free delivery'},
+              {id:'postcard',   n:'The Postcard Hotel', pts:7500, cat:'Hotel', d:'Hotel stay voucher worth ₹7,500'},
+              {id:'cleartrip',  n:'Cleartrip',       pts:9000, cat:'Travel', d:'Flights and hotels voucher'}],
   vouchersNote: 'Points needed are placeholders until EazyDiner confirms its catalogue.',
   tokenFrom: {message:'eazydiner.entry-token', storage:'eazydiner.entry-token', waitMs:1200},
 };

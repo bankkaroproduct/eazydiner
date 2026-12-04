@@ -255,6 +255,160 @@ body{font-family:'Figtree','Roboto',-apple-system,"Segoe UI",Helvetica,Arial,san
   .stage > .row{grid-column:2;grid-row:1 / 7;align-self:center;margin-top:0}
 }
 @media (max-width:460px){.phone{width:100%;height:760px;aspect-ratio:auto}.note{width:auto}}
+
+/* ===== EazyDiner app look (from the app, 3 Dec 2026) ===== */
+.sb.dk{background:#000;color:#fff}
+.scr{background:#fff}
+.rhd{background:#000;padding:6px 14px 14px}
+.rtop{display:flex;align-items:center;gap:8px}
+.rloc{flex:1;display:flex;align-items:center;gap:6px;color:#fff;min-width:0}
+.rloc svg{width:20px;height:20px;flex:none;fill:#fff;stroke:#000;stroke-width:1.5}
+.rloc b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rloc b::after{content:" ⌄";font-weight:400}
+.bp{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:99px;border:1px solid #555;background:#161616;color:#fff;font-size:11.5px;font-weight:600}
+.bp svg{width:14px;height:14px;fill:#f6b73c}.bp i{font-style:normal}
+.bp.on{border-color:#f6b73c;color:#f6d27a}
+.av{width:34px;height:34px;border-radius:50%;background:#161616;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;box-shadow:inset 0 0 0 2px #FF4815;flex:none}
+.av.sm{width:30px;height:30px;font-size:13px;background:#222}
+.av.lg{width:62px;height:62px;font-size:26px;background:#222;box-shadow:inset 0 0 0 3px #FF4815,0 0 0 3px #fff,0 0 0 4px #ddd}
+.rsearch{margin-top:12px;height:46px;border-radius:12px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:14px;color:#777}
+.rsearch svg{width:20px;height:20px;fill:none;stroke:#FF4815;stroke-width:2.2;stroke-linecap:round}
+.rban{margin:12px 14px 0;border-radius:18px;padding:18px 16px;min-height:180px;color:#fff;position:relative;overflow:hidden;cursor:pointer;background:radial-gradient(140% 120% at 100% 0%,#ff7b45 0%,#e23d0d 50%,#a82a06 100%);box-shadow:0 12px 26px rgba(168,42,6,.3);outline:3px solid transparent;transition:outline-color .2s}
+.rban:hover{outline-color:var(--gold)}
+.rban::before{content:"";position:absolute;width:220px;height:220px;right:-70px;top:-80px;border-radius:50%;border:2px solid rgba(255,255,255,.14)}
+.rban .jar{position:absolute;right:4px;top:22px;width:110px;filter:drop-shadow(0 10px 14px rgba(90,20,0,.35));animation:hfloat 3.8s ease-in-out infinite}
+.rban .k{display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;opacity:.9}
+.rban .live{width:7px;height:7px;border-radius:50%;background:#fff;animation:hlive 1.8s infinite}
+.rban .h{font-family:'Figtree',sans-serif;font-size:22px;font-weight:800;line-height:1.18;margin-top:8px;max-width:230px}
+.rban .icons{display:flex;margin-top:12px}.rban .icons img{width:30px;height:30px;border-radius:9px;border:2px solid #fff;margin-right:-7px;background:#fff;object-fit:cover}
+.rban .bk{display:inline-block;margin-top:14px;background:#111;color:#fff;font-size:13.5px;font-weight:600;padding:10px 18px;border-radius:99px;box-shadow:0 0 0 2px rgba(255,255,255,.35);animation:hring 2.4s 1s infinite}
+.dots{display:flex;justify-content:center;gap:5px;margin-top:10px}.dots i{width:6px;height:6px;border-radius:99px;background:#d4d4d4}.dots i.on{width:18px;background:#999}
+.rh2{font-family:'Figtree',sans-serif;font-size:18px;font-weight:700;padding:20px 14px 10px;color:#222}
+.picks{display:flex;gap:10px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
+.pk{flex:none;width:112px;height:120px;border-radius:14px;border:1px solid #ece4f6;background:linear-gradient(180deg,#fff,#faf7ff);padding:10px;position:relative;text-align:center;overflow:hidden}
+.pk b{display:block;font-size:13.5px;font-weight:600;color:#333}.pk s{display:block;text-decoration:none;font-size:11.5px;color:#888;margin-top:2px}
+.pk .ill{position:absolute;left:0;right:0;bottom:8px;height:44px;margin:auto}
+.pk .ill.tb{background:radial-gradient(ellipse 34px 8px at 50% 85%,#e7c9a5,transparent),radial-gradient(circle 14px at 32% 55%,#f2b9a0,transparent),radial-gradient(circle 14px at 68% 55%,#f2b9a0,transparent)}
+.pk .ill.wk{background:linear-gradient(#c9822c,#a1601c) 50% 100%/46px 30px no-repeat,linear-gradient(#e94f2b,#e94f2b) 50% 30%/52px 8px no-repeat}
+.pk .ill.fa{background:radial-gradient(circle 12px at 50% 35%,#f0c24b,transparent),linear-gradient(#d7a531,#d7a531) 50% 90%/8px 22px no-repeat}
+.pk.new{border:1.5px solid #FF4815;background:linear-gradient(180deg,#fff,#fff1ea);cursor:pointer;animation:hring 2.4s 1s infinite}
+.pk.new em{position:absolute;top:0;right:0;font-style:normal;font-size:9.5px;font-weight:800;background:#FF4815;color:#fff;padding:3px 7px;border-radius:0 0 0 8px}
+.pk .ill.st{display:flex;justify-content:center;gap:0;height:34px}.pk .ill.st img{width:30px;height:30px;border-radius:9px;border:2px solid #fff;margin:0 -4px;box-shadow:0 3px 8px rgba(0,0,0,.15);object-fit:cover}
+.boffs{display:flex;gap:10px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
+.bo{flex:none;width:122px;border-radius:12px;border:1px solid #e6e6e6;text-align:center;padding-bottom:10px;overflow:hidden;background:#fff}
+.bo .bh{height:32px;display:grid;place-items:center;color:#fff;font-size:11.5px;font-weight:800;font-style:italic}
+.bo .bh.idb{background:#97144d}.bo .bh.axis{background:#97144d;font-style:normal;background:#ae275f}.bo .bh.hdfc{background:#004c8f;font-style:normal}
+.bo b{display:block;font-size:19px;font-weight:600;margin-top:10px;color:#222}.bo s{display:block;text-decoration:none;font-size:12px;color:#555}
+.bo u{display:block;text-decoration:none;font-size:11px;color:#888;margin:8px 8px 0;line-height:1.35}
+.bo .ap{display:inline-block;margin-top:8px;background:#e2341a;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px}
+.bo:first-child{cursor:pointer;outline:3px solid transparent;transition:outline-color .2s}.bo:first-child:hover{outline-color:var(--gold)}
+.trend{display:flex;gap:10px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
+.tr{flex:none;width:170px;height:150px;border-radius:12px;position:relative;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+.tr.a{background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.75)),linear-gradient(135deg,#c08a4f,#5a3a1f)}.tr.b{background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.75)),linear-gradient(135deg,#d06a3a,#6b2410)}.tr.c{background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.75)),linear-gradient(135deg,#6f8f7d,#24392f)}
+.tr i{position:absolute;top:0;right:10px;background:#ff4815;font-style:normal;font-weight:800;font-size:18px;padding:4px 8px;border-radius:0 0 6px 6px}
+.tr b{font-size:14px}.tr s{text-decoration:none;font-size:11px;opacity:.9;margin-top:2px}
+.cprof{position:absolute;left:10px;right:10px;bottom:84px;background:#fff;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.14);display:flex;align-items:center;gap:10px;padding:10px 12px;z-index:3}
+.cprof div{flex:1}.cprof b{display:block;font-size:13.5px;font-weight:600}.cprof s{display:block;text-decoration:none;font-size:12px;color:#555}.cprof em{font-style:normal;color:#18a058;font-weight:600}.cprof .x{color:#888;font-size:18px}
+.rtab{position:absolute;left:0;right:0;bottom:0;height:78px;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;align-items:flex-end;padding:0 6px 12px;z-index:4}
+.rtab .t{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:#888;width:60px;position:relative;cursor:pointer}
+.rtab .t svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.rtab .t.on{color:#FF4815}.rtab .t.on svg{fill:#FF4815}
+.rtab .t em{position:absolute;top:-10px;right:4px;font-style:normal;font-size:8px;font-weight:800;background:#fff3c4;color:#d4380d;border:1px solid #f5a623;padding:1px 3px;border-radius:5px}
+.rtab .pb{width:64px;height:64px;border-radius:50%;margin-bottom:6px;display:grid;place-items:center;text-align:center;color:#fff;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:16px;line-height:1;background:radial-gradient(circle at 35% 30%,#ff6a3d,#e8380c 70%);box-shadow:0 6px 16px rgba(232,56,12,.35),0 0 0 4px #fff;transform:translateY(-14px)}
+/* booking detail */
+.bdhd{background:#000;color:#fff;display:flex;align-items:center;gap:16px;padding:12px 18px 22px;font-size:18px}
+.bdhd b{flex:1;font-weight:500}.bdhd span{font-size:20px}
+.bdb{background:#fff;border-radius:18px 18px 0 0;margin-top:-12px;position:relative}
+.bdok{text-align:center;padding:26px 0 8px}
+.bdok .seal{width:54px;height:54px;margin:0 auto;display:grid;place-items:center;background:#18b45b;clip-path:polygon(50% 0,61% 10%,75% 6%,80% 20%,94% 25%,90% 39%,100% 50%,90% 61%,94% 75%,80% 80%,75% 94%,61% 90%,50% 100%,39% 90%,25% 94%,20% 80%,6% 75%,10% 61%,0 50%,10% 39%,6% 25%,20% 20%,25% 6%,39% 10%)}
+.bdok .seal svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bdok b{display:block;font-family:'Figtree',sans-serif;font-size:23px;font-weight:700;color:#18a058;margin-top:12px}
+.bdok s{display:block;text-decoration:none;font-size:14.5px;margin-top:6px;color:#222}
+.bdc{margin:16px 14px 0;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,.09);padding:14px;background:#fff}
+.bdc .top{display:flex;gap:10px;align-items:flex-start}.bdc .top div{flex:1}
+.bdc .top b{display:block;font-family:'Figtree',sans-serif;font-size:19px;font-weight:700;color:#FF4815;line-height:1.2}
+.bdc .top s{display:block;text-decoration:none;color:#666;font-size:13.5px;margin-top:6px}
+.bdc .top .img{width:96px;height:58px;border-radius:9px;background:linear-gradient(135deg,#7a4a2a,#2a1a10)}
+.dtg{display:flex;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5;margin-top:12px}
+.dtg div{flex:1;text-align:center;padding:10px 0}.dtg div+div{border-left:1px solid #e5e5e5}
+.dtg span{display:block;font-size:12.5px;color:#555}.dtg b{display:block;font-size:15.5px;margin-top:4px}
+.who2{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.who2 b{font-size:16px}
+.who2 .dir{border:1.5px solid #FF4815;color:#FF4815;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:99px}
+.bdc.off .ot{font-weight:700;font-size:16px}.bdc.off .o1{display:block;color:#FF4815;font-size:14px;margin-top:8px}.bdc.off b{display:block;font-size:16px;margin-top:4px}
+.bdfoot{position:absolute;left:0;right:0;bottom:0;padding:10px 14px 22px;background:#fff;border-top:1px solid #eee;z-index:4}
+.bdfoot span{display:block;text-align:center;background:#ff4b1f;color:#fff;font-weight:700;font-size:17px;padding:14px;border-radius:10px}
+/* my profile */
+.mphd{display:flex;align-items:center;gap:14px;padding:8px 18px 14px;font-size:20px;box-shadow:0 2px 6px rgba(0,0,0,.06);position:relative;z-index:2}
+.mphd b{font-family:'Figtree',sans-serif;font-weight:700}
+.mpb{background:#fff;padding-bottom:20px}
+.mpc{margin:16px 14px 0;border-radius:16px;border:1px solid #f1e3dc;overflow:hidden}
+.mpu{display:flex;align-items:center;gap:12px;padding:14px}
+.mpu b{display:block;font-family:'Figtree',sans-serif;font-size:21px;font-weight:700}.mpu s{display:block;text-decoration:none;font-size:13px;color:#777;margin-top:3px}
+.mps{display:flex;align-items:center;padding:0 14px 12px}.mps div{flex:1}
+.mps span{display:block;font-size:12.5px;color:#a0694e}.mps b{display:block;font-size:14px;font-weight:500;margin-top:4px}.mps em{font-style:normal;color:#FF4815}
+.mps i{font-style:normal;width:22px;height:22px;border:1.5px solid #FF4815;border-radius:50%;display:grid;place-items:center;color:#FF4815;font-size:14px}
+.mpl{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#fff;background:linear-gradient(90deg,#2a0a02,#7a2008 55%,#ff4815)}
+.mpl img{width:34px}.mpl b{flex:1;font-size:17px;font-weight:600}.mpl span{font-size:19px;font-weight:700}
+.mpp{margin:16px 14px 0;border-radius:16px;background:#fdeee8;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.mpp .pr{display:flex;justify-content:space-between;align-items:center}
+.mpp .rib{font-family:Georgia,serif;font-size:15px;color:#fff;background:linear-gradient(90deg,#c8260b,#ff6a2a);padding:3px 16px;transform:skewX(-10deg)}
+.mpp .st{font-size:13px;font-weight:700;color:#fff;background:#888;padding:5px 12px;border-radius:99px}.mpp .st.on{background:#18a058}
+.mpp > b{display:block;font-size:26px;font-weight:800;margin-top:10px}.mpp > s{display:block;text-decoration:none;font-size:15px;margin-top:2px}
+.mpp .pf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;font-size:13.5px}.mpp .pf em{font-style:normal;color:#FF4815;font-size:18px;font-weight:700}
+.mpp .btn{flex:none;background:#ff4b1f;color:#fff;font-weight:700;font-size:14px;padding:9px 16px;border-radius:9px}
+.mpl2{margin:16px 14px 0;border:1px solid #e8e8e8;border-radius:16px;overflow:hidden}
+.mpl2 .li{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:14px;font-size:15.5px;position:relative;cursor:default}
+.mpl2 .li+.li{border-top:1px solid #eee}
+.mpl2 .li i{width:22px;display:grid;place-items:center}.mpl2 .li i svg{width:20px;height:20px;fill:none;stroke:#FF4815;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mpl2 .li b{font-weight:600}.mpl2 .li em{font-style:normal;color:#FF4815;font-weight:600;font-size:14px}
+.mpl2 .li u{text-decoration:none;color:#FF4815;border:1.5px solid #FF4815;border-radius:99px;padding:2px 9px;font-size:12.5px;font-weight:600}
+.mpl2 .li > span{margin-left:auto;color:#444;font-size:20px}
+.mpl2 .li[data-go],.mpl2 .li[onclick]{cursor:pointer}
+.mpl2 .li.new{background:linear-gradient(90deg,#fff4ee,#fff);box-shadow:inset 3px 0 0 #FF4815}
+.mpl2 .li.new em.tag{background:#FF4815;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px}
+.mpl2 .li.new s{flex-basis:100%;text-decoration:none;font-size:12.5px;color:#7a3a1c;margin:-4px 0 0 32px}
+.mpl2 .li i.stk img{width:20px;height:20px;border-radius:6px;border:1.5px solid #fff;margin-right:-8px;box-shadow:0 2px 5px rgba(0,0,0,.15)}
+.mpl2 .li i.stk{width:32px;display:flex}
+/* redeem voucher */
+.vhd{display:flex;align-items:center;gap:14px;padding:8px 16px 10px}.vhd > span{font-size:24px}
+.vhd b{display:block;font-family:'Figtree',sans-serif;font-size:19px;font-weight:700}.vhd s{display:block;text-decoration:none;font-size:14px;color:#666}
+.vtab{display:flex;align-items:center;gap:26px;padding:0 16px;border-bottom:1px solid #e3e3e3;font-size:15.5px}
+.vtab b{font-weight:600;padding:10px 0;border-bottom:3px solid #FF4815;margin-bottom:-1px}.vtab span{color:#777}.vtab i{margin-left:auto}
+.vtab i svg{width:20px;height:20px;fill:none;stroke:#222;stroke-width:2}
+.vchip{display:flex;gap:8px;padding:12px 16px 0;overflow-x:auto;scrollbar-width:none}
+.vchip b,.vchip span{flex:none;height:34px;padding:0 16px;border-radius:99px;border:1px solid #d4d4d4;display:grid;place-items:center;font-size:14px;font-weight:400}
+.vchip b{border:2px solid #222;font-weight:600}
+.vearn{margin:12px 16px 2px;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:linear-gradient(120deg,#fff1ea,#ffe0d0);cursor:pointer;outline:3px solid transparent;transition:outline-color .2s}
+.vearn:hover{outline-color:var(--gold)}
+.vearn img{width:40px}.vearn div{flex:1}.vearn b{display:block;font-size:14.5px}.vearn s{display:block;text-decoration:none;font-size:12px;color:#7a3a1c;margin-top:2px}.vearn > span{color:#FF4815;font-size:20px}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px 2px}
+.vg{border-radius:24px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.09);overflow:hidden;text-align:center;display:flex;flex-direction:column}
+.vg .vi{height:80px;background:#333 center/cover;position:relative}
+.vg .nw,.vg .lock{position:absolute;top:0;left:50%;transform:translateX(-50%);color:#fff;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:0 0 8px 8px;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.vg .nw{background:#16a34a}.vg .lock{background:#111}.vg .lock svg{width:10px;height:10px;fill:none;stroke:#fff;stroke-width:2.6}
+.vg .lg{width:50px;height:50px;margin:-26px auto 0;border-radius:50%;background:#fff;border:4px solid #111;display:grid;place-items:center;overflow:hidden;position:relative}
+.vg .lg img{width:100%;height:100%;object-fit:cover}.vg .lg b{font-size:19px;font-weight:800;color:#FF4815}
+.vg .nm{font-size:13.5px;font-weight:600;padding:6px 8px 0;line-height:1.25}.vg .d{font-size:11.5px;color:#444;padding:3px 8px 0;line-height:1.3;min-height:30px}
+.vg .pp{font-size:11.5px;color:#444;margin-top:auto;padding:8px 0 6px}
+.vg .km{border-top:1px solid #eee;padding:8px 0 10px;font-size:12.5px;font-weight:600}
+.vg.lk .km{color:#FF4815;font-size:11.5px}.vg.lk{cursor:pointer}
+.vlkh{display:flex;align-items:center;gap:10px;padding:18px 16px 0;color:#555;font-size:13.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.vlkh:empty{display:none}.vlkh::before,.vlkh::after{content:"";flex:1;height:1px;background:#aaa}
+.vnone{grid-column:1/-1;font-size:13px;color:#777;text-align:center;padding:10px}
+.ephd .bk{cursor:pointer}
+.pk .ill{display:grid;place-items:center;height:46px}
+.pk .ill svg{width:52px;height:44px;fill:#fff3ec;stroke:#FF4815;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pk.new{padding-top:18px}
+.rban.fd{cursor:default;text-align:center;min-height:170px;background:radial-gradient(120% 120% at 50% 0%,#e8562a 0%,#c2310f 55%,#8e2106 100%)}
+.rban.fd:hover{outline-color:transparent}
+.rban.fd::before{width:300px;height:300px;left:50%;margin-left:-150px;top:-120px;border-color:rgba(255,255,255,.1)}
+.rban.fd .fd1{font-family:Georgia,serif;font-style:italic;font-size:22px;margin-top:4px;color:#ffe9c7}
+.rban.fd .fd2{font-family:'Figtree',sans-serif;font-size:34px;font-weight:900;letter-spacing:.02em;line-height:1;margin-top:2px;color:#fff4dd;text-shadow:0 3px 0 #8e2106,0 6px 14px rgba(0,0,0,.3);transform:rotate(-3deg)}
+.rban.fd .fd3{font-size:12.5px;opacity:.9;margin-top:12px}
+.rban.fd .bk{animation:none}
+.sbi{display:flex;align-items:center;gap:5px}.sbi svg{height:11px;width:auto;fill:currentColor}.sbi svg:last-child{width:24px}.sbi b{font-size:12px}
+.bdhd .sh{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2}
+.dtg span{display:flex;align-items:center;justify-content:center;gap:5px}.dtg span svg{width:15px;height:15px;fill:#FF4815;stroke:#FF4815;stroke-width:1.2}
 </style>
 </head>
 <body>
@@ -269,160 +423,152 @@ body{font-family:'Figtree','Roboto',-apple-system,"Segoe UI",Helvetica,Arial,san
   <div class="views" role="tablist" aria-label="Screen">
     <button class="nav" data-step="-1" aria-label="Previous screen">‹</button>
     <button class="on" data-v="0" role="tab"><b>1</b>Home</button>
-    <button data-v="1" role="tab"><b>2</b>Booking confirmed</button>
-    <button data-v="2" role="tab"><b>3</b>EazyPoints wallet</button>
-    <button data-v="3" role="tab"><b>4</b>How to earn</button>
+    <button data-v="1" role="tab"><b>2</b>Booking</button>
+    <button data-v="2" role="tab"><b>3</b>Profile</button>
+    <button data-v="3" role="tab"><b>4</b>Vouchers</button>
+    <button data-v="4" role="tab"><b>5</b>How to earn</button>
     <button class="nav" data-step="1" aria-label="Next screen">›</button>
   </div>
 
   <div class="row">
 
-    <!-- 1 · home tile -->
-    <div class="col on">
-      <div class="lbl"><b>1</b> · Home · promo tile</div>
-      <div class="phone"><div class="scr">
-        <div class="sb"><span>9:41</span><span>●●● ▲ ▮</span></div>
-        <div class="body">
-          <div class="top"><div class="wm"><svg class="edlogo" role="img" aria-label="EazyDiner" height="24" width="102" viewBox="0 0 128 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_1_2650)">
-<path d="M12.2969 10.5204C12.2969 15.1513 8.70773 16.2475 3.59606 16.0834C3.74762 18.2534 4.73275 20.1326 7.33681 20.1326C8.68935 20.1218 10.0057 19.6581 11.1051 18.8052L12.1522 21.4898C10.6109 22.5983 8.79442 23.173 6.94411 23.1378C1.88759 23.1378 0 19.5435 0 14.9798C0 9.96112 2.60405 5.94922 7.38502 5.94922C10.4093 5.94922 12.29 7.44066 12.29 10.5129M7.23346 8.79781C4.80853 8.79781 3.8234 11.2288 3.58229 13.3317C4.03007 13.3317 4.3883 13.3317 4.78097 13.3317C7.41256 13.3317 9.0866 12.586 9.0866 10.677C9.0866 9.28251 8.33569 8.768 7.23346 8.768" fill="#FF4815"/>
-<path d="M26.7872 19.521C26.7872 20.1443 26.9261 20.3593 27.4486 20.3951L28.282 20.4524V22.6951H24.0026L23.9166 21.0471H23.8306C23.3839 21.7277 22.7862 22.2754 22.0926 22.6399C21.399 23.0042 20.6319 23.1735 19.862 23.1322C15.6421 23.0964 14.1406 19.8721 14.1406 15.5371C14.1406 10.063 16.6673 6.60938 21.7206 6.60938C23.4527 6.66801 25.1642 7.03351 26.7872 7.69129V19.521ZM23.4007 9.84085C22.7131 9.55496 21.9807 9.41625 21.2444 9.43245C18.4003 9.43245 17.5668 12.2985 17.5668 15.4368C17.5668 17.8945 18.1423 20.3234 20.5234 20.3234C20.8893 20.3573 21.2577 20.3082 21.6051 20.1794C21.9525 20.0506 22.2714 19.8448 22.5414 19.5753C22.8114 19.3056 23.0267 18.9782 23.1735 18.6135C23.3202 18.2489 23.3954 17.8552 23.394 17.4574L23.4007 9.84085Z" fill="#FF4815"/>
-<path d="M42.3057 6.60938V8.84303L34.2977 19.8954H39.963C40.5957 19.8954 40.9154 19.0178 40.9154 19.0178L42.4238 17.814L41.8399 22.4771H30.127V20.1782L38.1279 9.22015H34.0822C33.3871 9.22015 33.2689 9.4087 33.2689 10.0397V11.4901L30.398 11.2652V6.60938H42.3057Z" fill="#FF4815"/>
-<path d="M72.8672 19.34C72.8672 20.0734 72.9299 20.1981 73.4974 20.2934L74.3969 20.3888V22.6844H69.9534L69.8636 20.9975H69.7456C69.2838 21.7002 68.6592 22.2655 67.9324 22.6391C67.2051 23.0128 66.3996 23.1824 65.5929 23.1317C61.0249 23.1317 59.6406 19.4647 59.6406 15.2329C59.6406 10.011 62.1326 6.25598 66.7003 6.25598C67.5979 6.25304 68.4907 6.40158 69.3441 6.696V3.38835C69.3441 2.72095 69.1646 2.5596 68.5897 2.46426L67.6557 2.36891V0H72.8536L72.8672 19.34ZM69.3515 17.3671V9.65897C68.61 9.28403 67.799 9.08866 66.9769 9.08694C64.2089 9.08694 63.2811 11.6979 63.2811 14.8515C63.2811 17.6899 63.8837 20.2348 66.375 20.2348C68.2644 20.2348 69.3515 19.0247 69.3515 17.3671Z" fill="#FF4815"/>
-<path d="M81.432 19.9941L83.0035 20.1241V22.4793H76.3017V20.2181L77.251 20.1241C77.8118 20.0302 77.9347 19.8713 77.9347 19.091V10.053C77.9347 9.33058 77.7571 9.20774 77.1896 9.11385L76.2402 9.04879V6.66466H81.432V19.9941ZM79.5057 0.0469603C79.7811 0.0230422 80.0578 0.0595847 80.3191 0.154289C80.5804 0.248992 80.8202 0.399809 81.0231 0.59726C81.2266 0.794711 81.3896 1.03453 81.5008 1.30163C81.6121 1.56873 81.6705 1.85734 81.6711 2.14932C81.6718 2.44717 81.6146 2.74198 81.5027 3.01534C81.3908 3.2887 81.2272 3.53475 81.0213 3.73812C80.8153 3.9415 80.5724 4.09785 80.3068 4.19739C80.0412 4.29693 79.7596 4.33755 79.4786 4.31669C79.1896 4.3564 78.8957 4.33047 78.6172 4.24062C78.3381 4.15078 78.0805 3.99909 77.8616 3.79568C77.6427 3.59227 77.4675 3.34181 77.347 3.06103C77.2271 2.78025 77.165 2.47558 77.165 2.16738C77.165 1.85918 77.2271 1.55452 77.347 1.27373C77.4675 0.992946 77.6427 0.742493 77.8616 0.539082C78.0805 0.335671 78.3381 0.183982 78.6172 0.0941369C78.8957 0.00429193 79.1896 -0.0216446 79.4786 0.0180613" fill="#FF4815"/>
-<path d="M86.5208 9.82168C86.5208 9.08588 86.3455 8.96072 85.786 8.86512L84.8496 8.79887V6.37059H89.7216V8.57811C90.1729 7.73229 90.8296 7.0396 91.6197 6.5771C92.4097 6.11463 93.3013 5.9005 94.1965 5.95853C97.1477 5.95853 98.7316 7.68039 98.7316 11.4184V19.9837L100.221 20.0793V22.4781H93.7648V20.2044L94.641 20.1088C95.1396 20.0131 95.3149 19.8512 95.3149 19.1815V12.3162C95.3149 10.3662 94.9103 9.08588 93.0037 9.08588C92.5954 9.08158 92.1908 9.16766 91.8146 9.33884C91.4377 9.51008 91.097 9.76284 90.8124 10.082C90.5277 10.4011 90.3051 10.7799 90.1582 11.1955C90.0112 11.6111 89.943 12.0549 89.9577 12.5002V19.9837L91.359 20.0793V22.4781H84.8902V20.1749L85.7995 20.0793C86.3591 20.0793 86.4734 19.8217 86.4734 19.1521L86.5208 9.82168Z" fill="#FF4815"/>
-<path d="M113.74 10.5204C113.74 15.1513 110.33 16.2475 105.474 16.0834C105.618 18.2534 106.554 20.1326 109.028 20.1326C110.313 20.1218 111.563 19.6582 112.608 18.8052L113.603 21.4898C112.138 22.5979 110.413 23.1726 108.655 23.1378C103.851 23.1378 102.064 19.5435 102.064 14.9798C102.064 9.96112 104.539 5.94922 109.087 5.94922C111.953 5.94922 113.746 7.44066 113.746 10.513M108.943 8.79781C106.646 8.79781 105.671 11.2288 105.474 13.3318C105.9 13.3318 106.24 13.3318 106.613 13.3318C109.113 13.3318 110.703 12.586 110.703 10.677C110.703 9.28251 109.99 8.768 108.943 8.768" fill="#FF4815"/>
-<path d="M120.705 12.4102V19.9464L123.049 20.0789V22.4781H115.657V20.1746L116.535 20.0789C117.211 19.9833 117.272 19.7551 117.272 19.0265V9.75339C117.272 9.11312 117.097 8.95861 116.596 8.85553L115.59 8.79669V6.36801H120.4V8.79669C120.743 7.91352 121.326 7.16681 122.073 6.65844C122.819 6.15002 123.69 5.90469 124.569 5.95587C125.502 5.92238 126.428 6.13179 127.272 6.56672V11.9024L124.34 12.1232V10.1067C124.34 9.56205 124.34 9.37071 124.076 9.27504C123.818 9.15451 123.539 9.09917 123.259 9.11312C121.644 9.11312 120.678 10.5188 120.678 12.4028" fill="#FF4815"/>
-<path d="M52.4847 6.61652V9.01241L53.7635 9.14153L50.9917 18.1727H50.9047L48.4343 9.91628C48.287 9.38544 48.4343 9.10571 48.9029 9.04111L49.626 8.97657V6.60938H43.4063V8.91199L44.6851 9.0985L49.3716 22.7278L48.8561 24.0333C48.2736 25.5612 47.5171 25.8697 46.2383 26.0347C45.333 26.1016 44.43 25.8741 43.6474 25.3819C41.7996 24.3275 41.3242 21.0205 43.3595 20.21C44.029 19.9517 44.7521 21.0133 45.6023 19.801C45.7049 19.6281 45.7729 19.4342 45.8021 19.2317C45.8313 19.0291 45.8211 18.8223 45.772 18.6241C45.723 18.426 45.6361 18.241 45.5171 18.0806C45.398 17.9201 45.2492 17.7879 45.0801 17.6922C42.9109 16.0494 39.7978 18.0651 39.4429 20.6834C39.0547 23.5527 39.8647 26.4221 42.1209 27.8567C43.4125 28.7153 44.9135 29.1423 46.4325 29.0834C49.2912 28.8968 51.1189 26.5296 52.5048 22.4481L56.8097 9.89472C57.044 9.24196 57.1913 9.08414 57.7403 8.99092L58.4098 8.93354V6.61652H52.4847Z" fill="#FF4815"/>
-</g>
-<defs>
-<clipPath id="clip0_1_2650">
-<rect width="128" height="30" fill="white"/>
-</clipPath>
-</defs>
-</svg></div><div class="loc">Delhi NCR · Connaught Place ▾</div>
-            <div class="search">Search restaurants, cuisines, dishes</div></div>
-          <div class="promo v3" onclick="open_('home')">
-            <img class="jar" src="logos/jar.webp" alt="">
-            <div class="k"><span class="live"></span>New on EazyDiner</div>
-            <div class="h">Shop &amp; Earn EazyPoints at 60+ brands</div>
-            <div class="icons"><img src="logos/app/myntra.webp" alt=""><img src="logos/app/nykaa.webp" alt=""><img src="logos/app/ajio.webp" alt=""><img src="logos/app/flipk.webp" alt=""><img src="logos/app/amazon.webp" alt=""><span>+55</span></div>
-            <div class="prow"><span class="cta">Start earning ›</span><span class="pbal">Your balance <b id="pbal">5,768</b></span></div>
-          </div>
-          <div class="ccpromo2" onclick="open_('cards')"><img src="logos/cc/idb-platinum.webp" alt=""><div><b>The EazyDiner card</b><s>Lifetime free · 3 months of Prime + 500 EazyPoints</s></div><i>›</i></div>
-          <div class="sec"><h2>Book a table</h2><a>See all</a></div>
-          <div class="chips"><span>Near me</span><span>Prime 50% off</span><span>Rooftop</span><span>Buffet</span><span>Bar</span></div>
-          <div class="rest"><div class="img"></div><div><div class="t">The Copper Kettle</div><div class="s">Continental · Connaught Place · ₹1,800 for two</div><span class="off">Flat 30% off the bill</span></div></div>
-          <div class="rest"><div class="img b"></div><div><div class="t">Saffron Court</div><div class="s">North Indian · Khan Market · ₹2,200 for two</div><span class="off">Prime · 40% off</span></div></div>
-          <div class="rest"><div class="img c"></div><div><div class="t">Noodle Theory</div><div class="s">Pan-Asian · Hauz Khas · ₹1,400 for two</div><span class="off">25% off + free dessert</span></div></div>
-          <div class="rest"><div class="img"></div><div><div class="t">Café Marigold</div><div class="s">All-day café · GK-2 · ₹900 for two</div><span class="off">20% off</span></div></div>
+    <!-- 1 · home -->
+    <div class="col on"><div class="phone"><div class="scr">
+      <div class="sb dk"><span>9:41</span><span class="sbi"><svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx=".6"/><rect x="5" y="5" width="3" height="7" rx=".6"/><rect x="10" y="2.5" width="3" height="9.5" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/></svg><b>5G</b><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" width="17" height="8" rx="1.5"/><rect x="23.5" y="4" width="2" height="4" rx="1"/></svg></span></div>
+      <div class="body">
+        <div class="rhd"><div class="rtop"><span class="rloc"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b class="locn">Connaught Place, Delhi</b></span><span class="bp"><svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg><i class="bpt">Be Prime</i></span><span class="av" data-go="2">N</span></div>
+          <div class="rsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search for restaurants &amp; more</div></div>
+        <div class="rban fd"><div class="fd1">Celebrate your</div><div class="fd2">FIRST DINING</div><div class="fd3">Up to 50% off on your first table booking</div><span class="bk">Make your first booking ›</span></div>
+        <div class="dots"><i class="on"></i><i></i><i></i></div>
+        <div class="rh2">What's Your Pick?</div>
+        <div class="picks">
+          <div class="pk"><b>Book a Table</b><s>Upto 50% Off</s><span class="ill"><svg viewBox="0 0 48 40"><ellipse cx="24" cy="16" rx="16" ry="5"/><path d="M24 21v13M17 34h14M6 14v18M6 24h6v8M42 14v18M42 24h-6v8"/></svg></span></div>
+          <div class="pk new" onclick="open_('home')"><em>NEW</em><b>Shop &amp; Earn</b><s>EazyPoints on 49 brands</s><span class="ill st"><img src="logos/app/myntra.webp" alt=""><img src="logos/app/nykaa.webp" alt=""><img src="logos/app/ajio.webp" alt=""></span></div>
+          <div class="pk"><b>Walk-In</b><s>Upto 40% Off</s><span class="ill"><svg viewBox="0 0 48 40"><path d="M8 14h32l-3-7H11zM10 14v22h28V14"/><path d="M20 36V24h8v12"/></svg></span></div>
+          <div class="pk"><b>Foodie</b><s>Awards winners</s><span class="ill"><svg viewBox="0 0 48 40"><path d="M16 6h16v8a8 8 0 0 1-16 0zM16 9h-5a5 5 0 0 0 6 7M32 9h5a5 5 0 0 1-6 7M24 22v8M17 34h14l-2-4H19z"/></svg></span></div>
         </div>
-        <div class="tabbar"><span class="on" data-go="0"><i></i>Home</span><span><i></i>Search</span><span data-go="1"><i></i>Bookings</span><span data-go="2"><i></i>EazyPoints</span><span><i></i>Prime</span></div>
-      </div></div>
-    </div>
+        <div class="rh2">Bank Offers</div>
+        <div class="boffs">
+          <div class="bo" onclick="open_('cards')"><div class="bh idb">IndusInd Bank</div><b>25% Off</b><s>Up to ₹1,000</s><u>EazyDiner Signature CC</u><span class="ap">Apply Now ›</span></div>
+          <div class="bo"><div class="bh axis">AXIS BANK</div><b>₹1,000</b><s>Flat Off</s><u>with Axis Bank debit and credit cards</u></div>
+          <div class="bo"><div class="bh hdfc">HDFC BANK</div><b>10% Off</b><s>Up to ₹1,500</s><u>with HDFC Times credit card</u></div>
+        </div>
+        <div class="rh2">Top 10 Trending Restaurants</div>
+        <div class="trend"><div class="tr a"><i>1</i><b>The Copper Kettle</b><s>Continental · 15% Off + 25% Off</s></div><div class="tr b"><i>2</i><b>Saffron Court</b><s>North Indian · Prime 40% Off</s></div><div class="tr c"><i>3</i><b>Noodle Theory</b><s>Pan-Asian · 25% Off</s></div></div>
+        <div style="height:70px"></div>
+      </div>
+      <div class="cprof"><span class="av sm">N</span><div><b>Let's complete your Profile ›</b><s>Earn <em>100 EazyPoints</em> on completion!</s></div><span class="x">×</span></div>
+      <div class="rtab"></div>
+    </div></div></div>
 
-    <!-- 2 · post-booking -->
-    <div class="col">
-      <div class="lbl"><b>2</b> · Booking confirmed · nudge</div>
-      <div class="phone"><div class="scr">
-        <div class="sb"><span>9:41</span><span>●●● ▲ ▮</span></div>
-        <div class="body">
-          <div class="done"><div class="tick">✓</div><h2>Table booked</h2><p><span id="bkr">The Copper Kettle, Connaught Place</span><br>Tonight · 8:30 pm · 4 guests</p></div>
-          <div class="card">
-            <div class="r"><span>Offer</span><b class="ax" id="bko">Flat 30% off the bill</b></div>
-            <div class="r"><span>Booking ID</span><b>ED-48213</b></div>
-            <div class="r"><span>EazyPoints on this visit</span><b class="ax" id="bkp">+120 pts when you pay with PayEazy</b></div>
-          </div>
-          <div class="nudge v3" onclick="open_('booking')">
-            <div class="k">Before dinner</div>
-            <div class="h">Shop today, pay tonight's bill with the EazyPoints</div>
-            <div class="icons"><img src="logos/app/myntra.webp" alt=""><img src="logos/app/nykaa.webp" alt=""><img src="logos/app/ajio.webp" alt=""><img src="logos/app/flipk.webp" alt=""><span>+56</span></div>
-            <span class="cta">See brands and rates ›</span>
-          </div>
-          <div class="sec"><h2>Your booking</h2></div>
-          <div class="card"><div class="r"><span>Get directions</span><b class="ax">Maps →</b></div><div class="r"><span>Modify or cancel</span><b class="ax">Free till 7:30 pm</b></div><div class="r"><span>Add to calendar</span><b class="ax">→</b></div></div>
-        </div>
-        <div class="tabbar"><span data-go="0"><i></i>Home</span><span><i></i>Search</span><span class="on" data-go="1"><i></i>Bookings</span><span data-go="2"><i></i>EazyPoints</span><span><i></i>Prime</span></div>
-      </div></div>
-    </div>
+    <!-- 2 · booking detail -->
+    <div class="col"><div class="phone"><div class="scr">
+      <div class="sb dk"><span>9:41</span><span class="sbi"><svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx=".6"/><rect x="5" y="5" width="3" height="7" rx=".6"/><rect x="10" y="2.5" width="3" height="9.5" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/></svg><b>5G</b><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" width="17" height="8" rx="1.5"/><rect x="23.5" y="4" width="2" height="4" rx="1"/></svg></span></div>
+      <div class="bdhd"><span data-go="0">←</span><b>Booking Detail</b><svg class="sh" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span class="r">⋯</span></div>
+      <div class="body bdb">
+        <div class="bdok"><span class="seal"><svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></svg></span><b>Booking Completed</b><s>Booking ID: <span id="bkid">19530418</span></s></div>
+        <div class="bdc"><div class="top"><div><b id="bkr">The Copper Kettle</b><s id="bka">Connaught Place, Delhi</s></div><span class="img"></span></div>
+          <div class="dtg"><div><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Date</span><b>Tonight</b></div><div><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke="#fff"/></svg>Time</span><b>08:30 PM</b></div><div><span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0z"/><circle cx="17" cy="9" r="2.5"/><path d="M15 14a5 5 0 0 1 7 5h-5"/></svg>Guests</span><b>4</b></div></div>
+          <div class="who2"><b class="pnm">Neha</b><span class="dir">Get Directions ➤</span></div></div>
+        <div class="bdc off"><div class="ot">Offers</div><span class="o1">Restaurant Offer</span><b id="bko">Flat 30% Off On Entire Bill.</b></div>
+        <div class="nudge v3" onclick="open_('booking')"><div class="k">Before dinner</div><div class="h">Shop today, pay tonight's bill with the EazyPoints</div>
+          <div class="icons"><img src="logos/app/myntra.webp" alt=""><img src="logos/app/nykaa.webp" alt=""><img src="logos/app/ajio.webp" alt=""><img src="logos/app/flipk.webp" alt=""><span>+45 brands</span></div><span class="cta">Start earning ›</span></div>
+        <div style="height:90px"></div>
+      </div>
+      <div class="bdfoot"><span>Book Again</span></div>
+    </div></div></div>
 
-    <!-- 3 · wallet -->
-    <div class="col">
-      <div class="lbl"><b>3</b> · EazyPoints wallet · new way to earn</div>
-      <div class="phone"><div class="scr">
-        <div class="sb"><span>9:41</span><span>●●● ▲ ▮</span></div>
-        <div class="body">
-          <div class="top"><div class="wm"><i></i>EazyPoints</div></div>
-          <div class="bal"><div class="k">Your balance</div><div class="v" id="balv">5,768<small>EazyPoints</small></div>
-            <div class="meta"><span>Member since <b id="since">March 2025</b></span><span>Redeem from <b>Dec 2026</b></span></div></div>
-          <div class="sec"><h2>Ways to earn</h2></div>
-          <div class="ways">
-            <div class="w"><i><svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2.5 4.5-2.5 7h2.5v11"/></svg></i><div><div class="t">Book and dine</div><div class="s">Points on every booking paid with PayEazy</div></div></div>
-            <div class="w new" onclick="open_('wallet')"><span class="tag">NEW</span><i class="stk"><img src="logos/app/myntra.webp" alt=""><img src="logos/app/nykaa.webp" alt=""><img src="logos/app/ajio.webp" alt=""></i><div><div class="t">Shop at 60+ brands</div><div class="s">Amazon, Myntra, Nykaa, Flipkart and more · points on every order</div></div><span class="arr">→</span></div>
-            <div class="w" id="prow"><i><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></i><div><div class="t">Join Prime</div><div class="s">Up to 2,000 welcome points · 2X on bookings</div></div></div>
-          </div>
-          <div class="sec"><h2>Recent</h2><a>All activity</a></div>
-          <div class="hist" id="hist"></div>
+    <!-- 3 · my profile -->
+    <div class="col"><div class="phone"><div class="scr">
+      <div class="sb"><span>9:41</span><span class="sbi"><svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx=".6"/><rect x="5" y="5" width="3" height="7" rx=".6"/><rect x="10" y="2.5" width="3" height="9.5" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/></svg><b>5G</b><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" width="17" height="8" rx="1.5"/><rect x="23.5" y="4" width="2" height="4" rx="1"/></svg></span></div>
+      <div class="mphd"><span data-go="0">‹</span><b>My Profile</b></div>
+      <div class="body mpb">
+        <div class="mpc"><div class="mpu"><span class="av lg">N</span><div><b class="pnm">Neha</b><s>Member since <span class="since">March 2025</span></s></div></div>
+          <div class="mps"><div><span>4/5 steps completed</span><b>Complete profile and get <em>50 EazyPoints</em></b></div><i>›</i></div>
+          <div class="mpl"><img src="logos/wallet.webp" alt=""><b>Lifetime Savings</b><span id="life">₹15,142</span></div></div>
+        <div class="mpp"><div class="pr"><span class="rib">PRIME</span><span class="st" id="pst">Active</span></div><b id="psv">₹1,004</b><s id="pss">Saved with Prime</s><div class="pf"><span id="ptx">That's <em>5x</em> of Prime's price</span><span class="btn" id="pbt">Renew Now</span></div></div>
+        <div class="mpl2">
+          <div class="li"><i><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></i><b>Your Activity</b><span>›</span></div>
+          <div class="li"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m9 14-1 7 4-2 4 2-1-7"/></svg></i><b>Prime Membership</b><em id="psv2">Saved ₹1,004</em><span>›</span></div>
+          <div class="li" onclick="open_('cards')"><i><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 17h4"/></svg></i><b>IndusInd Credit Card</b><em>Apply Now</em><span>›</span></div>
+          <div class="li" data-go="3"><i><svg viewBox="0 0 24 24"><path d="M4 6l8 6-8 6M12 6l8 6-8 6"/></svg></i><b>Redeem EazyPoints</b><u id="ppill">5,768 Points</u><span>›</span></div>
+          <div class="li new" onclick="open_('wallet')"><i class="stk"><img src="logos/app/myntra.webp" alt=""><img src="logos/app/nykaa.webp" alt=""></i><b>Shop &amp; Earn</b><em class="tag">NEW</em><span>›</span><s>EazyPoints on Myntra, Nykaa, AJIO and 46 more</s></div>
         </div>
-        <div class="tabbar"><span data-go="0"><i></i>Home</span><span><i></i>Search</span><span data-go="1"><i></i>Bookings</span><span class="on" data-go="2"><i></i>EazyPoints</span><span><i></i>Prime</span></div>
-      </div></div>
-    </div>
+        <div class="mpl2"><div class="li"><i><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M17 11v6M14 14h6"/></svg></i><b>Refer &amp; Earn</b><span>›</span></div></div>
+        <div style="height:30px"></div>
+      </div>
+    </div></div></div>
 
-    <!-- 4 · EazyPoints how to earn -->
-    <div class="col">
-      <div class="lbl"><b>4</b> · EazyPoints · How to earn</div>
-      <div class="phone"><div class="scr">
-        <div class="sb"><span>9:41</span><span>●●● ▲ ▮</span></div>
-        <div class="body" style="background:#f5f5f5">
-          <div class="ephd"><span class="bk">←</span>EazyPoints</div>
-          <div class="epbal"><img src="logos/eazypoints.png" alt=""><div><b id="balv4">5,768</b><s>EazyPoints balance</s></div><span class="pill" id="tier4">Member</span></div>
-          <div class="eptabs"><span class="on">How to earn</span><span>How to redeem</span><span>History</span></div>
-          <div class="epl">
-            <div class="epc"><div class="ic">★</div><div><div class="t">EazyDiner Prime</div><div class="s">Welcome EazyPoints when you join, 2X on every booking</div></div><div class="up"><small>Upto</small><b><img src="logos/eazypoints.png" alt="" width="16" height="16">2000</b></div></div>
-            <div class="epc"><div class="ic">₹</div><div><div class="t">Pay.Earn.Repeat</div><div class="s">Pay restaurant bills with PayEazy</div></div><div class="up"><small>Upto</small><b><img src="logos/eazypoints.png" alt="" width="16" height="16">150</b></div></div>
-            <div class="epc new" onclick="open_('wallet')"><span class="tag">NEW</span><div class="ic"><img src="logos/app/myntra.webp" alt=""></div><div><div class="t">Shop &amp; Earn</div><div class="s">EazyPoints on every confirmed order at Myntra, Nykaa, AJIO and more</div>
-              <div class="epstrip"><img src="logos/app/nykaa.webp" alt=""><img src="logos/app/ajio.webp" alt=""><img src="logos/app/flipk.webp" alt=""><img src="logos/app/amazon.webp" alt=""><img src="logos/app/derma.webp" alt=""></div><span class="go">Start earning</span></div></div>
-            <div class="epc cc" onclick="open_('cards')"><div class="ic"><img src="logos/cc/idb-platinum.webp" alt=""></div><div><div class="t">EazyDiner IndusInd Bank Credit Card</div><div class="s">2X EazyPoints on the EazyDiner app · 500 welcome EazyPoints</div></div></div>
-          </div>
+    <!-- 4 · redeem voucher -->
+    <div class="col"><div class="phone"><div class="scr">
+      <div class="sb"><span>9:41</span><span class="sbi"><svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx=".6"/><rect x="5" y="5" width="3" height="7" rx=".6"/><rect x="10" y="2.5" width="3" height="9.5" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/></svg><b>5G</b><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" width="17" height="8" rx="1.5"/><rect x="23.5" y="4" width="2" height="4" rx="1"/></svg></span></div>
+      <div class="body" style="padding-bottom:20px">
+        <div class="vhd"><span data-go="2">‹</span><div><b>Your Balance</b><s class="balv">5,768</s></div></div>
+        <div class="vtab"><b>Redeem Voucher</b><span>My Voucher</span><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></i></div>
+        <div class="vchip"><b>All</b><span>Events</span><span>Hotel</span><span>Food</span><span>Health</span><span>Travel</span></div>
+        <div class="vearn" onclick="open_('wallet')"><img src="logos/jar.webp" alt=""><div><b>Need more EazyPoints?</b><s>Shop &amp; Earn at 49 brands, then come back to redeem</s></div><span>›</span></div>
+        <div class="vgrid" id="vopen"></div>
+        <div class="vlkh" id="vlkh"></div>
+        <div class="vgrid" id="vlock"></div>
+      </div>
+    </div></div></div>
+
+    <!-- 5 · EazyPoints how to earn -->
+    <div class="col"><div class="phone"><div class="scr">
+      <div class="sb"><span>9:41</span><span class="sbi"><svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx=".6"/><rect x="5" y="5" width="3" height="7" rx=".6"/><rect x="10" y="2.5" width="3" height="9.5" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/></svg><b>5G</b><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" width="17" height="8" rx="1.5"/><rect x="23.5" y="4" width="2" height="4" rx="1"/></svg></span></div>
+      <div class="body" style="background:#f5f5f5">
+        <div class="ephd"><span class="bk" data-go="2">←</span>EazyPoints</div>
+        <div class="epbal"><img src="logos/eazypoints.png" alt=""><div><b class="balv">5,768</b><s>EazyPoints balance</s></div><span class="pill" id="tier4">Member</span></div>
+        <div class="eptabs"><span class="on">How to earn</span><span data-go="3">How to redeem</span><span>History</span></div>
+        <div class="epl">
+          <div class="epc"><div class="ic">★</div><div><div class="t">EazyDiner Prime</div><div class="s">Welcome EazyPoints when you join, 2X on every booking</div></div><div class="up"><small>Upto</small><b><img src="logos/eazypoints.png" alt="" width="16" height="16">2000</b></div></div>
+          <div class="epc"><div class="ic">₹</div><div><div class="t">Pay.Earn.Repeat</div><div class="s">Pay restaurant bills with PayEazy</div></div><div class="up"><small>Upto</small><b><img src="logos/eazypoints.png" alt="" width="16" height="16">150</b></div></div>
+          <div class="epc new" onclick="open_('wallet')"><span class="tag">NEW</span><div class="ic"><img src="logos/app/myntra.webp" alt=""></div><div><div class="t">Shop &amp; Earn</div><div class="s">EazyPoints on every confirmed order at Myntra, Nykaa, AJIO and more</div>
+            <div class="epstrip"><img src="logos/app/nykaa.webp" alt=""><img src="logos/app/ajio.webp" alt=""><img src="logos/app/flipk.webp" alt=""><img src="logos/app/amazon.webp" alt=""><img src="logos/app/derma.webp" alt=""></div><span class="go">Start earning</span></div></div>
+          <div class="epc cc" onclick="open_('cards')"><div class="ic"><img src="logos/cc/idb-platinum.webp" alt=""></div><div><div class="t">EazyDiner IndusInd Bank Credit Card</div><div class="s">2X EazyPoints on the EazyDiner app · 500 welcome EazyPoints</div></div></div>
         </div>
-        <div class="tabbar"><span data-go="0"><i></i>Home</span><span><i></i>Search</span><span data-go="1"><i></i>Bookings</span><span class="on" data-go="3"><i></i>EazyPoints</span><span><i></i>Prime</span></div>
-      </div></div>
-    </div>
+      </div>
+    </div></div></div>
 
   </div>
+
 </div>
+<div hidden id="vimgs"><img data-k="easemytrip" src="logos/vch/easemytrip.webp" alt=""><img data-k="luzo" src="logos/vch/luzo.webp" alt=""><img data-k="savesage" src="logos/vch/savesage.webp" alt=""><img data-k="zoomin" src="logos/vch/zoomin.webp" alt=""><img data-k="postcard" src="logos/vch/postcard.webp" alt=""><img data-k="cleartrip" src="logos/vch/cleartrip.webp" alt=""><img data-k="lg_savesage" src="logos/app/savesage.webp" alt=""><img data-k="lg_zoomin" src="logos/app/zoomin.webp" alt=""><img data-k="lg_cleartrip" src="logos/app/cleartrip.webp" alt=""></div>
 <div class="ov" id="ov" onclick="if(event.target===this)close_()"><div class="phone"><button class="x" onclick="close_()" aria-label="Close">×</button><iframe id="hub" title="EazyDiner Shop &amp; Earn"></iframe></div></div>
 <script type="text/plain" id="appsrc"></script>
 <script>
 /* The app build reads #u=<member>&from=<entry> at boot: that is the demo stand-in for EazyDiner's signed token. */
 let U='metro';
-/* One balance: bal must equal the "Your EazyPoints" headline the app shows for the same member
-   (engine: user.bal + credited(), i.e. 2 × bal in banks/eazydiner/data.js). Re-check if data.js changes.
-   Shop rows mirror each member's ledger in data.js; booking rows are EazyDiner's own earn (Prime 2X). */
+/* One balance: bal must equal the "Your EazyPoints" headline the app shows for the same member (engine edTotal). Re-check if data.js changes. */
 const PEOPLE={
-  metro:{bal:'5,768', since:'March 2025', prime:false, hist:[['The Copper Kettle','Booking · 18 Nov',96],['Flipkart','Shop &amp; Earn · pending',96,1],['Noodle Theory','Booking · 9 Nov',70],['Amazon','Shop &amp; Earn · added',105]]},
-  burg: {bal:'19,240', since:'January 2025', prime:true, hist:[['Saffron Court','Booking · 21 Nov · Prime 2X',240],['AJIO','Shop &amp; Earn · pending',211,1],['Bay Leaf Kitchen','Booking · 12 Nov · Prime 2X',180],['Myntra','Shop &amp; Earn · added',307]]},
-  kabir:{bal:'0', since:'today', prime:false, hist:[]},
-  priya:{bal:'3,240', since:'May 2025', prime:true, hist:[['Café Marigold','Booking · 16 Nov · Prime 2X',120],['Flipkart','Shop &amp; Earn · pending',160,1],['Noodle Theory','Booking · 2 Nov · Prime 2X',140],['Nykaa','Shop &amp; Earn · added',300]]}};
+  metro:{n:'Neha',  bal:5768,  since:'March 2025',   prime:false, life:'₹8,420',  saved:'₹0',     city:'Connaught Place, Delhi', bk:['The Copper Kettle','Connaught Place, Delhi','Flat 30% Off On Entire Bill.']},
+  burg: {n:'Meera', bal:19240, since:'January 2025', prime:true,  life:'₹24,610', saved:'₹6,180', city:'Bandra West, Mumbai',    bk:['Saffron Court','Bandra West, Mumbai','Prime: 40% Off On Entire Bill.']},
+  kabir:{n:'Aarav', bal:0,     since:'today',        prime:false, life:'₹0',      saved:'₹0',     city:'Indiranagar, Bengaluru', bk:['Noodle Theory','Indiranagar, Bengaluru','25% Off On Entire Bill.']},
+  priya:{n:'Priya', bal:3240,  since:'May 2025',     prime:true,  life:'₹11,950', saved:'₹2,240', city:'Koregaon Park, Pune',    bk:['Café Marigold','Koregaon Park, Pune','Prime: 25% Off On Entire Bill.']}};
+/* the EazyDiner app's Redeem Voucher catalogue; keep in step with vouchers in src/partners/eazydiner/bank.js */
+const VCH=[{id:'easemytrip',n:'Flat ₹1,100 off',d:'On international flights via EaseMyTrip',pts:1100},{id:'luzo',n:'LUZO LUXE',d:'Free 1 month membership',pts:100},
+  {id:'savesage',n:'SaveSage Pro',d:'Free monthly membership',pts:100,lg:'lg_savesage'},{id:'zoomin',n:'2027 Photo Calendar',d:'On Zoomin, with free delivery',pts:129,lg:'lg_zoomin',isNew:1},
+  {id:'postcard',n:'The Postcard Hotel',d:'Hotel stay voucher worth ₹7,500',pts:7500},{id:'cleartrip',n:'Cleartrip',d:'Flights and hotels voucher',pts:9000,lg:'lg_cleartrip'}];
+const fmt=n=>Number(n).toLocaleString('en-IN'), IMG=k=>{ const i=document.querySelector('#vimgs [data-k="'+k+'"]'); return i?i.src:''; };
+function vcard(v,open){ return `<div class="vg${open?'':' lk'}"${open?'':` onclick="open_('wallet')"`}><div class="vi" style="background-image:url(${IMG(v.id)})">${open&&v.isNew?'<span class="nw">New Voucher</span>':''}${open?'':'<span class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Locked</span>'}</div>
+  <div class="lg">${v.lg?`<img src="${IMG(v.lg)}" alt="">`:`<b>${v.n[0]}</b>`}</div><div class="nm">${v.n}</div><div class="d">${v.d}</div><div class="pp">${fmt(v.pts)} EazyPoints</div><div class="km">${open?'Know More ›':`Shop &amp; Earn ${fmt(v.pts-PEOPLE[U].bal)} more ›`}</div></div>`; }
 function paintFrames(){
-  const p=PEOPLE[U], $=id=>document.getElementById(id);
-  $('balv').innerHTML=p.bal+'<small>EazyPoints</small>'; $('since').textContent=p.since;
-  $('balv4').textContent=p.bal; $('pbal').textContent=p.bal;
-  const loc=document.querySelector('.loc'); if(loc) loc.textContent=({metro:'Delhi NCR · Connaught Place',burg:'Mumbai · Bandra West',kabir:'Bengaluru · Indiranagar',priya:'Pune · Koregaon Park'}[U]||loc.textContent)+' ▾';   /* same city as the hub shows */ $('tier4').textContent=p.prime?'Prime':'Member';
-  $('hist').innerHTML=p.hist.length ? p.hist.map(h=>`<div class="r"><div>${h[0]}<div class="s">${h[1]}</div></div><b${h[3]?' class="m"':''}>+${h[2]}</b></div>`).join('')
-    : '<div class="r"><div>Nothing yet<div class="s">Your first booking or shop order shows here</div></div></div>';
-  $('prow').innerHTML=p.prime ? '<i><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></i><div><div class="t">You\'re a Prime member</div><div class="s">2X EazyPoints on every booking</div></div>'
-    : '<i><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></i><div><div class="t">Join Prime</div><div class="s">Up to 2,000 welcome points · 2X on bookings</div></div>';
-  $('bkr').textContent=p.prime ? 'Saffron Court, Khan Market' : 'The Copper Kettle, Connaught Place';
-  $('bko').textContent=p.prime ? '40% off the bill · Prime' : 'Flat 30% off the bill';
-  $('bkp').textContent=p.prime ? '+240 pts · Prime 2X via PayEazy' : '+120 pts via PayEazy';
+  const p=PEOPLE[U], $=id=>document.getElementById(id), all=(sel,f)=>document.querySelectorAll(sel).forEach(f);
+  all('.balv',el=>el.textContent=fmt(p.bal)); all('.locn',el=>el.textContent=p.city); all('.pnm',el=>el.textContent=p.n); all('.av',el=>el.textContent=p.n[0]); all('.since',el=>el.textContent=p.since);
+  all('.bpt',el=>el.textContent=p.prime?'Prime':'Be Prime'); all('.bp',el=>el.classList.toggle('on',p.prime));
+  $('tier4').textContent=p.prime?'Prime':'Member'; $('ppill').textContent=fmt(p.bal)+' Points'; $('life').textContent=p.life;
+  $('psv').textContent=p.prime?p.saved:'25–50% off'; $('pss').textContent=p.prime?'Saved with Prime':'at 2,000+ restaurants with Prime'; $('pst').textContent=p.prime?'• Active •':'Not a member'; $('pst').classList.toggle('on',p.prime);
+  $('ptx').innerHTML=p.prime?'Your Prime pays for itself':'Plus <em>2X</em> EazyPoints on bookings'; $('pbt').textContent=p.prime?'View benefits':'Join Prime'; $('psv2').textContent=p.prime?'Saved '+p.saved:'Join now';
+  $('bkr').textContent=p.bk[0]; $('bka').textContent=p.bk[1]; $('bko').textContent=p.bk[2];
+  const op=VCH.filter(v=>v.pts<=p.bal), lk=VCH.filter(v=>v.pts>p.bal);
+  $('vopen').innerHTML=op.length?op.map(v=>vcard(v,1)).join(''):'<div class="vnone">No vouchers to redeem yet. Shop &amp; Earn to unlock your first one.</div>';
+  $('vlkh').innerHTML=lk.length?`<span>Locked vouchers (${lk.length})</span>`:''; $('vlock').innerHTML=lk.map(v=>vcard(v,0)).join('');
 }
 document.querySelectorAll('.who button').forEach(b=>b.onclick=()=>{ U=b.dataset.u; document.querySelectorAll('.who button').forEach(x=>x.classList.toggle('on',x===b)); paintFrames(); });
+/* the EazyDiner app's tab bar: Home, Prime, Pay Bill, Card, Events */
+const RT='<span class="t on" data-go="0"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 16 0v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>Home</span><span class="t"><svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>Prime</span><span class="pb">Pay<br>Bill</span><span class="t" onclick="open_(\'cards\')"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Card</span><span class="t"><em>NEW!</em><svg viewBox="0 0 24 24"><path d="M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/></svg>Events</span>';
+document.querySelectorAll('.rtab').forEach(el=>el.innerHTML=RT);
 paintFrames();
-/* tab bar icons (were grey squares) */
-const TABI={Home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',Search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',Bookings:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>',EazyPoints:'<circle cx="12" cy="12" r="9"/><path d="m13 6-4 7h4l-2 5 4-7h-4z"/>',Prime:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>'};
-document.querySelectorAll('.tabbar span').forEach(s=>{ const l=s.textContent.trim(), i=s.querySelector('i'); if(i&&TABI[l]) i.innerHTML='<svg viewBox="0 0 24 24">'+TABI[l]+'</svg>'; });
-document.querySelectorAll('.promo .track').forEach(tr=>tr.innerHTML+=tr.innerHTML);
 /* The hub is embedded in this page, so the frames work from one file (chat preview, email, a shared link).
    The member and entry point go in as window.HUB_ARGS; "Back to EazyDiner app" in the hub closes the overlay. */
 let APP=null;
@@ -441,10 +587,10 @@ const COLS=[...document.querySelectorAll('.row .col')], VIEWS=[...document.query
 let V=0;
 function countUp(el){ if(!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const small=el.querySelector('small'), sm=small?small.outerHTML:'', to=+(el.textContent.replace(/[^0-9]/g,'')); if(!to) return; const t0=performance.now();
   const f=now=>{ const k=Math.min(1,(now-t0)/1000), e=1-Math.pow(1-k,3); el.innerHTML=Math.round(to*e).toLocaleString('en-IN')+sm; if(k<1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
-function show(i){ V=(i+COLS.length)%COLS.length; if(V===2) countUp(document.getElementById('balv')); if(V===3) countUp(document.getElementById('balv4')); COLS.forEach((c,j)=>c.classList.toggle('on',j===V)); VIEWS.forEach((b,j)=>{ b.classList.toggle('on',j===V); b.setAttribute('aria-selected',String(j===V)); }); }
+function show(i){ V=(i+COLS.length)%COLS.length;  COLS.forEach((c,j)=>c.classList.toggle('on',j===V)); VIEWS.forEach((b,j)=>{ b.classList.toggle('on',j===V); b.setAttribute('aria-selected',String(j===V)); }); }
 VIEWS.forEach(b=>b.onclick=()=>show(+b.dataset.v));
 document.querySelectorAll('.views [data-step]').forEach(b=>b.onclick=()=>show(V+ +b.dataset.step));
-document.querySelectorAll('.tabbar [data-go]').forEach(s=>s.onclick=()=>show(+s.dataset.go));
+document.querySelectorAll('[data-go]').forEach(s=>{ s.style.cursor='pointer'; s.onclick=e=>{ e.stopPropagation(); show(+s.dataset.go); }; });
 document.addEventListener('keydown',e=>{ if(document.getElementById('ov').classList.contains('on')) return; if(e.key==='ArrowRight') show(V+1); if(e.key==='ArrowLeft') show(V-1); });
 </script>
 </body>

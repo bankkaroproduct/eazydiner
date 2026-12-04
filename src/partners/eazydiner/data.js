@@ -164,7 +164,35 @@ const CCARDS = {
         fine:'Card benefits from Great.cards, 26 Nov 2026. *The Shop &amp; Earn 2× is a proposal, not an IndusInd Bank benefit.'},
   /* EazyDiner's own co-brand cards only (Cards tab). Platinum: Great.cards, 26 Nov 2026. Signature: IndusInd Bank benefit guide and card page;
  Signature fee from Great.cards. */
-  ed:{ title:'Eat out more,<br>pay a lot less', sub:'Two cards made with IndusInd Bank. Both come with EazyDiner Prime.', issuer:'Issued by IndusInd Bank',
+  ed:{ /* Card pages in the EazyDiner app's own layout (Signature/Platinum tabs). Benefit lines and FAQ answers as shown in the EazyDiner app, 3 Dec 2026;
+         the Shop & Earn lines are this proposal. calc: Prime at 25% off, then the card's extra off at pct within its caps; rp = reward value per ₹1 spent. */
+    pages:{
+      'idb-platinum':{dark:false, t:'Platinum Card', sub:'', big:'Extra ₹500 off<br>thrice a month', zero:[['0','Annual fee'],['0','Joining fee'],['0','Hidden charges']],
+        slides:[{art:'movie', h:'Free movie ticket<br>every month', s:'Buy 1 get 1, up to ₹200 off the second ticket'},
+                {art:'prime', h:'3 months EazyDiner Prime<br>worth ₹1,095', s:'25–50% off at 2,000+ restaurants'},
+                {art:'brands', h:'Flat 2% reward points', s:'1 reward point = ₹0.20'},
+                {art:'shop', h:'2× EazyPoints on<br>Shop &amp; Earn', s:'On every brand in this app'}],
+        calc:{pct:20, visitCap:500, visits:3, monthCap:1500, rp:0.004},
+        faq:[['Does this card come with any hidden fees or conditions?','No. The card has no hidden fees or conditions. It is lifetime free.'],
+             ['What is the EazyDiner IndusInd Bank Platinum Credit Card?','A dining-first, lifetime free credit card that rewards you every time you eat out.'],
+             ['What are the key benefits of the card?','3 months of EazyDiner Prime, renewed when you spend ₹30,000 in a quarter, plus 500 EazyPoints. An extra 20% off up to ₹500 on PayEazy bills, 3 times a month. 2 reward points for every ₹100 spent.'],
+             ['What is the EazyDiner Prime membership?','With EazyDiner Prime you get a guaranteed 25% to 50% off at 2,000+ premium bars and restaurants, plus 2X EazyPoints that you can redeem for free hotel stays and meals.'],
+             ['What is the difference between EazyPoints and Reward Points?','EazyPoints are used to redeem vouchers from EazyDiner. Reward Points can be used to pay through PayEazy.'],
+             ['Do I earn more on Shop &amp; Earn with this card?','Yes. Cardholders earn 2× EazyPoints on every brand in Shop &amp; Earn.'],
+             ['Terms and Conditions','Offers, discount limits and benefits are set by IndusInd Bank and EazyDiner and can change without notice. Read the latest terms in the EazyDiner app and on the IndusInd Bank website.']]},
+      'idb-signature':{dark:true, t:'Signature Card', sub:'Unlock luxury every day', big:'Extra ₹1,000 off<br>every time you eat out', small:'Monthly cap of ₹2,000, can be upgraded to ₹5,000',
+        slides:[{art:'prime', h:'1 year Prime membership<br>worth ₹3,550', s:'Min 25% off at top outlets'},
+                {art:'postcard', h:'₹7,500 stay voucher at<br>The Postcard Hotel', s:''},
+                {art:'brands', h:'Flat 10% reward points<br>at every swipe', s:'1 reward point = ₹0.10'},
+                {art:'shop', h:'2× EazyPoints on<br>Shop &amp; Earn', s:'On every brand in this app'}],
+        calc:{pct:20, visitCap:1000, visits:99, monthCap:2000, rp:0.01},
+        faq:[['What does the card cost?','₹2,999 + GST a year. Paying the fee renews your EazyDiner Prime for another 12 months.'],
+             ['How does the extra ₹1,000 off work?','Pay your restaurant bill with PayEazy in the EazyDiner app and get up to ₹1,000 off each time, up to ₹2,000 a month. The monthly cap can go up to ₹5,000.'],
+             ['What is the EazyDiner Prime membership?','With EazyDiner Prime you get a guaranteed 25% to 50% off at 2,000+ premium bars and restaurants, plus 2X EazyPoints that you can redeem for free hotel stays and meals.'],
+             ['What is the difference between EazyPoints and Reward Points?','EazyPoints are used to redeem vouchers from EazyDiner. Reward Points can be used to pay through PayEazy.'],
+             ['Do I earn more on Shop &amp; Earn with this card?','Yes. Cardholders earn 2× EazyPoints on every brand in Shop &amp; Earn.'],
+             ['Terms and Conditions','Offers, discount limits and benefits are set by IndusInd Bank and EazyDiner and can change without notice. Read the latest terms in the EazyDiner app and on the IndusInd Bank website.']]}},
+    title:'Eat out more,<br>pay a lot less', sub:'Two cards made with IndusInd Bank. Both come with EazyDiner Prime.', issuer:'Issued by IndusInd Bank',
     cards:[
       {id:'idb-platinum', img:'idb-platinum', short:'Platinum', n:'EazyDiner IndusInd Bank Platinum Credit Card', bank:'IndusInd Bank', fee:'Lifetime free', perk:'3 months of Prime + extra 20% off up to ₹500', meta:'500 welcome EazyPoints · 2X EazyPoints in the app',
        banner:'A free card that pays for dinner', bannerSub:'3 months of Prime + 500 EazyPoints on day one',
