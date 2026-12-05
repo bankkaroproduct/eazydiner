@@ -595,6 +595,9 @@ function edBanners(tot, fb, bo){ const g=BANK.goal||{step:1000}, pts=toU(tot), u
   if(ln.length){ const top=ln.reduce((a,b)=>myRate(b)>myRate(a)?b:a), r=rateU(myRate(top),top), ph=LOGOS['photo_'+top.id];
     s.push(slide('bn-launch',`go('brand',{b:'${top.id}'})`, 'New launch rate', `${r.n} ${u.unit} per ₹100 at ${top.n}`, 'Shop now', ph?`<div class="ph" style="background-image:url(${ph})"></div>`:'')); }
   return `<div class="edban" onscroll="edBanDots(this)">${s.join('')}</div><div class="bdots">${s.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`; }
+/* Home: orders on the way, first thing a returning member sees (taps through to Activity) */
+function edStatus(){ const p=rows().filter(r=>r.stage!=='credited'); if(!p.length) return ''; const val=p.reduce((a,r)=>a+r.val,0), bs=[...new Set(p.map(r=>r.b))].map(id=>brand(id)).filter(Boolean).slice(0,3);
+  return `<div class="edstat" onclick="tab('points')"><div class="lg">${bs.map(b=>logo(b,'sm')).join('')}</div><div class="tx"><b>${p.length} order${p.length>1?'s':''} on the way</b><s>${big(val)} once ${p.length>1?'the brands confirm':esc(bs[0].n)+' confirms'}</s></div>${ic(I.chev)}</div>`; }
 /* Home: credit cards with EazyDiner perks, right under the banners */
 function edCardsStrip(){ if(!CCARDS || !CCARDS.ed) return ''; const all=ccAll(), list=[...all.filter(c=>c.ed), ...all.filter(c=>!c.ed)].slice(0,6);
   return `<div class="sec"><div class="h2">Cards with EazyDiner perks</div><a onclick="tab('ccards')">See all</a></div>
@@ -639,7 +642,7 @@ function edCardPage(c){ const E=CCARDS.ed, P=E.pages[c.id], order=['idb-signatur
 function edCalc(k,v){ S.ctx.calc[k]=+v; edCalcPaint(); }
 function edCalcPaint(){ const el=document.querySelector('.eccalc'); if(!el || !S.ctx.calc) return; const k=CCARDS.ed.pages[el.dataset.c].calc, d=S.ctx.calc, $$=id=>document.getElementById(id);
   const prime=0.25*d.bill, per=Math.min(k.visitCap, k.pct/100*(d.bill-prime)), extra=Math.min(k.monthCap, per*Math.min(d.n,k.visits)), dine=d.n*prime+extra, rp=d.shop*k.rp;
-  const rs=['amazon','flipk','myntra','ajio','nykaa'].map(id=>brand(id)).filter(b=>b&&P1(b)&&typeof b.r==='number'), avg=rs.length?rs.reduce((s,b)=>s+b.r,0)/rs.length:5, ep=d.shop/100*avg*2/unit().rate*12;   /* where most online spend goes: the big marketplaces' base rates, 2× on the card */
+  const rs=['amazon','flipk','myntra','ajio','nykaa'].map(id=>brand(id)).filter(b=>b&&P1(b)&&typeof b.r==='number'), avg=rs.length?rs.reduce((s,b)=>s+b.r,0)/rs.length:5, ep=d.shop/100*avg/unit().rate*12;   /* where most online spend goes: the big marketplaces' normal rates */
   $$('ectot').textContent='₹'+fmtN((dine+rp)*12); $$('ecv-n').textContent='₹ '+fmtN(dine); $$('ecv-shop').textContent='₹ '+fmtN(rp); $$('ecv-bill').textContent='₹ '+fmtN(d.bill);
   $$('ecb-n').textContent=d.n+(d.n>1?' Times':' Time'); $$('ecb-shop').textContent='₹'+fmtN(d.shop); $$('ecb-bill').textContent='₹'+fmtN(d.bill);
   $$('ecs-e').textContent=fmtN(ep)+' '+unit().n+' a year';
@@ -927,7 +930,8 @@ homeP1(){
   const metal=['mayura','ashva'].includes(card().id), prem=['wealth','select'].includes(card().id);
   const shelfIds = (metal||prem ? ['kama','forest','tatacliq','ajioluxe','myntra','nykaa','jaypore','luxcloset'] : ['myntra','ajio','amazon','nykaa','kama','croma','derma','flipk']).filter(id=>brand(id)&&P1(brand(id)));
   const anchorIds = Object.values(ANCHORS).filter(id=>brand(id)&&P1(brand(id)));
-  const shelf = [...anchorIds, ...(shelfIds.length>=4 ? shelfIds : RANK[S.user].filter(id=>P1(brand(id)))).filter(id=>!anchorIds.includes(id))];
+  const mineFirst = BANK.dineHome && state!=='new';   /* a member who has shopped sees their own brands first; a new member sees the featured ones */
+  const shelf = mineFirst ? RANK[S.user].filter(id=>brand(id)&&P1(brand(id))) : [...anchorIds, ...(shelfIds.length>=4 ? shelfIds : RANK[S.user].filter(id=>P1(brand(id)))).filter(id=>!anchorIds.includes(id))];
   const nextPend = pendRows[0];
   const stateBlock = state==='new' ? `
     <div class="howit"><div class="k">How it works</div>
@@ -952,11 +956,11 @@ homeP1(){
     </div>` : '';
   return `${BANK.dineHome ? edHeader(u) : `<div class="top"><div class="wordmark"><img src="${LOGOS[BANK.logo.mark]}" alt="">${BANK.product}</div><button class="avatar" onclick="go('profile')">${u.n[0]}</button></div>`}
   ${BANK.dineHome ? '' : `<div class="greet"><div><div class="hi">${hi}</div><div class="nm">${u.n}</div></div>${holds().length>1?`<button class="cardchip" onclick="S.sheet={kind:'earnas', sel:card().id};paint()"><span class="sw cardart ${card().id}" style="padding:0;aspect-ratio:auto;box-shadow:none"></span>${card().n}<u>Change</u></button>`:`<span class="cardchip"><span class="sw cardart ${card().id}" style="padding:0;aspect-ratio:auto;box-shadow:none"></span>${card().n}${u.last4?' ···· '+u.last4:''}</span>`}</div>`}
-  ${BANK.dineHome ? edBanners(edTotal(), fb, bo) + edCardsStrip() : `<div class="balance"><div><div class="k">Your ${unit().n}</div><div class="v">${fmtN(toU(u.bal + earned))}<small>${unit().unit}</small></div></div><div class="r"><div class="k">${state==='new'?'Earn more here':'Earned here'}</div><div class="v2">${state==='new'?'from your first order':fmtN(toU(earned))+' '+unit().unit}</div></div></div>`}
+  ${BANK.dineHome ? edStatus() + edBanners(edTotal(), fb, bo) + edCardsStrip() : `<div class="balance"><div><div class="k">Your ${unit().n}</div><div class="v">${fmtN(toU(u.bal + earned))}<small>${unit().unit}</small></div></div><div class="r"><div class="k">${state==='new'?'Earn more here':'Earned here'}</div><div class="v2">${state==='new'?'from your first order':fmtN(toU(earned))+' '+unit().unit}</div></div></div>`}
   ${BANK.dineHome && state!=='new' ? '' : fromStrip()}
   ${BANK.dineHome && state!=='new' ? '' : stateBlock}
   ${BANK.dineHome && TUT ? tutCard() : ''}
-  <div class="sec"><div class="h2">${metal?'Handpicked for '+card().n:prem?(MEMBER?'Top brands for '+card().n+'s':'Top brands for your card'):'Top brands'}</div><a onclick="tab('brands')">All brands</a></div>
+  <div class="sec"><div class="h2">${mineFirst?'Your brands':metal?'Handpicked for '+card().n:prem?(MEMBER?'Top brands for '+card().n+'s':'Top brands for your card'):'Top brands'}</div><a onclick="tab('brands')">All brands</a></div>
   <div class="strip">${shelf.slice(0,8).map(id=>tile(brand(id))).join('')}</div>
   ${BANK.dineHome ? '' : `<div class="feature" style="margin-top:20px" onclick="go('brand',{b:'${fb.id}'})"><div class="k" style="color:var(--gold-hi)">${bo.tag}</div><div class="nm">${fb.n}</div><div class="rate"><b>${rateU(bo.r,fb).n}</b><s>${rateU(bo.r,fb).s}</s></div><div class="ln">${fb.flat?'A flat reward on every order':'On everything at '+fb.n+' this week'}</div>${logo(fb)}<span class="go">Shop now ${ic(I.chev).replace('<svg','<svg width="16" height="16" style="stroke:currentColor;fill:none;stroke-width:2.2"')}</span></div>`}
   <div class="sec"><div class="h2">Shop by category</div></div>

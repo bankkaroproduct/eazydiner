@@ -1056,3 +1056,9 @@ body{font-family:var(--sans);letter-spacing:-.003em}
 .tipi.b::after{bottom:auto;top:calc(100% + 8px)}
 .tipi:hover::after,.tipi:focus::after{opacity:1;visibility:visible}
 .tipi:focus-visible{box-shadow:0 0 0 2px #FF4815}
+
+/* Home: orders on the way (engine: edStatus) */
+.edstat{display:flex;align-items:center;gap:12px;margin:14px 16px 0;padding:12px 14px;background:#fff;border:1px solid #f0e6e0;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.05);cursor:pointer}
+.edstat .lg{display:flex}.edstat .lg .mono{width:34px;height:34px;margin-right:-8px;border:2px solid #fff;border-radius:10px;overflow:hidden;background:#fff}
+.edstat .tx{flex:1;min-width:0;margin-left:10px}.edstat .tx b{display:block;font-size:14.5px;font-weight:700;color:#262626}.edstat .tx s{display:block;text-decoration:none;font-size:12.5px;color:#777;margin-top:2px}
+.edstat svg{width:18px;height:18px;stroke:#FF4815;fill:none;stroke-width:2.2}

@@ -28,10 +28,9 @@ const BANK = {
                as:'EazyDiner Prime',
                note:'EazyDiner Prime gives 25%–50% off at 2,000+ restaurants across 150+ cities and 2X EazyPoints on every booking (eazydiner.com, 27 Jun 2026).'},
               /* EazyDiner's real co-brand card: EazyDiner IndusInd Bank Platinum Credit Card (Great.cards, 26 Nov 2026). Art: logos/cards/cobrand.webp */
-              {id:'cobrand', n:'EazyDiner IndusInd card', as:'EazyDiner IndusInd Bank Credit Card', pts:'rp', mult:2,
-               note:'The EazyDiner IndusInd Bank Platinum Credit Card is lifetime free and gives 2X EazyPoints on the EazyDiner app (Great.cards, 26 Nov 2026). The 2× uplift on Shop & Earn brands is a proposal, not an IndusInd Bank benefit.'}],
-  /* DECISION (4 Dec): Prime members earn the same Shop & Earn rate as everyone else; no Prime uplift.
-     DECISION: the 2× co-brand card uplift is the same kind of placeholder. Confirm both before rates go to EazyDiner. */
+              {id:'cobrand', n:'EazyDiner IndusInd card', as:'EazyDiner IndusInd Bank Credit Card', pts:'rp', mult:1,
+               note:'The EazyDiner IndusInd Bank Platinum Credit Card is lifetime free, with 500 welcome EazyPoints and 3 months of EazyDiner Prime.'}],
+  /* DECISION (4 Dec): Prime members earn the same Shop & Earn rate as everyone else; no Prime uplift. */
   member:    {noun:'membership', account:'your EazyDiner account', earnsOn:'on EazyDiner bookings'},
   /* what the home screen says when a host frame hands the member over with #from=<key> */
   fromNotes: {booking:{k:'Table booked', t:'Shop before dinner. The EazyPoints go into the same balance you pay the bill with.'},
