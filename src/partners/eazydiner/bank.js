@@ -49,7 +49,8 @@ const BANK = {
   tips: {rate:'Rates in this prototype are placeholders. Final rates are agreed with EazyDiner and each brand.',
          rateUpTo:"The highest rate across this brand's categories; the Rates tab lists each one. All rates here are placeholders until agreed with EazyDiner.",
          pointValue:'Shown at ₹1 per EazyPoint, a placeholder for this prototype. EazyDiner sets the real value.'},
-  hideFine:  true,                        /* no ₹-per-point disclaimer or source fine print on screen (kept in code comments and DEPLOY/README) */
+  hideFine:  true,
+  hideWorth: true,                        /* no ₹ equivalents of points on screen: ₹1 a point is a placeholder */                        /* no ₹-per-point disclaimer or source fine print on screen (kept in code comments and DEPLOY/README) */
   tutorial:  false,                       /* true = first visit plays the Shop & Earn tutorial (media/tutorial.*) and home gets a replay card. Off after review feedback, 26 Nov 2026 */
   hideRoadmap: true,                      /* Phase 2/3 items (store, bills, gift cards, travel, Near you) stay out of the app; the host page notes them */
   /* Redeem catalogue (eazydiner.com EazyPoints page pattern). Dining vouchers are EazyDiner's own; partner names and art are from the EazyDiner app.

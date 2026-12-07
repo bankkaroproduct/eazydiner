@@ -9,27 +9,27 @@ const USERS = [
    sp3:[{b:'amazon',spent:31000,n:14},{b:'croma',spent:22000,n:2},{b:'sky',spent:17000,n:2},{b:'myntra',spent:14000,n:5},{b:'nykaa',spent:6000,n:3},{b:'jio',spent:3000,n:3}],
    up:[{t:'Amazon', b:'amazon', basket:2100},{t:'Jio postpaid', bill:'jio', basket:999},{t:'Flights · Goa', b:'sky', trip:'Goa', basket:18400}]},
   {id:'metro', n:'Neha', card:'member', city:'Delhi NCR', last4:'', mob:'98··· ···59',
-   usual:269, bal:2884, dine:2884, bask:1.0, since:'March 2025', count:31,
+   usual:269, bal:1240, dine:4528, bask:1.0, since:'March 2025', count:31,
    sp3:[{b:'amazon',spent:17400,n:9},{b:'croma',spent:12400,n:1},{b:'flipk',spent:9600,n:6},{b:'myntra',spent:7200,n:3},{b:'sky',spent:5000,n:1},{b:'vi',spent:2500,n:3}],
    up:[{t:'Flipkart', b:'flipk', basket:3200},{t:'Myntra', b:'myntra', basket:2400},{t:'Vi postpaid', bill:'vi', basket:849}],
    ledger:[{brand:'Flipkart', b:'flipk', val:96, gmv:3200, ago:2, stage:'pending'}, {brand:'Amazon', b:'amazon', val:105, gmv:2100, ago:2}, {brand:'Myntra', b:'myntra', val:192, gmv:2400}, {brand:'Croma', b:'croma', val:124, gmv:6200}, {brand:'Amazon', b:'amazon', val:98, gmv:1960}]},
   {id:'burg', n:'Meera', card:'prime', city:'Mumbai', last4:'', mob:'97··· ···88',
-   usual:1235, bal:9620, dine:9620, bask:1.6, since:'January 2025', count:52,
+   usual:1235, bal:3960, dine:15280, bask:1.6, since:'January 2025', count:52,
    sp3:[{b:'sky',spent:41000,n:3},{b:'book',spent:38000,n:2},{b:'ajio',spent:16600,n:5},{b:'myntra',spent:15400,n:4},{b:'nykaa',spent:12800,n:6}],
    up:[{t:'Flights · London', b:'sky', trip:'London', basket:58400},{t:'Hotel · London', b:'book', trip:'London', basket:24600}],
    ledger:[{brand:'AJIO', b:'ajio', val:211, gmv:3520, ago:2, stage:'pending'}, {brand:'Myntra', b:'myntra', val:307, gmv:3840}, {brand:'Skyscanner', b:'sky', val:1178, gmv:29440}]},
   {id:'saver', n:'Rahul', card:'member', city:'Indore', last4:'', mob:'70··· ···04',
-   usual:268, bal:1140, dine:1140, bask:0.7, since:'June 2025', count:14,
+   usual:268, bal:460, dine:1820, bask:0.7, since:'June 2025', count:14,
    sp3:[{b:'hkv',spent:3900,n:3},{b:'flipk',spent:4500,n:4},{b:'amazon',spent:4400,n:5},{b:'elec',spent:3300,n:3}],
    up:[{t:'Flipkart', b:'flipk', basket:2240},{t:'HK Vitals', b:'hkv', basket:910},{t:'Electricity · MPPKVVCL', bill:'elec', basket:1140}],
    ledger:[{brand:'HK Vitals', b:'hkv', val:182, gmv:910, ago:2, stage:'pending'}, {brand:'Flipkart', b:'flipk', val:67, gmv:2240}, {brand:'Amazon', b:'amazon', val:74, gmv:1470}]},
   {id:'farhan', n:'Vikram', card:'prime', city:'Hyderabad', last4:'', mob:'96··· ···37',
-   usual:633, bal:4120, dine:4120, bask:1.5, since:'April 2025', count:22,
+   usual:633, bal:1380, dine:6860, bask:1.5, since:'April 2025', count:22,
    sp3:[{b:'sky',spent:52000,n:4},{b:'book',spent:41000,n:3},{b:'amazon',spent:19000,n:8},{b:'myntra',spent:12000,n:3},{b:'jio',spent:4500,n:3}],
    up:[{t:'Flights · Dubai', b:'sky', trip:'Dubai', basket:18400},{t:'Hotel · Dubai', b:'book', trip:'Dubai', basket:24600},{t:'Jio postpaid', bill:'jio', basket:1499}],
    ledger:[{brand:'Amazon', b:'amazon', val:190, gmv:3150, ago:2, stage:'pending'}, {brand:'Skyscanner', b:'sky', val:1040, gmv:27600}, {brand:'Myntra', b:'myntra', val:480, gmv:3600}, {brand:'Amazon', b:'amazon', val:190, gmv:3150}]},
   {id:'priya', n:'Priya', card:'prime', city:'Pune', last4:'', mob:'95··· ···46',
-   usual:180, bal:1620, dine:1620, bask:0.85, since:'May 2025', count:9,
+   usual:180, bal:820, dine:2420, bask:0.85, since:'May 2025', count:9,
    sp3:[{b:'flipk',spent:16000,n:9},{b:'myntra',spent:9000,n:4},{b:'nykaa',spent:5000,n:3},{b:'derma',spent:3000,n:2},{b:'jio',spent:3000,n:3}],
    up:[{t:'Flipkart', b:'flipk', basket:2720},{t:'Myntra', b:'myntra', basket:2040},{t:'Jio recharge', bill:'jio', basket:899}],
    ledger:[{brand:'Myntra', b:'myntra', val:120, gmv:2040, ago:1, stage:'pending'}, {brand:'Flipkart', b:'flipk', val:160, gmv:2720, ago:2, stage:'confirmed'}, {brand:'Nykaa', b:'nykaa', val:300, gmv:1360}, {brand:'Flipkart', b:'flipk', val:80, gmv:2720}]},
@@ -119,7 +119,7 @@ const RANK = {
 };
 
 /* the banner pick on each member's home: a brand they shop, at its normal rate (no member gets a different rate) */
-const BOOST = { kabir:{id:'amazon', r:5, tag:'Picked for you'}, metro:{id:'flipk', r:3, tag:'Picked for you'}, burg:{id:'forest', r:12, tag:'Picked for you'},
+const BOOST = { kabir:{id:'amazon', r:5, tag:'Popular on EazyDiner'}, metro:{id:'flipk', r:3, tag:'Picked for you'}, burg:{id:'forest', r:12, tag:'Picked for you'},
                 saver:{id:'pharmeasy', r:15, tag:'Picked for you'}, farhan:{id:'mmt', r:5, tag:'Picked for you'}, priya:{id:'myntra', r:6, tag:'Picked for you'} };
 
 const EXCL = {kabir:'dotkey', metro:'manco', burg:'kama', saver:'pharmeasy', farhan:'agoda', priya:'bliss'};
@@ -171,7 +171,7 @@ const CCARDS = {
       'idb-platinum':{dark:false, t:'Platinum Card', sub:'', big:'Extra ₹500 off<br>thrice a month', zero:[['0','Annual fee'],['0','Joining fee'],['0','Hidden charges']],
         slides:[{art:'movie', h:'Free movie ticket<br>every month', s:'Buy 1 get 1, up to ₹200 off the second ticket'},
                 {art:'prime', h:'3 months EazyDiner Prime<br>worth ₹1,095', s:'25–50% off at 2,000+ restaurants'},
-                {art:'brands', h:'Flat 2% reward points', s:'1 reward point = ₹0.20'}],
+                {art:'brands', h:'2 reward points<br>per ₹100', s:'1 reward point = ₹0.20'}],
         calc:{pct:20, visitCap:500, visits:3, monthCap:1500, rp:0.004},
         faq:[['Does this card come with any hidden fees or conditions?','No. The card has no hidden fees or conditions. It is lifetime free.'],
              ['What is the EazyDiner IndusInd Bank Platinum Credit Card?','A dining-first, lifetime free credit card that rewards you every time you eat out.'],
@@ -182,7 +182,7 @@ const CCARDS = {
       'idb-signature':{dark:true, t:'Signature Card', sub:'Unlock luxury every day', big:'Extra ₹1,000 off<br>every time you eat out', small:'Monthly cap of ₹2,000, can be upgraded to ₹5,000',
         slides:[{art:'prime', h:'1 year Prime membership<br>worth ₹3,550', s:'Min 25% off at top outlets'},
                 {art:'postcard', h:'₹7,500 stay voucher at<br>The Postcard Hotel', s:''},
-                {art:'brands', h:'Flat 10% reward points<br>at every swipe', s:'1 reward point = ₹0.10'}],
+                {art:'brands', h:'Reward points<br>on every swipe', s:'1 reward point = ₹0.10'}],
         calc:{pct:20, visitCap:1000, visits:99, monthCap:2000, rp:0.01},
         faq:[['What does the card cost?','₹2,999 + GST a year. Paying the fee renews your EazyDiner Prime for another 12 months.'],
              ['How does the extra ₹1,000 off work?','Pay your restaurant bill with PayEazy in the EazyDiner app and get up to ₹1,000 off each time, up to ₹2,000 a month. The monthly cap can go up to ₹5,000.'],
@@ -208,7 +208,7 @@ const CCARDS = {
   more:{
     groups:[
       {k:'prime', t:'Free EazyDiner Prime', s:'25–50% off at 2,000+ restaurants, included with the card', cards:[
-        {id:'amex-plat-reserve', img:'amex-plat-reserve', n:'American Express Platinum Reserve Credit Card', bank:'American Express', perk:'Complimentary 12-month EazyDiner Prime', meta:'Enrol by 30 Nov 2026', fee:'₹10,000 + GST a year'},
+        {id:'amex-plat-reserve', img:'amex-plat-reserve', n:'American Express Platinum Reserve Credit Card', bank:'American Express', perk:'Complimentary 12-month EazyDiner Prime', meta:'Check the current offer with American Express', fee:'₹10,000 + GST a year'},
         {id:'icici-emeralde-pm', img:'icici-emeralde-pm', n:'ICICI Bank Emeralde Private Metal Credit Card', bank:'ICICI Bank', perk:'EazyDiner Prime every year + 2,000 EazyPoints', meta:'Prime renews each year with the card', fee:'₹12,499 + GST a year'},
         {id:'amex-platinum', img:'amex-platinum', n:'American Express Platinum Card', bank:'American Express', perk:'Complimentary EazyDiner Prime', meta:'Charge card · also for supplementary cards', fee:'₹66,000 + GST a year'}]},
       {k:'pay', t:'Extra off when you pay with PayEazy', s:'Book or walk in, then pay the bill in the EazyDiner app', cards:[

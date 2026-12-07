@@ -237,7 +237,7 @@ const storeOf = id => STORES.find(s=>s.id===id);
 function toU(val){ const u=unit(); return card().pts==='none' ? Math.round(val) : Math.round(val/u.rate); }
 function big(val){ const u=unit(); return card().pts==='none' ? money(val) : fmtN(toU(val))+' '+u.unit; }
 function bigHtml(val, cls){ const u=unit(); return card().pts==='none' ? `<span class="pts ${cls||''}">${money(val)}</span>` : `<span class="pts ${cls||''}">${fmtN(toU(val))}<small>${u.unit}</small></span>`; }
-function worth(val){ return (card().pts==='none' || !Math.round(val)) ? '' : 'worth '+money(val); }
+function worth(val){ return (BANK.hideWorth || card().pts==='none' || !Math.round(val)) ? '' : 'worth '+money(val); }
 function rateU(r,b){ const p=card().pts; if(b && b.flat){ const n=Math.round(b.flat/unit().rate); return {n:n.toLocaleString('en-IN'), s:unit().unit+' per order'}; } if(p==='none') return {n:r+'%', s:'back'}; const n=Math.round(r/unit().rate); return {n:(b&&b.tiered?'up to ':'')+n.toLocaleString('en-IN'), s:(n===1?unit().one:unit().unit)+' per ₹100'}; }
 function rateStr(r){ const x=rateU(r); return `<span style="white-space:nowrap">${x.n} ${x.s}</span>`; }
 /* a tier (card or membership) may carry mult: every base rate is scaled by it. Boosts and personalised rates are quoted as-is. */
@@ -612,7 +612,7 @@ function brandsED(){ const sects=brandSections(), f=S.bcat||'', cats=CATS.filter
   ${S.q ? `<div style="height:16px"></div><div id="results">${brandGrid(searchList())}</div>` : `${chips}
   ${list ? `<div class="sec"><div class="h2">${f}</div><span class="sub">${list.length} brands · highest rate first</span></div>${brandGrid(list)}` : `
   <div class="sec"><div class="h2">Popular with ${BANK.short} members</div></div><div class="strip">${sects.you.map(tile).join('')}</div>
-  <div class="sec"><div class="h2">Trending offers</div><span class="sub">Ends Sunday</span></div><div class="strip">${sects.boost.map(tile).join('')}</div>
+  ${WEEKLY.length?`<div class="sec"><div class="h2">Trending offers</div><span class="sub">Ends Sunday</span></div><div class="strip">${sects.boost.map(tile).join('')}</div>`:''}
   <div class="sec"><div class="h2">All brands</div><span class="sub">A to Z</span></div>${brandGrid(ALL().filter(P1).sort((a,b)=>a.n.localeCompare(b.n)))}`}<div id="results"></div>`}
   <div style="height:90px"></div>`; }
 /* EazyDiner IndusInd card page, laid out like the card page in the EazyDiner app: Signature / Platinum tabs, benefit slides, savings calculator, FAQs */
@@ -671,11 +671,11 @@ function actRowED(r){ const b=brand(r.b), st=Math.max(0,['pending','confirmed','
 function pointsED(){ const u=user(), un=unit(), all=rows(), f=S.af||'all', month=toU(monthVal()), pend=toU(pendingVal()), earned=credited(), nP=all.filter(r=>r.stage!=='credited').length;
   const list=all.filter(r=>f==='all'||(f==='p'?r.stage!=='credited':r.stage==='credited')), cur=list.filter(r=>r.m==='cur'), earlier=list.filter(r=>r.m!=='cur');
   const head=`<div class="btop"><div class="h1">Activity</div><div class="s">Your Shop &amp; Earn orders and ${un.n}</div></div>`;
-  if(!all.length) return `${head}<div class="aempty">${LOGOS.jar?`<img src="${LOGOS.jar}" alt="">`:''}<div class="h">Your first order shows up here</div><div class="s">Shop any brand from this app. You'll see it here as tracked within minutes, then confirmed, then added to your balance.</div><button class="cta" onclick="tab('brands')">Browse brands</button></div><div style="height:90px"></div>`;
+  if(!all.length) return `${head}<div class="aempty">${LOGOS.jar?`<img src="${LOGOS.jar}" alt="">`:''}<div class="h">Your first order shows up here</div><div class="s">Shop any brand from this app. You'll see it here as tracked within a few hours, then confirmed, then added to your balance.</div><button class="cta" onclick="tab('brands')">Browse brands</button></div><div style="height:90px"></div>`;
   return `${head}
   <div class="ahero">${LOGOS.jar?`<img class="aart" src="${LOGOS.jar}" alt="">`:''}<div class="k">Your ${un.n} balance</div>
     <div class="v"><span data-count="${toU(edTotal())}">${fmtN(toU(edTotal()))}</span><small>${un.n}</small></div>
-    <div class="split2"><span><b>${fmtN(toU(earned))}</b> from Shop &amp; Earn${u.since?' since '+u.since:''}</span><span><b>${fmtN(toU(edDine()))}</b> from dining</span></div>
+    <div class="split2"><span><b>${fmtN(toU(earned))}</b> from Shop &amp; Earn</span><span><b>${fmtN(toU(edDine()))}</b> from dining</span></div>
     <div class="st"><div><b>+${fmtN(month)}</b><s>This month</s></div><div><b>${fmtN(pend)}</b><s>Pending</s></div><div><b>${all.length}</b><s>Orders</s></div></div></div>
   <div class="afilt">${[['all','All',all.length],['p','In progress',nP],['a','Added',all.length-nP]].map(([k,l,n])=>`<button class="${f===k?'on':''}" onclick="S.af='${k}';paint()">${l} <i>${n}</i></button>`).join('')}</div>
   ${cur.length?`<div class="sec"><div class="h2">${MONTH}</div></div><div class="alist">${cur.map(actRowED).join('')}</div>`:''}
@@ -956,9 +956,10 @@ homeP1(){
     </div>` : '';
   return `${BANK.dineHome ? edHeader(u) : `<div class="top"><div class="wordmark"><img src="${LOGOS[BANK.logo.mark]}" alt="">${BANK.product}</div><button class="avatar" onclick="go('profile')">${u.n[0]}</button></div>`}
   ${BANK.dineHome ? '' : `<div class="greet"><div><div class="hi">${hi}</div><div class="nm">${u.n}</div></div>${holds().length>1?`<button class="cardchip" onclick="S.sheet={kind:'earnas', sel:card().id};paint()"><span class="sw cardart ${card().id}" style="padding:0;aspect-ratio:auto;box-shadow:none"></span>${card().n}<u>Change</u></button>`:`<span class="cardchip"><span class="sw cardart ${card().id}" style="padding:0;aspect-ratio:auto;box-shadow:none"></span>${card().n}${u.last4?' ···· '+u.last4:''}</span>`}</div>`}
-  ${BANK.dineHome ? edStatus() + edBanners(edTotal(), fb, bo) + edCardsStrip() : `<div class="balance"><div><div class="k">Your ${unit().n}</div><div class="v">${fmtN(toU(u.bal + earned))}<small>${unit().unit}</small></div></div><div class="r"><div class="k">${state==='new'?'Earn more here':'Earned here'}</div><div class="v2">${state==='new'?'from your first order':fmtN(toU(earned))+' '+unit().unit}</div></div></div>`}
+  ${BANK.dineHome ? edStatus() + edBanners(edTotal(), fb, bo) + (state==='new'?'':edCardsStrip()) : `<div class="balance"><div><div class="k">Your ${unit().n}</div><div class="v">${fmtN(toU(u.bal + earned))}<small>${unit().unit}</small></div></div><div class="r"><div class="k">${state==='new'?'Earn more here':'Earned here'}</div><div class="v2">${state==='new'?'from your first order':fmtN(toU(earned))+' '+unit().unit}</div></div></div>`}
   ${BANK.dineHome && state!=='new' ? '' : fromStrip()}
   ${BANK.dineHome && state!=='new' ? '' : stateBlock}
+  ${BANK.dineHome && state==='new' ? edCardsStrip() : ''}
   ${BANK.dineHome && TUT ? tutCard() : ''}
   <div class="sec"><div class="h2">${mineFirst?'Your brands':metal?'Handpicked for '+card().n:prem?(MEMBER?'Top brands for '+card().n+'s':'Top brands for your card'):'Top brands'}</div><a onclick="tab('brands')">All brands</a></div>
   <div class="strip">${shelf.slice(0,8).map(id=>tile(brand(id))).join('')}</div>
@@ -985,7 +986,7 @@ brands(){ if(LIVE){ const q=S.q.trim().toLowerCase(), all=LV.offers.filter(P1), 
   <div class="sec" style="padding-top:22px"><div class="h2">Categories</div></div>
   <div class="cats">${CATS.filter(([n])=>!(BANK.hideRoadmap && phCat(n))).map(([n,d])=>catBtn(n,d)).join('')}</div>
   <div class="sec"><div class="h2">${TOKEN_ENTRY?'Popular with '+BANK.short+' '+(MEMBER?'members':'cardholders'):'Where you shop'}</div></div><div class="strip">${sects.you.map(tile).join('')}</div>
-  <div class="sec"><div class="h2">Trending offers</div><span class="sub" style="font-size:12px">Ends Sunday</span></div><div class="strip">${sects.boost.map(tile).join('')}</div>
+  ${WEEKLY.length?`<div class="sec"><div class="h2">Trending offers</div><span class="sub" style="font-size:12px">Ends Sunday</span></div><div class="strip">${sects.boost.map(tile).join('')}</div>`:''}
   <div class="sec"><div class="h2">Personalised offers for you</div></div><div class="strip">${sects.excl.map(tile).join('')}</div>
   <div class="sec"><div class="h2">All brands</div><span class="sub">A to Z</span></div>${brandGrid(ALL().filter(P1).sort((a,b)=>a.n.localeCompare(b.n)))}<div id="results"></div>`}
   <div style="height:24px"></div>`; },
@@ -1111,7 +1112,7 @@ profile(){ if(LIVE){ const c=card(), l4=user().last4;
     <div class="row" onclick="S.alerts=!S.alerts;paint()">${ic(I.bell).replace('<svg','<svg width="22" height="22" style="stroke:var(--ax);fill:none;stroke-width:1.8"')}<div class="mid"><div class="t">Offer alerts</div></div><span class="toggle ${S.alerts?'':'off'}"></span></div>
     ${BANK.hideRoadmap?'':`<div class="row" onclick="tab('near')">${ic(I.pin).replace('<svg','<svg width="22" height="22" style="stroke:var(--ax);fill:none;stroke-width:1.8"')}<div class="mid"><div class="t">City</div></div><span class="sub">${S.city||u.city}</span>${ic(I.chev).replace('<svg','<svg class="ch"')}</div>`}
     <div class="row danger" onclick="signOut()">${ic(I.out).replace('<svg','<svg width="22" height="22" style="stroke:#B3261E;fill:none;stroke-width:1.8"')}<div class="mid"><div class="t">${TOKEN_ENTRY?'Back to '+BANK.short+' app':'Sign out'}</div></div></div></div>
-  <div class="fine" style="margin-top:20px">${BANK.product} · ${BANK.bank}</div>${''/*demo{*/+(LIVE?'':`<button class="quiet" style="color:var(--faint);font-size:12px" onclick="S.sheet={kind:'switch'};paint()">Demo · switch ${MEMBER?'member':'cardholder'}</button>`)/*}demo*/}`; },
+  <div class="fine" style="margin-top:20px">${BANK.product} · ${BANK.bank}</div>${''/*demo{*/+(LIVE||typeof window.HUB_ARGS==='string'?'':`<button class="quiet" style="color:var(--faint);font-size:12px" onclick="S.sheet={kind:'switch'};paint()">Demo · switch ${MEMBER?'member':'cardholder'}</button>`)/*}demo*/}`; },
 ccards(){ if(CCARDS.ed) return edcards(); const C=CCARDS, h=C.hero;
   return `<div class="cchead"><div class="top">${S.hist.length||S.from==='cards'||!ROOTS.includes('ccards')?`<button class="back" onclick="ccBack()">${ic(I.back)}</button>`:''}<div class="ttl">Credit Cards</div><div class="sp"></div></div>
   <div class="cchero"><div><div class="h1">${C.title}</div><div class="sub">${C.sub}</div></div><img src="${LOGOS['cc_'+h.img]}" alt="${h.n}"></div></div>
@@ -1168,7 +1169,7 @@ tutorial(){ const u=unit(), rep=S.ctx&&S.ctx.replay;
     <div class="tend"><div class="tjar"><span class="coin">${LOGOS.eazypoints?`<img src="${LOGOS.eazypoints}" alt="">`:''}</span></div><div class="h">You're all set</div><div class="s">Shop any brand here and the ${u.n} land in the balance you dine with.</div>
       <button class="cta" onclick="tutDone()">${rep?'Back to Shop &amp; Earn':'Start earning'}</button><button class="quiet" onclick="tutReplay()">Watch again</button></div></div>`; },
 how(){ const c=card(), u=unit(); const lines =
-    [...(LIVE?[]:[[`1 ${u.one} = ₹${u.rate.toFixed(2)}${tip('pointValue')}`,`${BANK.hideFine?'':BANK.valueNote+' '}Redeem on ${BANK.currency.portal}, like all your ${u.n}.`]]),['Added after confirmation',`The brand confirms the order once the return window closes. Then the ${u.unit} are added to ${acct()}.`],['One balance',`${u.n} from this app join the ${u.n} you already earn ${MEMBER?MEMBER.earnsOn:'with your '+card().n}.`]];
+    [...(LIVE?[]:[[`1 ${u.one} = ₹${u.rate.toFixed(2)}${tip('pointValue')}`,`${BANK.hideFine?'':BANK.valueNote+' '}Redeem on ${BANK.currency.portal}, like all your ${u.n}.`]]),['Added after confirmation',`The brand confirms the order once the return window closes. Then the ${u.n} are added to ${acct()}.`],['One balance',`${u.n} from this app join the ${u.n} you already earn ${MEMBER?MEMBER.earnsOn:'with your '+card().n}.`]];
   return `${hdr('How it works')}<div class="pad"><div class="h1" style="font-size:26px;margin-top:8px">${u.n}</div></div><ol class="timeline" style="margin-top:22px">${lines.map(([t,d],i)=>`<li class="is-done"><span class="dot">${i+1}</span><div><div class="t">${t}</div><div class="d">${d}</div></div></li>`).join('')}</ol>`; },
 };
 
