@@ -2,7 +2,7 @@
   "name": "eazydiner-shop-and-earn",
   "version": "1.0.0",
   "private": true,
-  "description": "EazyDiner x CashKaro Shop & Earn \u2014 single-file app build, host frames, and a local server that proxies the credit card and loan APIs.",
+  "description": "EazyDiner x CashKaro Shop & Earn — single-file app build, host frames and a local dev server.",
   "engines": {
     "node": ">=21.7"
   },

@@ -2,38 +2,24 @@
 // Local dev server.
 //   /                 -> host frames (the file to present)
 //   /app              -> the Shop & Earn app on its own
-//   /api/health              -> whether the Great.Cards key is set (never the key)
-//   /api/greatcards/health   -> Great.Cards upstream uptime
-//   /api/cards/*             -> Great.Cards /cardgenius/*  (partner-token added server-side)
-//   /api/loans/*             -> Great.Cards loans          (partner-token + user's Authorization)
 // Rebuilds on any change under src/ and live-reloads open tabs.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { loadEnv, config, ENV_FILE } = require('./config');
-const { createApiHandler, send } = require('./proxy');
-const { GreatCards } = require('./greatcards');
+const { loadEnv, config } = require('./config');
 const { build } = require('./build');
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.ico': 'image/x-icon' };
 const ROUTES = { '/': 'EazyDiner_Host_Frames.html', '/app': 'EazyDiner_Shop_and_Earn_App.html' };
+function send(res, status, obj){ res.writeHead(status, { 'content-type': 'application/json' }); res.end(JSON.stringify(obj)); }
 const RELOAD = '<script>(()=>{const e=new EventSource("/__reload");e.onmessage=()=>location.reload();})();</script>';
 
-function createServer(cfg, { live = false, gc = new GreatCards(cfg.greatcards) } = {}) {
+function createServer(cfg, { live = false } = {}) {
   const clients = new Set();
-  const api = createApiHandler(gc, { initBundleTtlMs: cfg.greatcards.initBundleTtlMs });
 
-  const server = http.createServer(async (req, res) => {
+  const server = http.createServer((req, res) => {
     const { pathname } = new URL(req.url, 'http://local');
     try {
-      if (pathname === '/api/health') {
-        return send(res, 200, { ok: true, greatcards: { env: cfg.greatcards.env, base: cfg.greatcards.base, configured: gc.configured } });
-      }
-      if (pathname.startsWith('/api/')) {
-        if ((await api.handle(req, res, pathname)) === false) send(res, 404, { error: 'not_found' });
-        return;
-      }
-
       if (live && pathname === '/__reload') {
         res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' });
         res.write(': connected\n\n'); clients.add(res); req.on('close', () => clients.delete(res));
@@ -60,7 +46,6 @@ function createServer(cfg, { live = false, gc = new GreatCards(cfg.greatcards) }
     }
   });
 
-  server.warm = () => api.warm();
   server.reloadClients = () => { for (const c of clients) c.write('data: reload\n\n'); };
   return server;
 }
@@ -80,10 +65,6 @@ if (require.main === module) {
     console.log(`\nEazyDiner Shop & Earn dev server`);
     console.log(`  Host frames : ${base}/`);
     console.log(`  App only    : ${base}/app`);
-    console.log(`  API health  : ${base}/api/health`);
-    console.log(`  Env file    : ${fs.existsSync(ENV_FILE) ? ENV_FILE : ENV_FILE + ' (missing — copy env/.env.example)'}`);
-    console.log(`  Great.Cards : ${cfg.greatcards.env.toUpperCase()} ${cfg.greatcards.base} — ${cfg.greatcards.apiKey ? 'key set' : 'GREATCARDS_API_KEY not set'}`);
-    server.warm();
     console.log('\nWatching src/ — edits rebuild and reload the browser.');
   });
 
