@@ -23,19 +23,19 @@ The demo is built and working. Your job is to close the open questions with Eazy
 
 - **The points are called EazyPoints.** That's EazyDiner's own name for them. "EazyCoins" doesn't appear anywhere on their website.
 - **One points balance.** Points from shopping go into the same EazyPoints balance as points from bookings. There's no separate shopping balance.
-- **Prime members earn 1.5× at every brand.** This is our proposal, not something EazyDiner offers today.
-- **Shopping at online brands only.** Restaurant offers, in-store, travel, bills and gift cards appear greyed out as later phases.
-- **Three places in EazyDiner's app lead into the shop:** a promo tile on the home screen, a message after a table is booked, and a "Shop at 60+ brands" row in the EazyPoints wallet.
+- **One rate per brand for every member.** No extra for Prime members or for the EazyDiner IndusInd card (decided 4–5 Dec).
+- **Shopping at online brands only.** Offline stores, travel, bills and gift cards are later phases and are not shown.
+- **Five places in EazyDiner's app lead into the shop:** a tile on the home screen, a nudge after a table is booked, a row on My Profile, a strip on Redeem Voucher, and a new way to earn on the EazyPoints page. Shop & Earn has 49 brands.
 
 ## Open items to close
 
 | # | Item | Status | Who to ask |
 |---|---|---|---|
 | 1 | **What one EazyPoint is worth in rupees.** The demo uses ₹1 as a stand-in and says so on screen. EazyDiner doesn't publish a value; points are exchanged for ₹200 or ₹1,000 dining vouchers. | Needs EazyDiner | EazyDiner |
-| 2 | **Brand colours and logo.** The teal colours and the round logo are stand-ins we made. | Needs EazyDiner's brand guide | EazyDiner |
+| 2 | **Brand colours and logo.** Now taken from EazyDiner's design kit. | Confirm with EazyDiner | EazyDiner |
 | 3 | **Programme name.** "EazyDiner Shop & Earn" is a working name. | Needs agreement | EazyDiner + Mohsin |
-| 4 | **The 1.5× for Prime members.** Check it works commercially before showing it as a firm offer. | Needs a decision | Mohsin |
-| 5 | **Where the three entry points sit in EazyDiner's app.** EazyDiner decides what goes on their own screens. | Needs EazyDiner | EazyDiner |
+| 4 | **The credit cards section** (IndusInd and other cards with EazyDiner benefits). Keep it in this pitch or move it to the Great.cards app project. | Needs a decision | Mohsin |
+| 5 | **Where the five entry points sit in EazyDiner's app.** EazyDiner decides what goes on their own screens. | Needs EazyDiner | EazyDiner |
 | 6 | **Brands and rates.** The rates are demo numbers. The real ones are in `_shared/Stores.xlsx` and stay internal. | Fine for the pitch | — |
 
 ## Rules
@@ -47,7 +47,7 @@ The demo is built and working. Your job is to close the open questions with Eazy
 **Check with Mohsin first**
 - Changing the brand list or the rates shown.
 - Putting the demo on a public link.
-- Showing the Prime 1.5× as a firm offer.
+- Adding any rate that differs by member, tier or card.
 
 **Not allowed**
 - Sending this zip outside CashKaro. It contains the build code and internal notes. Only the frames HTML goes to EazyDiner.

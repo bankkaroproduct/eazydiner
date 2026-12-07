@@ -1,6 +1,6 @@
 # EazyDiner × CashKaro — Shop & Earn
 
-Single-file app (one HTML, fonts/logos/QRs inlined) plus the EazyDiner host-frames page, built from `src/` by a Python build. A small Node server serves it on localhost, rebuilds on every edit, and proxies the Great.Cards Partner API (credit cards + loans) with the partner secret and token kept server-side.
+Single-file app (one HTML, fonts/logos/QRs inlined) plus the EazyDiner host-frames page, built from `src/` by a Python build. A small Node server serves both on localhost and rebuilds on every edit. The prototype calls no external API.
 
 ## Run
 
@@ -11,21 +11,15 @@ npm run dev       # build, serve http://127.0.0.1:5173, rebuild + reload on edit
 
 | URL | What |
 |---|---|
-| `/` | Host frames: three EazyDiner screens that open the app (the file to present) |
+| `/` | Host frames: five EazyDiner screens with the suggested placements; they open the app (the file to present) |
 | `/app` | The Shop & Earn app alone |
-| `/api/health` | Whether `GREATCARDS_API_KEY` is set, and UAT vs PROD |
-| `/api/greatcards/health` | Great.Cards upstream uptime |
-| `/api/cards/*` | → `/cardgenius/*`: `init-bundle` (cached), `cards`, `cards/:alias`, `eligibility`, `calculate` |
-| `/api/loans/*` | → loans endpoints; send the user's AutoAuth token as `Authorization` |
 
-The server gets the `partner-token` from `POST /token`, caches it, refreshes on 401/403.
-
-Other commands: `npm run build` (writes `dist/`), `npm test` (engine API layer + server proxy), `npm run sweep` / `npm run quick` (Playwright screen sweeps; need `playwright` installed).
+Other commands: `npm run build` (writes `dist/`), `npm test` (engine API layer + dev server), `npm run sweep` / `npm run quick` (Playwright screen sweeps; need `playwright` installed).
 
 ## Layout
 
 ```
-├── env/                  Great.Cards partner secret (.env is git-ignored; .env.example is the template)
+├── env/                  Optional dev server address (.env is git-ignored; no keys needed)
 ├── src/
 │   ├── engine/           Shared rewards engine — head.html, app.js, fonts.css
 │   ├── partners/
@@ -33,9 +27,9 @@ Other commands: `npm run build` (writes `dist/`), `npm test` (engine API layer +
 │   ├── assets/logos/     Brand marks shared by all partners
 │   └── host/             host_frames.html — the EazyDiner frames page (app gets embedded at build)
 ├── scripts/              Python build: build.py · embed_host.py · jsblock.py · leakwords.py · fetch_logos.py
-├── server/               Dev server: index.js · proxy.js (routes) · greatcards.js (token client) · config.js · build.js
+├── server/               Dev server: index.js · config.js · build.js
 ├── tests/                api.test.js · server.test.js · e2e/ (sweep.js, quick.js)
-├── docs/                 HANDOVER.md · EAZYDINER_FACTS.md · BUILD_NOTES.md
+├── docs/                 PARTNER_LINK_TEMPLATE.md · ENGINE_CHANGES.md · HANDOVER.md · EAZYDINER_FACTS.md · BUILD_NOTES.md
 └── dist/                 Build output (git-ignored): *_App.html, *_Host_Frames.html
 ```
 
@@ -44,13 +38,16 @@ Other commands: `npm run build` (writes `dist/`), `npm test` (engine API layer +
 - **Wording, colours, programme name, tiers** → `src/partners/eazydiner/bank.js`
 - **Brands, rates, demo members** → `src/partners/eazydiner/data.js`
 - **Logos** → `src/partners/eazydiner/logos/` (partner) or `src/assets/logos/` (brands)
-- **Credit Cards screen** (kit screens 24–26) → `CCARDS` in `data.js`, images in `logos/cc/`, co-brand tier in `bank.js` (`cobrand`, 2× placeholder uplift). Open it from the Credit Cards block on host frame 1, or `/app#u=burg&from=cards`. Meera (`burg`) holds Prime + the co-brand card: tap her card chip on Home to choose which one earns.
+- **Credit Cards screen** (kit screens 24–26) → `CCARDS` in `data.js`, images in `logos/cc/`. Open it from the Credit Cards tab in the app, or `/app#u=burg&from=cards`. Whether this section stays in the EazyDiner pitch is still an open decision.
 - **Home layout** → `dineHome`, `goal` and `hideRoadmap` in `bank.js`: one EazyPoints balance with a dining-voucher progress bar (`dineBalance` in `app.js`), and no Phase 2/3 items or "Near you" tab in the app. Brand page (`brand()`) and Activity tracker (`orderRowT`) are in `app.js`; their styles in `engine/head.html`, home styles in `theme.css`.
 - **eazydiner.com look** (with `dineHome` on) → teal EazyPoints card, photo brand cards (`tile()`, images in `logos/photo/<brand id>.webp`), restaurant-style brand page (`brandED()`), voucher catalogue (`edvouch` screen; list and points in `vouchers` in `bank.js`, art in `logos/vch/<id>.webp`). Styles at the end of `theme.css`. Host frame 4 is EazyDiner's EazyPoints "How to earn" tab.
 - **Tutorial and motion** → `tutorial: true` in `bank.js`. Media in `partners/eazydiner/media/` (Lottie intro `tutorial.json`, video `tutorial.mp4`, poster, lottie-web player), inlined by `build.py`. Player: `tutorial()` screen and `tut*` functions in `app.js`; it plays on a member's first open, and the home card / brand page "How it works" tab replay it. Entrance animations run only when a screen is entered (`animSync`, `#screen.fx` rules at the end of `theme.css`); all motion stops under reduced-motion.
-- **Great.Cards key / UAT↔PROD** → `env/.env`, then restart `npm run dev`
+- **Rates** → one rate per brand for every member: `r` in `BRANDS`/`CATALOG`, category tables in `RATES`. No tier, boost, weekly, personalised or launch rate changes it (`mult` is 1 on every tier; `WEEKLY`, `EXCL_R` and `LAUNCH` are empty; `BOOST` only picks each member's banner brand, at its normal rate).
+- **What each member's home shows** → `RANK` (their brands, in order), `BOOST` (their banner brand) and their `ledger` in `data.js` (orders on the way).
+- **(i) tooltips** → `tips` in `bank.js` (inside the app); the landing page's own tips and pop-ups are in `src/host/host_frames.html`.
+- **Landing page rules** → `docs/PARTNER_LINK_TEMPLATE.md`.
 
-`src/engine/` is a copy of the engine shared with the Axis / IDFC / SBI builds (`Bank_Rewards/axis-grabdeals-mock/build/app/src_script.js`, `src_head.html`, `fonts_block.css`). Edit it here only for EazyDiner-wide engine changes, and port them back.
+`src/engine/` is a copy of the engine shared with the Axis / IDFC / SBI builds (`Bank_Rewards/axis-grabdeals-mock/build/app/`). What differs, and how to merge it back: `docs/ENGINE_CHANGES.md`.
 
 The build fails (`BUILD FAILED`) if another bank's wording leaks in, a screen is referenced but not declared, a brand has no domain, or the built script does not parse.
 
@@ -58,4 +55,4 @@ Backup of the pre-restructure folder: `EazyDiner_work/_backup/EazyDiner_Shop_and
 
 ## Deploy
 
-GitHub `bankkaroproduct/eazydiner` + Vercel. Steps in [DEPLOY.md](DEPLOY.md): run `bash deploy.sh`, then import the repo on vercel.com/new once.
+GitHub `bankkaroproduct/eazydiner` + Vercel. Steps in [DEPLOY.md](DEPLOY.md): run `bash deploy.sh`, then import the repo on vercel.com/new once. `deploy.sh` stops if the build fails.

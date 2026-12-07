@@ -1,3 +1,5 @@
+> **Historical notes from the first build (3–24 Nov 2026).** Superseded by `README.md` and `docs/HANDOVER.md`: Prime no longer earns more, the palette now comes from EazyDiner's design kit, and the landing page follows `docs/PARTNER_LINK_TEMPLATE.md`.
+
 # EazyDiner × CashKaro — Shop & Earn mock
 
 Built 3 Nov 2026 from the bank-app engine (`axis-grabdeals-mock/build`), re-themed for EazyDiner. Same deliverable shape as the IDFC FIRST build: token entry, Phase 1 online marketplace, later phases dimmed.
