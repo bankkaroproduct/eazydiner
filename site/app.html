@@ -1815,7 +1815,8 @@ const BANK = {
   tips: {rate:'Rates in this prototype are placeholders. Final rates are agreed with EazyDiner and each brand.',
          rateUpTo:"The highest rate across this brand's categories; the Rates tab lists each one. All rates here are placeholders until agreed with EazyDiner.",
          pointValue:'Shown at ₹1 per EazyPoint, a placeholder for this prototype. EazyDiner sets the real value.'},
-  hideFine:  true,                        /* no ₹-per-point disclaimer or source fine print on screen (kept in code comments and DEPLOY/README) */
+  hideFine:  true,
+  hideWorth: true,                        /* no ₹ equivalents of points on screen: ₹1 a point is a placeholder */                        /* no ₹-per-point disclaimer or source fine print on screen (kept in code comments and DEPLOY/README) */
   tutorial:  false,                       /* true = first visit plays the Shop & Earn tutorial (media/tutorial.*) and home gets a replay card. Off after review feedback, 26 Nov 2026 */
   hideRoadmap: true,                      /* Phase 2/3 items (store, bills, gift cards, travel, Near you) stay out of the app; the host page notes them */
   /* Redeem catalogue (eazydiner.com EazyPoints page pattern). Dining vouchers are EazyDiner's own; partner names and art are from the EazyDiner app.
@@ -1843,27 +1844,27 @@ const USERS = [
    sp3:[{b:'amazon',spent:31000,n:14},{b:'croma',spent:22000,n:2},{b:'sky',spent:17000,n:2},{b:'myntra',spent:14000,n:5},{b:'nykaa',spent:6000,n:3},{b:'jio',spent:3000,n:3}],
    up:[{t:'Amazon', b:'amazon', basket:2100},{t:'Jio postpaid', bill:'jio', basket:999},{t:'Flights · Goa', b:'sky', trip:'Goa', basket:18400}]},
   {id:'metro', n:'Neha', card:'member', city:'Delhi NCR', last4:'', mob:'98··· ···59',
-   usual:269, bal:2884, dine:2884, bask:1.0, since:'March 2025', count:31,
+   usual:269, bal:1240, dine:4528, bask:1.0, since:'March 2025', count:31,
    sp3:[{b:'amazon',spent:17400,n:9},{b:'croma',spent:12400,n:1},{b:'flipk',spent:9600,n:6},{b:'myntra',spent:7200,n:3},{b:'sky',spent:5000,n:1},{b:'vi',spent:2500,n:3}],
    up:[{t:'Flipkart', b:'flipk', basket:3200},{t:'Myntra', b:'myntra', basket:2400},{t:'Vi postpaid', bill:'vi', basket:849}],
    ledger:[{brand:'Flipkart', b:'flipk', val:96, gmv:3200, ago:2, stage:'pending'}, {brand:'Amazon', b:'amazon', val:105, gmv:2100, ago:2}, {brand:'Myntra', b:'myntra', val:192, gmv:2400}, {brand:'Croma', b:'croma', val:124, gmv:6200}, {brand:'Amazon', b:'amazon', val:98, gmv:1960}]},
   {id:'burg', n:'Meera', card:'prime', city:'Mumbai', last4:'', mob:'97··· ···88',
-   usual:1235, bal:9620, dine:9620, bask:1.6, since:'January 2025', count:52,
+   usual:1235, bal:3960, dine:15280, bask:1.6, since:'January 2025', count:52,
    sp3:[{b:'sky',spent:41000,n:3},{b:'book',spent:38000,n:2},{b:'ajio',spent:16600,n:5},{b:'myntra',spent:15400,n:4},{b:'nykaa',spent:12800,n:6}],
    up:[{t:'Flights · London', b:'sky', trip:'London', basket:58400},{t:'Hotel · London', b:'book', trip:'London', basket:24600}],
    ledger:[{brand:'AJIO', b:'ajio', val:211, gmv:3520, ago:2, stage:'pending'}, {brand:'Myntra', b:'myntra', val:307, gmv:3840}, {brand:'Skyscanner', b:'sky', val:1178, gmv:29440}]},
   {id:'saver', n:'Rahul', card:'member', city:'Indore', last4:'', mob:'70··· ···04',
-   usual:268, bal:1140, dine:1140, bask:0.7, since:'June 2025', count:14,
+   usual:268, bal:460, dine:1820, bask:0.7, since:'June 2025', count:14,
    sp3:[{b:'hkv',spent:3900,n:3},{b:'flipk',spent:4500,n:4},{b:'amazon',spent:4400,n:5},{b:'elec',spent:3300,n:3}],
    up:[{t:'Flipkart', b:'flipk', basket:2240},{t:'HK Vitals', b:'hkv', basket:910},{t:'Electricity · MPPKVVCL', bill:'elec', basket:1140}],
    ledger:[{brand:'HK Vitals', b:'hkv', val:182, gmv:910, ago:2, stage:'pending'}, {brand:'Flipkart', b:'flipk', val:67, gmv:2240}, {brand:'Amazon', b:'amazon', val:74, gmv:1470}]},
   {id:'farhan', n:'Vikram', card:'prime', city:'Hyderabad', last4:'', mob:'96··· ···37',
-   usual:633, bal:4120, dine:4120, bask:1.5, since:'April 2025', count:22,
+   usual:633, bal:1380, dine:6860, bask:1.5, since:'April 2025', count:22,
    sp3:[{b:'sky',spent:52000,n:4},{b:'book',spent:41000,n:3},{b:'amazon',spent:19000,n:8},{b:'myntra',spent:12000,n:3},{b:'jio',spent:4500,n:3}],
    up:[{t:'Flights · Dubai', b:'sky', trip:'Dubai', basket:18400},{t:'Hotel · Dubai', b:'book', trip:'Dubai', basket:24600},{t:'Jio postpaid', bill:'jio', basket:1499}],
    ledger:[{brand:'Amazon', b:'amazon', val:190, gmv:3150, ago:2, stage:'pending'}, {brand:'Skyscanner', b:'sky', val:1040, gmv:27600}, {brand:'Myntra', b:'myntra', val:480, gmv:3600}, {brand:'Amazon', b:'amazon', val:190, gmv:3150}]},
   {id:'priya', n:'Priya', card:'prime', city:'Pune', last4:'', mob:'95··· ···46',
-   usual:180, bal:1620, dine:1620, bask:0.85, since:'May 2025', count:9,
+   usual:180, bal:820, dine:2420, bask:0.85, since:'May 2025', count:9,
    sp3:[{b:'flipk',spent:16000,n:9},{b:'myntra',spent:9000,n:4},{b:'nykaa',spent:5000,n:3},{b:'derma',spent:3000,n:2},{b:'jio',spent:3000,n:3}],
    up:[{t:'Flipkart', b:'flipk', basket:2720},{t:'Myntra', b:'myntra', basket:2040},{t:'Jio recharge', bill:'jio', basket:899}],
    ledger:[{brand:'Myntra', b:'myntra', val:120, gmv:2040, ago:1, stage:'pending'}, {brand:'Flipkart', b:'flipk', val:160, gmv:2720, ago:2, stage:'confirmed'}, {brand:'Nykaa', b:'nykaa', val:300, gmv:1360}, {brand:'Flipkart', b:'flipk', val:80, gmv:2720}]},
@@ -1971,7 +1972,7 @@ const RANK = {
   farhan:['mmt','amazon','agoda','croma','myntra','ajio','bigbasket','flipk'],
   priya: ['myntra','ajio','nykaa','amazon','dotkey','manco','croma','bliss'],
 };
-const BOOST = { kabir:{id:'amazon', r:5, tag:'Picked for you'}, metro:{id:'flipk', r:3, tag:'Picked for you'}, burg:{id:'forest', r:12, tag:'Picked for you'},
+const BOOST = { kabir:{id:'amazon', r:5, tag:'Popular on EazyDiner'}, metro:{id:'flipk', r:3, tag:'Picked for you'}, burg:{id:'forest', r:12, tag:'Picked for you'},
                 saver:{id:'pharmeasy', r:15, tag:'Picked for you'}, farhan:{id:'mmt', r:5, tag:'Picked for you'}, priya:{id:'myntra', r:6, tag:'Picked for you'} };
 const EXCL = {kabir:'dotkey', metro:'manco', burg:'kama', saver:'pharmeasy', farhan:'agoda', priya:'bliss'};   /* one bank-only rate per cardholder */
 const EXCL_R = {};
@@ -1992,7 +1993,7 @@ const CCARDS = {
       'idb-platinum':{dark:false, t:'Platinum Card', sub:'', big:'Extra ₹500 off<br>thrice a month', zero:[['0','Annual fee'],['0','Joining fee'],['0','Hidden charges']],
         slides:[{art:'movie', h:'Free movie ticket<br>every month', s:'Buy 1 get 1, up to ₹200 off the second ticket'},
                 {art:'prime', h:'3 months EazyDiner Prime<br>worth ₹1,095', s:'25–50% off at 2,000+ restaurants'},
-                {art:'brands', h:'Flat 2% reward points', s:'1 reward point = ₹0.20'}],
+                {art:'brands', h:'2 reward points<br>per ₹100', s:'1 reward point = ₹0.20'}],
         calc:{pct:20, visitCap:500, visits:3, monthCap:1500, rp:0.004},
         faq:[['Does this card come with any hidden fees or conditions?','No. The card has no hidden fees or conditions. It is lifetime free.'],
              ['What is the EazyDiner IndusInd Bank Platinum Credit Card?','A dining-first, lifetime free credit card that rewards you every time you eat out.'],
@@ -2003,7 +2004,7 @@ const CCARDS = {
       'idb-signature':{dark:true, t:'Signature Card', sub:'Unlock luxury every day', big:'Extra ₹1,000 off<br>every time you eat out', small:'Monthly cap of ₹2,000, can be upgraded to ₹5,000',
         slides:[{art:'prime', h:'1 year Prime membership<br>worth ₹3,550', s:'Min 25% off at top outlets'},
                 {art:'postcard', h:'₹7,500 stay voucher at<br>The Postcard Hotel', s:''},
-                {art:'brands', h:'Flat 10% reward points<br>at every swipe', s:'1 reward point = ₹0.10'}],
+                {art:'brands', h:'Reward points<br>on every swipe', s:'1 reward point = ₹0.10'}],
         calc:{pct:20, visitCap:1000, visits:99, monthCap:2000, rp:0.01},
         faq:[['What does the card cost?','₹2,999 + GST a year. Paying the fee renews your EazyDiner Prime for another 12 months.'],
              ['How does the extra ₹1,000 off work?','Pay your restaurant bill with PayEazy in the EazyDiner app and get up to ₹1,000 off each time, up to ₹2,000 a month. The monthly cap can go up to ₹5,000.'],
@@ -2029,7 +2030,7 @@ const CCARDS = {
   more:{
     groups:[
       {k:'prime', t:'Free EazyDiner Prime', s:'25–50% off at 2,000+ restaurants, included with the card', cards:[
-        {id:'amex-plat-reserve', img:'amex-plat-reserve', n:'American Express Platinum Reserve Credit Card', bank:'American Express', perk:'Complimentary 12-month EazyDiner Prime', meta:'Enrol by 30 Nov 2026', fee:'₹10,000 + GST a year'},
+        {id:'amex-plat-reserve', img:'amex-plat-reserve', n:'American Express Platinum Reserve Credit Card', bank:'American Express', perk:'Complimentary 12-month EazyDiner Prime', meta:'Check the current offer with American Express', fee:'₹10,000 + GST a year'},
         {id:'icici-emeralde-pm', img:'icici-emeralde-pm', n:'ICICI Bank Emeralde Private Metal Credit Card', bank:'ICICI Bank', perk:'EazyDiner Prime every year + 2,000 EazyPoints', meta:'Prime renews each year with the card', fee:'₹12,499 + GST a year'},
         {id:'amex-platinum', img:'amex-platinum', n:'American Express Platinum Card', bank:'American Express', perk:'Complimentary EazyDiner Prime', meta:'Charge card · also for supplementary cards', fee:'₹66,000 + GST a year'}]},
       {k:'pay', t:'Extra off when you pay with PayEazy', s:'Book or walk in, then pay the bill in the EazyDiner app', cards:[
@@ -2126,7 +2127,7 @@ const storeOf = id => STORES.find(s=>s.id===id);
 function toU(val){ const u=unit(); return card().pts==='none' ? Math.round(val) : Math.round(val/u.rate); }
 function big(val){ const u=unit(); return card().pts==='none' ? money(val) : fmtN(toU(val))+' '+u.unit; }
 function bigHtml(val, cls){ const u=unit(); return card().pts==='none' ? `<span class="pts ${cls||''}">${money(val)}</span>` : `<span class="pts ${cls||''}">${fmtN(toU(val))}<small>${u.unit}</small></span>`; }
-function worth(val){ return (card().pts==='none' || !Math.round(val)) ? '' : 'worth '+money(val); }
+function worth(val){ return (BANK.hideWorth || card().pts==='none' || !Math.round(val)) ? '' : 'worth '+money(val); }
 function rateU(r,b){ const p=card().pts; if(b && b.flat){ const n=Math.round(b.flat/unit().rate); return {n:n.toLocaleString('en-IN'), s:unit().unit+' per order'}; } if(p==='none') return {n:r+'%', s:'back'}; const n=Math.round(r/unit().rate); return {n:(b&&b.tiered?'up to ':'')+n.toLocaleString('en-IN'), s:(n===1?unit().one:unit().unit)+' per ₹100'}; }
 function rateStr(r){ const x=rateU(r); return `<span style="white-space:nowrap">${x.n} ${x.s}</span>`; }
 /* a tier (card or membership) may carry mult: every base rate is scaled by it. Boosts and personalised rates are quoted as-is. */
@@ -2501,7 +2502,7 @@ function brandsED(){ const sects=brandSections(), f=S.bcat||'', cats=CATS.filter
   ${S.q ? `<div style="height:16px"></div><div id="results">${brandGrid(searchList())}</div>` : `${chips}
   ${list ? `<div class="sec"><div class="h2">${f}</div><span class="sub">${list.length} brands · highest rate first</span></div>${brandGrid(list)}` : `
   <div class="sec"><div class="h2">Popular with ${BANK.short} members</div></div><div class="strip">${sects.you.map(tile).join('')}</div>
-  <div class="sec"><div class="h2">Trending offers</div><span class="sub">Ends Sunday</span></div><div class="strip">${sects.boost.map(tile).join('')}</div>
+  ${WEEKLY.length?`<div class="sec"><div class="h2">Trending offers</div><span class="sub">Ends Sunday</span></div><div class="strip">${sects.boost.map(tile).join('')}</div>`:''}
   <div class="sec"><div class="h2">All brands</div><span class="sub">A to Z</span></div>${brandGrid(ALL().filter(P1).sort((a,b)=>a.n.localeCompare(b.n)))}`}<div id="results"></div>`}
   <div style="height:90px"></div>`; }
 /* EazyDiner IndusInd card page, laid out like the card page in the EazyDiner app: Signature / Platinum tabs, benefit slides, savings calculator, FAQs */
@@ -2560,11 +2561,11 @@ function actRowED(r){ const b=brand(r.b), st=Math.max(0,['pending','confirmed','
 function pointsED(){ const u=user(), un=unit(), all=rows(), f=S.af||'all', month=toU(monthVal()), pend=toU(pendingVal()), earned=credited(), nP=all.filter(r=>r.stage!=='credited').length;
   const list=all.filter(r=>f==='all'||(f==='p'?r.stage!=='credited':r.stage==='credited')), cur=list.filter(r=>r.m==='cur'), earlier=list.filter(r=>r.m!=='cur');
   const head=`<div class="btop"><div class="h1">Activity</div><div class="s">Your Shop &amp; Earn orders and ${un.n}</div></div>`;
-  if(!all.length) return `${head}<div class="aempty">${LOGOS.jar?`<img src="${LOGOS.jar}" alt="">`:''}<div class="h">Your first order shows up here</div><div class="s">Shop any brand from this app. You'll see it here as tracked within minutes, then confirmed, then added to your balance.</div><button class="cta" onclick="tab('brands')">Browse brands</button></div><div style="height:90px"></div>`;
+  if(!all.length) return `${head}<div class="aempty">${LOGOS.jar?`<img src="${LOGOS.jar}" alt="">`:''}<div class="h">Your first order shows up here</div><div class="s">Shop any brand from this app. You'll see it here as tracked within a few hours, then confirmed, then added to your balance.</div><button class="cta" onclick="tab('brands')">Browse brands</button></div><div style="height:90px"></div>`;
   return `${head}
   <div class="ahero">${LOGOS.jar?`<img class="aart" src="${LOGOS.jar}" alt="">`:''}<div class="k">Your ${un.n} balance</div>
     <div class="v"><span data-count="${toU(edTotal())}">${fmtN(toU(edTotal()))}</span><small>${un.n}</small></div>
-    <div class="split2"><span><b>${fmtN(toU(earned))}</b> from Shop &amp; Earn${u.since?' since '+u.since:''}</span><span><b>${fmtN(toU(edDine()))}</b> from dining</span></div>
+    <div class="split2"><span><b>${fmtN(toU(earned))}</b> from Shop &amp; Earn</span><span><b>${fmtN(toU(edDine()))}</b> from dining</span></div>
     <div class="st"><div><b>+${fmtN(month)}</b><s>This month</s></div><div><b>${fmtN(pend)}</b><s>Pending</s></div><div><b>${all.length}</b><s>Orders</s></div></div></div>
   <div class="afilt">${[['all','All',all.length],['p','In progress',nP],['a','Added',all.length-nP]].map(([k,l,n])=>`<button class="${f===k?'on':''}" onclick="S.af='${k}';paint()">${l} <i>${n}</i></button>`).join('')}</div>
   ${cur.length?`<div class="sec"><div class="h2">${MONTH}</div></div><div class="alist">${cur.map(actRowED).join('')}</div>`:''}
@@ -2845,9 +2846,10 @@ homeP1(){
     </div>` : '';
   return `${BANK.dineHome ? edHeader(u) : `<div class="top"><div class="wordmark"><img src="${LOGOS[BANK.logo.mark]}" alt="">${BANK.product}</div><button class="avatar" onclick="go('profile')">${u.n[0]}</button></div>`}
   ${BANK.dineHome ? '' : `<div class="greet"><div><div class="hi">${hi}</div><div class="nm">${u.n}</div></div>${holds().length>1?`<button class="cardchip" onclick="S.sheet={kind:'earnas', sel:card().id};paint()"><span class="sw cardart ${card().id}" style="padding:0;aspect-ratio:auto;box-shadow:none"></span>${card().n}<u>Change</u></button>`:`<span class="cardchip"><span class="sw cardart ${card().id}" style="padding:0;aspect-ratio:auto;box-shadow:none"></span>${card().n}${u.last4?' ···· '+u.last4:''}</span>`}</div>`}
-  ${BANK.dineHome ? edStatus() + edBanners(edTotal(), fb, bo) + edCardsStrip() : `<div class="balance"><div><div class="k">Your ${unit().n}</div><div class="v">${fmtN(toU(u.bal + earned))}<small>${unit().unit}</small></div></div><div class="r"><div class="k">${state==='new'?'Earn more here':'Earned here'}</div><div class="v2">${state==='new'?'from your first order':fmtN(toU(earned))+' '+unit().unit}</div></div></div>`}
+  ${BANK.dineHome ? edStatus() + edBanners(edTotal(), fb, bo) + (state==='new'?'':edCardsStrip()) : `<div class="balance"><div><div class="k">Your ${unit().n}</div><div class="v">${fmtN(toU(u.bal + earned))}<small>${unit().unit}</small></div></div><div class="r"><div class="k">${state==='new'?'Earn more here':'Earned here'}</div><div class="v2">${state==='new'?'from your first order':fmtN(toU(earned))+' '+unit().unit}</div></div></div>`}
   ${BANK.dineHome && state!=='new' ? '' : fromStrip()}
   ${BANK.dineHome && state!=='new' ? '' : stateBlock}
+  ${BANK.dineHome && state==='new' ? edCardsStrip() : ''}
   ${BANK.dineHome && TUT ? tutCard() : ''}
   <div class="sec"><div class="h2">${mineFirst?'Your brands':metal?'Handpicked for '+card().n:prem?(MEMBER?'Top brands for '+card().n+'s':'Top brands for your card'):'Top brands'}</div><a onclick="tab('brands')">All brands</a></div>
   <div class="strip">${shelf.slice(0,8).map(id=>tile(brand(id))).join('')}</div>
@@ -2874,7 +2876,7 @@ brands(){ if(LIVE){ const q=S.q.trim().toLowerCase(), all=LV.offers.filter(P1), 
   <div class="sec" style="padding-top:22px"><div class="h2">Categories</div></div>
   <div class="cats">${CATS.filter(([n])=>!(BANK.hideRoadmap && phCat(n))).map(([n,d])=>catBtn(n,d)).join('')}</div>
   <div class="sec"><div class="h2">${TOKEN_ENTRY?'Popular with '+BANK.short+' '+(MEMBER?'members':'cardholders'):'Where you shop'}</div></div><div class="strip">${sects.you.map(tile).join('')}</div>
-  <div class="sec"><div class="h2">Trending offers</div><span class="sub" style="font-size:12px">Ends Sunday</span></div><div class="strip">${sects.boost.map(tile).join('')}</div>
+  ${WEEKLY.length?`<div class="sec"><div class="h2">Trending offers</div><span class="sub" style="font-size:12px">Ends Sunday</span></div><div class="strip">${sects.boost.map(tile).join('')}</div>`:''}
   <div class="sec"><div class="h2">Personalised offers for you</div></div><div class="strip">${sects.excl.map(tile).join('')}</div>
   <div class="sec"><div class="h2">All brands</div><span class="sub">A to Z</span></div>${brandGrid(ALL().filter(P1).sort((a,b)=>a.n.localeCompare(b.n)))}<div id="results"></div>`}
   <div style="height:24px"></div>`; },
@@ -3000,7 +3002,7 @@ profile(){ if(LIVE){ const c=card(), l4=user().last4;
     <div class="row" onclick="S.alerts=!S.alerts;paint()">${ic(I.bell).replace('<svg','<svg width="22" height="22" style="stroke:var(--ax);fill:none;stroke-width:1.8"')}<div class="mid"><div class="t">Offer alerts</div></div><span class="toggle ${S.alerts?'':'off'}"></span></div>
     ${BANK.hideRoadmap?'':`<div class="row" onclick="tab('near')">${ic(I.pin).replace('<svg','<svg width="22" height="22" style="stroke:var(--ax);fill:none;stroke-width:1.8"')}<div class="mid"><div class="t">City</div></div><span class="sub">${S.city||u.city}</span>${ic(I.chev).replace('<svg','<svg class="ch"')}</div>`}
     <div class="row danger" onclick="signOut()">${ic(I.out).replace('<svg','<svg width="22" height="22" style="stroke:#B3261E;fill:none;stroke-width:1.8"')}<div class="mid"><div class="t">${TOKEN_ENTRY?'Back to '+BANK.short+' app':'Sign out'}</div></div></div></div>
-  <div class="fine" style="margin-top:20px">${BANK.product} · ${BANK.bank}</div>${''/*demo{*/+(LIVE?'':`<button class="quiet" style="color:var(--faint);font-size:12px" onclick="S.sheet={kind:'switch'};paint()">Demo · switch ${MEMBER?'member':'cardholder'}</button>`)/*}demo*/}`; },
+  <div class="fine" style="margin-top:20px">${BANK.product} · ${BANK.bank}</div>${''/*demo{*/+(LIVE||typeof window.HUB_ARGS==='string'?'':`<button class="quiet" style="color:var(--faint);font-size:12px" onclick="S.sheet={kind:'switch'};paint()">Demo · switch ${MEMBER?'member':'cardholder'}</button>`)/*}demo*/}`; },
 ccards(){ if(CCARDS.ed) return edcards(); const C=CCARDS, h=C.hero;
   return `<div class="cchead"><div class="top">${S.hist.length||S.from==='cards'||!ROOTS.includes('ccards')?`<button class="back" onclick="ccBack()">${ic(I.back)}</button>`:''}<div class="ttl">Credit Cards</div><div class="sp"></div></div>
   <div class="cchero"><div><div class="h1">${C.title}</div><div class="sub">${C.sub}</div></div><img src="${LOGOS['cc_'+h.img]}" alt="${h.n}"></div></div>
@@ -3057,7 +3059,7 @@ tutorial(){ const u=unit(), rep=S.ctx&&S.ctx.replay;
     <div class="tend"><div class="tjar"><span class="coin">${LOGOS.eazypoints?`<img src="${LOGOS.eazypoints}" alt="">`:''}</span></div><div class="h">You're all set</div><div class="s">Shop any brand here and the ${u.n} land in the balance you dine with.</div>
       <button class="cta" onclick="tutDone()">${rep?'Back to Shop &amp; Earn':'Start earning'}</button><button class="quiet" onclick="tutReplay()">Watch again</button></div></div>`; },
 how(){ const c=card(), u=unit(); const lines =
-    [...(LIVE?[]:[[`1 ${u.one} = ₹${u.rate.toFixed(2)}${tip('pointValue')}`,`${BANK.hideFine?'':BANK.valueNote+' '}Redeem on ${BANK.currency.portal}, like all your ${u.n}.`]]),['Added after confirmation',`The brand confirms the order once the return window closes. Then the ${u.unit} are added to ${acct()}.`],['One balance',`${u.n} from this app join the ${u.n} you already earn ${MEMBER?MEMBER.earnsOn:'with your '+card().n}.`]];
+    [...(LIVE?[]:[[`1 ${u.one} = ₹${u.rate.toFixed(2)}${tip('pointValue')}`,`${BANK.hideFine?'':BANK.valueNote+' '}Redeem on ${BANK.currency.portal}, like all your ${u.n}.`]]),['Added after confirmation',`The brand confirms the order once the return window closes. Then the ${u.n} are added to ${acct()}.`],['One balance',`${u.n} from this app join the ${u.n} you already earn ${MEMBER?MEMBER.earnsOn:'with your '+card().n}.`]];
   return `${hdr('How it works')}<div class="pad"><div class="h1" style="font-size:26px;margin-top:8px">${u.n}</div></div><ol class="timeline" style="margin-top:22px">${lines.map(([t,d],i)=>`<li class="is-done"><span class="dot">${i+1}</span><div><div class="t">${t}</div><div class="d">${d}</div></div></li>`).join('')}</ol>`; },
 };
 
